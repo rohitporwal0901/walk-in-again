@@ -52,12 +52,40 @@ export class ActiveSessionComponent implements OnInit, OnDestroy {
   private maxSwipeDistance = 260;
 
   isCoveredByPlan = signal<boolean>(false);
+  isAlreadyPaid = signal<boolean>(false);
+  paidMethod = signal<string>('');
+  prePaidFee = signal<number>(0);
   planName = signal<string>('');
   sessionValue = signal<number>(500);
   showDirectPay = signal<boolean>(false);
+  startedAtIso = signal<string>('');
+  endedAtIso = signal<string>('');
+
+  private hasSyncedTimer = false;
+  private hasInitializedForm = false;
+
+  startedAtDisplay = computed(() => {
+    const iso = this.startedAtIso();
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  });
+
+  endedAtDisplay = computed(() => {
+    const iso = this.endedAtIso();
+    if (!iso) return this.timeDisplayNow();
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return this.timeDisplayNow();
+    return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  });
 
   sessionDuration = computed(() => Math.max(1, Math.ceil(this.sessionService.timerSeconds() / 60)));
-  sessionFee = computed(() => this.isCoveredByPlan() ? 0 : this.sessionService.getSessionFee(this.sessionDuration()));
+  sessionFee = computed(() => {
+    if (this.isCoveredByPlan()) return 0;
+    if (this.isAlreadyPaid() && this.prePaidFee() > 0) return this.prePaidFee();
+    return this.sessionService.getSessionFee(this.sessionDuration());
+  });
   completedTherapiesCount = computed(() => this.therapies().filter(t => t.checked).length);
 
   ngOnInit() {
@@ -72,20 +100,54 @@ export class ActiveSessionComponent implements OnInit, OnDestroy {
           if (sess.patientId) this.patientId.set(sess.patientId);
           if (sess.patientMobile) this.patientMobile.set(sess.patientMobile);
           if (sess.notes) this.patientCondition.set(sess.notes);
-          if (sess.isCoveredBySubscription || sess.fee === 0) {
-            this.isCoveredByPlan.set(true);
-            if (sess.planName) this.planName.set(sess.planName);
+
+          this.isCoveredByPlan.set(!!sess.isCoveredBySubscription);
+          if (sess.planName) this.planName.set(sess.planName);
+          this.isAlreadyPaid.set(sess.paymentStatus === 'paid');
+          this.paidMethod.set(sess.paymentMethod || '');
+          if (sess.fee && sess.fee > 0) this.prePaidFee.set(sess.fee);
+
+          if (sess.startedAt || sess.createdAt) {
+            this.startedAtIso.set(sess.startedAt || sess.createdAt);
           }
+          if (sess.endedAt) {
+            this.endedAtIso.set(sess.endedAt);
+          }
+
           const earningVal = calculateSessionEarning(sess);
           this.sessionValue.set(earningVal);
-          if (sess.therapies && sess.therapies.length > 0) {
-            this.therapies.set(sess.therapies);
+
+          if (!this.hasInitializedForm) {
+            this.hasInitializedForm = true;
+            if (sess.therapies && sess.therapies.length > 0) {
+              this.therapies.set(sess.therapies);
+            }
+            if (sess.notes) {
+              this.sessionNotes.set(sess.notes);
+            }
+          }
+
+          if (sess.status === 'cancelled') {
+            this.sessionService.pauseTimer();
+            this.router.navigate(['/worker/dashboard']);
+            return;
+          }
+
+          if (sess.status === 'pending_payment') {
+            this.sessionService.pauseTimer();
+            this.router.navigate(['/worker/search']);
+            return;
+          }
+
+          if (sess.status === 'completed') {
+            this.sessionService.pauseTimer();
+          } else if (sess.status === 'active' && !this.hasSyncedTimer) {
+            this.hasSyncedTimer = true;
+            this.sessionService.syncTimerFromStartedAt(sess.startedAt || sess.createdAt);
           }
         }
       });
     }
-
-    this.sessionService.startTimer();
   }
 
   ngOnDestroy() {
@@ -126,7 +188,9 @@ export class ActiveSessionComponent implements OnInit, OnDestroy {
 
   endSession() {
     this.sessionService.pauseTimer();
-    this.timeDisplayNow.set(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    const now = new Date();
+    this.timeDisplayNow.set(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    this.endedAtIso.set(now.toISOString());
     this.showSummary.set(true);
   }
 
@@ -209,6 +273,7 @@ export class ActiveSessionComponent implements OnInit, OnDestroy {
     this.isEndingSession.set(true);
     try {
       const isCovered = this.isCoveredByPlan();
+      const alreadyPaid = this.isAlreadyPaid();
       const fee = isCovered ? 0 : this.sessionFee();
 
       if (isCovered) {
@@ -234,7 +299,7 @@ export class ActiveSessionComponent implements OnInit, OnDestroy {
         this.therapies(),
         fee,
         this.sessionDuration(),
-        isCovered ? 'paid' : 'pending'
+        isCovered || alreadyPaid ? 'paid' : 'pending'
       );
 
       this.router.navigate(['/worker/dashboard']);

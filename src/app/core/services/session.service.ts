@@ -64,6 +64,24 @@ export class SessionService {
     this._timerSeconds.set(0);
   }
 
+  /** Sync elapsed timer from Firestore startedAt timestamp so resume/refresh stays accurate */
+  syncTimerFromStartedAt(startedAt?: any): void {
+    if (!startedAt) {
+      if (!this._timerRunning()) {
+        this.startTimer();
+      }
+      return;
+    }
+    const startMs = new Date(startedAt).getTime();
+    if (!isNaN(startMs)) {
+      const elapsed = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+      this._timerSeconds.set(elapsed);
+    }
+    if (!this._timerRunning()) {
+      this.startTimer();
+    }
+  }
+
   /** Get active or pending session for a patient (prevents duplicate sessions) */
   async getActiveSessionForPatient(patientId: string): Promise<Session | null> {
     try {
@@ -72,7 +90,7 @@ export class SessionService {
       const q = query(
         colRef,
         where('patientId', '==', patientId),
-        where('status', 'in', ['active', 'pending_otp'])
+        where('status', 'in', ['active', 'pending_otp', 'pending_payment'])
       );
       const snap = await getDocs(q);
       if (!snap.empty) {
@@ -88,7 +106,7 @@ export class SessionService {
         const snap = await getDocs(q);
         for (const d of snap.docs) {
           const s = d.data() as Session;
-          if (s.status === 'active' || s.status === 'pending_otp') {
+          if (s.status === 'active' || s.status === 'pending_otp' || s.status === 'pending_payment') {
             return s;
           }
         }
@@ -106,7 +124,7 @@ export class SessionService {
       const activeList: Session[] = [];
       snap.forEach(d => {
         const s = d.data() as Session;
-        if (s.status === 'active' || s.status === 'pending_otp') {
+        if (s.status === 'active' || s.status === 'pending_otp' || s.status === 'pending_payment') {
           activeList.push(s);
         }
       });
@@ -189,8 +207,15 @@ export class SessionService {
     return { sessionId, otp };
   }
 
-  /** Verify patient OTP and start active session timer */
-  async verifyAndStartSession(sessionId: string, enteredOtp: string): Promise<{ success: boolean; message?: string }> {
+  /**
+   * Verify patient OTP:
+   * - If covered by active subscription (or already paid): immediately start active session.
+   * - If NOT covered by subscription and payment is pending: move to 'pending_payment' so payment happens BEFORE session starts.
+   */
+  async verifyAndStartSession(
+    sessionId: string,
+    enteredOtp: string
+  ): Promise<{ success: boolean; requiresPayment?: boolean; session?: Session; message?: string }> {
     const session = await this.getSession(sessionId);
     if (!session) {
       return { success: false, message: 'Session record not found.' };
@@ -201,16 +226,75 @@ export class SessionService {
     }
 
     const sessionRef = doc(this.firestore, 'sessions', sessionId);
-    const now = new Date().toISOString();
+    const nowDate = new Date();
+    const now = nowDate.toISOString();
+    const isCovered = !!session.isCoveredBySubscription;
+
+    if (!isCovered && session.paymentStatus !== 'paid') {
+      await updateDoc(sessionRef, {
+        status: 'pending_payment' as SessionStatus,
+        otpVerifiedAt: now,
+        updatedAt: now
+      });
+      return {
+        success: true,
+        requiresPayment: true,
+        session: { ...session, status: 'pending_payment', otpVerifiedAt: now }
+      };
+    }
+
+    const startTimeSlot = nowDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     await updateDoc(sessionRef, {
       status: 'active' as SessionStatus,
       startedAt: now,
+      date: now,
+      timeSlot: startTimeSlot,
       updatedAt: now
     });
 
     this.resetTimer();
     this.startTimer();
-    return { success: true };
+    return {
+      success: true,
+      requiresPayment: false,
+      session: { ...session, status: 'active', startedAt: now, date: now, timeSlot: startTimeSlot }
+    };
+  }
+
+  /** Mark a pre-session payment as paid and start the active session immediately */
+  async markPaidAndStartSession(
+    sessionId: string,
+    paymentMethod: string = 'UPI',
+    razorpayPaymentId?: string
+  ): Promise<void> {
+    const sessionRef = doc(this.firestore, 'sessions', sessionId);
+    const nowDate = new Date();
+    const now = nowDate.toISOString();
+    const startTimeSlot = nowDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    await updateDoc(sessionRef, {
+      paymentStatus: 'paid',
+      paymentMethod,
+      razorpayPaymentId: razorpayPaymentId || '',
+      status: 'active' as SessionStatus,
+      startedAt: now,
+      date: now,
+      timeSlot: startTimeSlot,
+      updatedAt: now
+    });
+  }
+
+  /** Cancel/dismiss an unpaid or unused pending session (no fee/earning calculation) */
+  async cancelPendingSession(sessionId: string): Promise<void> {
+    const sessionRef = doc(this.firestore, 'sessions', sessionId);
+    const now = new Date().toISOString();
+    await updateDoc(sessionRef, {
+      status: 'cancelled' as SessionStatus,
+      fee: 0,
+      sessionValue: 0,
+      duration: 0,
+      updatedAt: now
+    });
   }
 
   /** Create a new session directly (legacy fallback) */
@@ -309,21 +393,29 @@ export class SessionService {
     const sessionSnap = await getDoc(sessionRef);
     const sessData = sessionSnap.exists() ? (sessionSnap.data() as Session) : null;
 
-    const isCovered = sessData?.isCoveredBySubscription || fee === 0;
+    const isCovered = !!sessData?.isCoveredBySubscription;
 
     // If session is covered by patient's plan, deduct session & auto-expire if remaining reaches 0
     if (isCovered && sessData?.patientId) {
       await this.subscriptionService.decrementSession(sessData.patientId);
     }
 
-    const paymentStatus = forcedPaymentStatus ? forcedPaymentStatus : (isCovered ? 'paid' : 'pending');
+    const paymentStatus = forcedPaymentStatus
+      ? forcedPaymentStatus
+      : (isCovered || sessData?.paymentStatus === 'paid' ? 'paid' : 'pending');
     const sessionValue = sessData?.sessionValue || calculateSessionEarning({
       isCoveredBySubscription: isCovered,
       planName: sessData?.planName,
       fee
     });
 
-    const now = new Date().toISOString();
+    const endDate = new Date();
+    const now = endDate.toISOString();
+    const startIso = sessData?.startedAt || sessData?.createdAt || now;
+    const startTimeStr = new Date(startIso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const endTimeStr = endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timeSlotRange = `${startTimeStr} - ${endTimeStr}`;
+
     await updateDoc(sessionRef, {
       status: 'completed' as SessionStatus,
       duration: durationMinutes,
@@ -331,7 +423,9 @@ export class SessionService {
       therapies,
       fee: isCovered ? 0 : fee,
       sessionValue,
+      startedAt: startIso,
       endedAt: now,
+      timeSlot: timeSlotRange,
       paymentStatus,
       updatedAt: now
     });

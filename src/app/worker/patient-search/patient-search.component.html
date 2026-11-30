@@ -100,6 +100,11 @@
           <span class="active-pulse-dot"></span>
           <span>Resume</span>
         </button>
+        } @else if (activeSess.status === 'pending_payment') {
+        <button type="button" class="btn-action-card btn-otp" (click)="onPatientAction(patient)"
+          [id]="'btn-pay-' + patient.userId">
+          <span>Payment Pending</span>
+        </button>
         } @else {
         <button type="button" class="btn-action-card btn-otp" (click)="onPatientAction(patient)"
           [id]="'btn-otp-' + patient.userId">
@@ -292,6 +297,52 @@
               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
+            }
+          </button>
+        </div>
+      </div>
+      }
+
+      <!-- STEP 3: Waiting for Patient Pre-Session Payment (No Active Plan) -->
+      @if (modalStep() === 'payment') {
+      <div class="modal-step-otp animate-fade-in">
+        <div class="modal-icon-bubble" style="background: #FEF3C7; color: #D97706;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+
+        <h3 class="modal-title">Payment Pending</h3>
+        <p class="modal-sub">
+          OTP verified for <strong>{{ selectedPatient()?.name }}</strong>. Waiting for patient to pay <strong>₹{{ walkInFee() }}</strong> from their app to start the session.
+        </p>
+
+        <div class="modal-notice" style="margin: 14px 0; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;">
+          <span class="live-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+          <span>Session will auto-start as soon as patient completes payment</span>
+        </div>
+
+        @if (paymentError()) {
+        <div class="modal-error-box">
+          <span>{{ paymentError() }}</span>
+        </div>
+        }
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-cancel" (click)="closeModal()" id="pay-wait-btn">
+            Keep Waiting
+          </button>
+          <button type="button" class="btn-confirm-start"
+            style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);"
+            (click)="dismissPendingPaymentSession()" [disabled]="isCancellingSession()"
+            id="pay-dismiss-session-btn">
+            @if (isCancellingSession()) {
+            <span class="spinner-sm"></span>
+            <span>Dismissing...</span>
+            } @else {
+            <span>Dismiss / End Session</span>
             }
           </button>
         </div>

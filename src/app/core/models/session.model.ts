@@ -1,4 +1,4 @@
-export type SessionStatus = 'pending_otp' | 'active' | 'completed' | 'pending' | 'cancelled';
+export type SessionStatus = 'pending_otp' | 'pending_payment' | 'active' | 'completed' | 'pending' | 'cancelled';
 
 export interface TherapyItem {
   id: string;
@@ -19,9 +19,12 @@ export interface Session {
   duration: number;         // in minutes
   status: SessionStatus;
   otp?: string;             // 4-digit verification code
-  startedAt?: any;          // Timestamp when OTP verified & timer started
+  otpVerifiedAt?: any;      // Timestamp when OTP was verified
+  startedAt?: any;          // Timestamp when OTP verified & timer started (or after pre-payment)
   endedAt?: any;            // Timestamp when session ended
   paymentStatus?: 'pending' | 'paid';
+  paymentMethod?: string;
+  razorpayPaymentId?: string;
   isCoveredBySubscription?: boolean;
   planName?: string;
   therapies: TherapyItem[];

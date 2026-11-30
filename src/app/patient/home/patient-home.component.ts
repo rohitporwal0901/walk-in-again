@@ -60,6 +60,10 @@ export class PatientHomeComponent implements OnInit, OnDestroy {
     this.patientSessions().find(s => s.status === 'pending_otp') || null
   );
 
+  pendingPaymentSession = computed(() =>
+    this.patientSessions().find(s => s.status === 'pending_payment' && s.paymentStatus !== 'paid') || null
+  );
+
   activeSession = computed(() =>
     this.patientSessions().find(s => s.status === 'active') || null
   );
@@ -256,7 +260,7 @@ export class PatientHomeComponent implements OnInit, OnDestroy {
   @HostListener('window:mouseup')
   onWindowMouseUp() {
     if (this.isPaySwiping()) {
-      const sess = this.unpaidCompletedSession();
+      const sess = this.pendingPaymentSession() || this.unpaidCompletedSession();
       if (sess) {
         this.onPaySwipeEnd(sess);
       } else {
@@ -287,7 +291,7 @@ export class PatientHomeComponent implements OnInit, OnDestroy {
 
   /** Confirm session payment with selected method (UPI, Card, Cash) */
   async confirmSessionPayment() {
-    const session = this.selectedSessionToPay() || this.unpaidCompletedSession();
+    const session = this.selectedSessionToPay() || this.pendingPaymentSession() || this.unpaidCompletedSession();
     if (!session || this.isPaying()) return;
 
     this.isPaying.set(true);
@@ -323,17 +327,30 @@ export class PatientHomeComponent implements OnInit, OnDestroy {
         durationMinutes: session.duration || 30
       });
 
-      // Mark session as paid in Firestore (advances progress bar and clears due prompt)
-      await this.sessionService.markSessionAsPaid(
-        session.sessionId,
-        method,
-        razorpayPaymentId
-      );
+      const isPreSessionPayment = session.status === 'pending_payment';
+      if (isPreSessionPayment) {
+        // Pre-session payment completed -> Start the active session immediately!
+        await this.sessionService.markPaidAndStartSession(
+          session.sessionId,
+          method,
+          razorpayPaymentId
+        );
+      } else {
+        // Legacy post-session payment
+        await this.sessionService.markSessionAsPaid(
+          session.sessionId,
+          method,
+          razorpayPaymentId
+        );
+      }
 
       this.showPaymentSheet.set(false);
+      this.dismissPayment.set(false);
       this.isPaying.set(false);
       this.resetPaySwipe();
-      this.router.navigate(['/patient/payments']);
+      if (!isPreSessionPayment) {
+        this.router.navigate(['/patient/payments']);
+      }
     } catch (err: any) {
       console.warn('Patient session payment cancelled or error:', err);
       this.paymentError.set(err?.message || 'Payment cancelled or failed. Please try again.');

@@ -8,6 +8,7 @@ import { Session } from '../../core/models/session.model';
 import { AuthService } from '../../core/services/auth.service';
 import { SessionService } from '../../core/services/session.service';
 import { AvatarService } from '../../core/services/avatar.service';
+import { PricingService } from '../../core/services/pricing.service';
 
 @Component({
   selector: 'app-patient-search',
@@ -20,6 +21,7 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
   private firestore = inject(Firestore);
   private auth = inject(AuthService);
   private sessionService = inject(SessionService);
+  private pricingService = inject(PricingService);
   readonly avatarService = inject(AvatarService);
   private router = inject(Router);
 
@@ -30,16 +32,21 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
 
   // Modal State
   showModal = signal<boolean>(false);
-  modalStep = signal<'confirm' | 'otp'>('confirm');
+  modalStep = signal<'confirm' | 'otp' | 'payment'>('confirm');
   selectedPatient = signal<PatientProfile | null>(null);
   activeSessionId = signal<string>('');
+  pendingPaymentSession = signal<Session | null>(null);
   isCreating = signal<boolean>(false);
   isVerifying = signal<boolean>(false);
+  isCancellingSession = signal<boolean>(false);
   otpError = signal<string>('');
+  paymentError = signal<string>('');
   otpDigits = signal<string[]>(['', '', '', '']);
+  walkInFee = computed(() => this.pendingPaymentSession()?.fee || this.pricingService.walkInFee());
 
   private usersUnsub: Unsubscribe | null = null;
   private activeSessionsUnsub: Unsubscribe | null = null;
+  private paymentSessionUnsub: Unsubscribe | null = null;
 
   filteredPatients = computed(() => {
     const queryTerm = this.searchQuery().trim().toLowerCase();
@@ -102,6 +109,10 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
       this.activeSessionsUnsub();
       this.activeSessionsUnsub = null;
     }
+    if (this.paymentSessionUnsub) {
+      this.paymentSessionUnsub();
+      this.paymentSessionUnsub = null;
+    }
   }
 
   onSearch(value: string) {
@@ -113,7 +124,7 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
     const pid = patient.uid || patient.userId || patient.mobileNumber;
     return this.activeSessions().find(
       s => (s.patientId === pid || s.patientMobile === patient.mobileNumber) &&
-        (s.status === 'active' || s.status === 'pending_otp')
+        (s.status === 'active' || s.status === 'pending_otp' || s.status === 'pending_payment')
     );
   }
 
@@ -153,6 +164,16 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
         this.showModal.set(true);
         setTimeout(() => this.focusId('otp-0'), 200);
         return;
+      } else if (active.status === 'pending_payment') {
+        // OTP verified, waiting for pre-session payment -> Open Payment step
+        this.selectedPatient.set(patient);
+        this.activeSessionId.set(active.sessionId);
+        this.pendingPaymentSession.set(active);
+        this.paymentError.set('');
+        this.modalStep.set('payment');
+        this.showModal.set(true);
+        this.watchPendingPaymentSession(active.sessionId);
+        return;
       }
     }
 
@@ -165,13 +186,20 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
   }
 
   closeModal() {
+    if (this.paymentSessionUnsub) {
+      this.paymentSessionUnsub();
+      this.paymentSessionUnsub = null;
+    }
     this.showModal.set(false);
     this.selectedPatient.set(null);
     this.activeSessionId.set('');
+    this.pendingPaymentSession.set(null);
     this.otpDigits.set(['', '', '', '']);
     this.otpError.set('');
+    this.paymentError.set('');
     this.isCreating.set(false);
     this.isVerifying.set(false);
+    this.isCancellingSession.set(false);
   }
 
   /** Worker confirms start in Step 1 */
@@ -269,8 +297,16 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
 
       if (res.success) {
         const sessId = this.activeSessionId();
-        this.closeModal();
-        this.router.navigate(['/worker/session', sessId]);
+        if (res.requiresPayment) {
+          // Non-subscription patient: payment MUST happen before session starts
+          this.pendingPaymentSession.set(res.session || null);
+          this.paymentError.set('');
+          this.modalStep.set('payment');
+          this.watchPendingPaymentSession(sessId);
+        } else {
+          this.closeModal();
+          this.router.navigate(['/worker/session', sessId]);
+        }
       } else {
         this.otpError.set(res.message || 'Incorrect OTP. Please check with patient.');
         this.otpDigits.set(['', '', '', '']);
@@ -279,6 +315,41 @@ export class PatientSearchComponent implements OnInit, OnDestroy {
     } catch (e: any) {
       this.isVerifying.set(false);
       this.otpError.set('Verification failed. Please try again.');
+    }
+  }
+
+  /** Watch session in real-time so if patient pays on their phone, session auto-starts */
+  private watchPendingPaymentSession(sessionId: string) {
+    if (this.paymentSessionUnsub) {
+      this.paymentSessionUnsub();
+      this.paymentSessionUnsub = null;
+    }
+    this.paymentSessionUnsub = this.sessionService.listenToSession(sessionId, (sess) => {
+      if (sess && sess.status === 'active') {
+        this.sessionService.syncTimerFromStartedAt(sess.startedAt);
+        this.closeModal();
+        this.router.navigate(['/worker/session', sessionId]);
+      } else if (sess && sess.status === 'cancelled') {
+        this.closeModal();
+      }
+    });
+  }
+
+  /** Worker dismisses/cancels an unpaid session (marks as unused/cancelled with 0 calculation) */
+  async dismissPendingPaymentSession() {
+    const sessId = this.activeSessionId();
+    if (!sessId || this.isCancellingSession()) return;
+
+    this.isCancellingSession.set(true);
+    this.paymentError.set('');
+
+    try {
+      await this.sessionService.cancelPendingSession(sessId);
+      this.closeModal();
+    } catch (err: any) {
+      console.error('Failed to cancel pending session:', err);
+      this.paymentError.set(err?.message || 'Could not dismiss session. Please try again.');
+      this.isCancellingSession.set(false);
     }
   }
 

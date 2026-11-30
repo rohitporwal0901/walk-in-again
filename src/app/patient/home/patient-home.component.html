@@ -102,6 +102,22 @@
     </div>
     }
 
+    <!-- 1b. Pre-Session Payment Banner (When OTP verified & no active plan) -->
+    @if (pendingPaymentSession(); as paySess) {
+    <div class="active-session-banner animate-fade-in" style="border-left: 4px solid #F59E0B; cursor: pointer;" (click)="dismissPayment.set(false)">
+      <div class="session-badge-row">
+        <div class="live-dot-wrap">
+          <span class="live-dot" style="background: #F59E0B;"></span>
+          <span class="session-badge-title">OTP Verified · Payment Required</span>
+        </div>
+        <span class="live-status-pill" style="background: #FEF3C7; color: #B45309;">Tap to Pay ₹{{ paySess.fee || defaultWalkInFee() }}</span>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 12.5px; color: #475569;">
+        Complete payment to start your session with {{ formatDoctorName(paySess.workerName) }}.
+      </p>
+    </div>
+    }
+
     <!-- Real Treatment Progress Card -->
     <div class="treatment-hero-card">
       <!-- BG Image Layer -->
@@ -408,8 +424,8 @@
   </div>
   }
 
-  <!-- PAYMENT LOCK OVERLAY: Due session payment card -->
-  @if (!dismissPayment() && unpaidCompletedSession(); as completedSess) {
+  <!-- PAYMENT LOCK OVERLAY: Pre-Session or Due session payment card -->
+  @if (!dismissPayment() && (pendingPaymentSession() || unpaidCompletedSession()); as completedSess) {
     <div class="payment-lock-overlay" id="payment-lock-overlay" aria-modal="true" role="dialog">
 
       <!-- Blur shield covering everything below -->
@@ -420,7 +436,7 @@
         <div class="in">
 
           <div class="top">
-            <span class="badge"><span class="dot"></span>PLAN PAYMENT</span>
+            <span class="badge"><span class="dot"></span>{{ completedSess.status === 'pending_payment' ? 'PAY TO START SESSION' : 'SESSION PAYMENT' }}</span>
             <button type="button" class="x" (click)="dismissPayment.set(true)" aria-label="Close" id="due-sheet-close">✕</button>
           </div>
 

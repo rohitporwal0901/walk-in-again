@@ -22,6 +22,9 @@ interface FormattedSession {
   durationMinutes: number;
   dateStr: string;
   timeStr: string;
+  startTimeStr: string;
+  endTimeStr: string;
+  timeRangeStr: string;
   rawTimestamp: number;
 }
 
@@ -220,7 +223,19 @@ interface FormattedSession {
                     <td class="col-id">
                       <div class="id-cell">
                         <strong class="session-id">#{{ sess.id.length > 8 ? sess.id.slice(0, 8) : sess.id }}</strong>
-                        <span class="session-date">{{ sess.dateStr }} • {{ sess.timeStr }}</span>
+                        <div class="session-date-row">
+                          <span class="session-date">{{ sess.dateStr }} • {{ sess.timeStr }}</span>
+                          <span class="time-clock-tooltip-wrap" tabindex="0" aria-label="Session time details"
+                            (mouseenter)="showTimeTooltip($event, sess)"
+                            (focus)="showTimeTooltip($event, sess)"
+                            (mouseleave)="hideTimeTooltip()"
+                            (blur)="hideTimeTooltip()">
+                            <svg class="clock-trigger-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10"></circle>
+                              <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                          </span>
+                        </div>
                       </div>
                     </td>
 
@@ -393,6 +408,25 @@ interface FormattedSession {
           }
         }
       </div>
+      <!-- Floating Fixed Time Tooltip (never clipped by table container) -->
+      @if (hoveredSession(); as hSess) {
+        <div class="time-hover-tooltip time-hover-tooltip--fixed"
+          [style.top.px]="tooltipPos().top"
+          [style.left.px]="tooltipPos().left">
+          <div class="tooltip-row">
+            <span class="t-lbl">Start Time</span>
+            <strong class="t-val">{{ hSess.startTimeStr }}</strong>
+          </div>
+          <div class="tooltip-row">
+            <span class="t-lbl">End Time</span>
+            <strong class="t-val">{{ hSess.endTimeStr }}</strong>
+          </div>
+          <div class="tooltip-row tooltip-range-row">
+            <span class="t-lbl">Time Range</span>
+            <strong class="t-val t-accent">{{ hSess.timeRangeStr }}</strong>
+          </div>
+        </div>
+      }
     </div>
   `,
   styles: [`
@@ -982,9 +1016,93 @@ interface FormattedSession {
       font-weight: 700;
     }
 
+    .session-date-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .session-date {
       font-size: 11.5px;
       color: #64748B;
+    }
+
+    .time-clock-tooltip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      color: #0284C7;
+      background: rgba(2, 132, 199, 0.10);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: rgba(2, 132, 199, 0.20);
+        transform: scale(1.08);
+        outline: none;
+
+        .time-hover-tooltip {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(-50%) translateX(0);
+        }
+      }
+    }
+
+    .time-hover-tooltip {
+      position: fixed;
+      transform: translateY(-50%);
+      min-width: 210px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      color: #F8FAFC;
+      z-index: 99999;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+      animation: fadeIn 0.15s ease;
+
+      .tooltip-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 11.5px;
+      }
+
+      .tooltip-range-row {
+        padding-top: 5px;
+        margin-top: 2px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .t-lbl {
+        color: #94A3B8;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .t-val {
+        color: #FFFFFF;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .t-accent {
+        color: #38BDF8;
+      }
     }
 
     .patient-cell {
@@ -1598,6 +1716,23 @@ export class AdminSessionsComponent implements OnInit, OnDestroy {
 
   sessions = signal<FormattedSession[]>([]);
   isLoading = signal<boolean>(true);
+  hoveredSession = signal<FormattedSession | null>(null);
+  tooltipPos = signal<{ top: number; left: number }>({ top: 0, left: 0 });
+
+  showTimeTooltip(event: Event, sess: FormattedSession) {
+    const el = event.currentTarget as HTMLElement;
+    const rect = el.getBoundingClientRect();
+    const clampedTop = Math.min(Math.max(rect.top + rect.height / 2, 60), window.innerHeight - 70);
+    this.tooltipPos.set({
+      top: clampedTop,
+      left: rect.right + 10
+    });
+    this.hoveredSession.set(sess);
+  }
+
+  hideTimeTooltip() {
+    this.hoveredSession.set(null);
+  }
 
   searchQuery = signal<string>('');
   selectedStatus = signal<string>('All');
@@ -1765,6 +1900,28 @@ export class AdminSessionsComponent implements OnInit, OnDestroy {
           }
         }
 
+        const formatTimeOnly = (val: any): string => {
+          if (!val) return '';
+          let ms = 0;
+          if (typeof val.toMillis === 'function') ms = val.toMillis();
+          else if (val.seconds) ms = val.seconds * 1000;
+          else if (typeof val === 'number') ms = val;
+          else {
+            const p = new Date(val).getTime();
+            if (!isNaN(p)) ms = p;
+          }
+          if (!ms) return '';
+          return new Date(ms).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        };
+
+        const startTimeStr = formatTimeOnly(s.startedAt || s.createdAt || s.date) || timeStr;
+        const endTimeStr = s.endedAt
+          ? formatTimeOnly(s.endedAt)
+          : (s.status === 'active' ? 'In Progress' : s.status === 'cancelled' ? 'Cancelled' : 'Pending');
+        const timeRangeStr = (s.timeSlot && s.timeSlot.includes('-'))
+          ? s.timeSlot
+          : (s.endedAt ? `${startTimeStr} - ${endTimeStr}` : `${startTimeStr} → ${endTimeStr}`);
+
         // Safely extract therapies as string array
         let therapyList: string[] = [];
         if (Array.isArray(s.therapies)) {
@@ -1808,6 +1965,9 @@ export class AdminSessionsComponent implements OnInit, OnDestroy {
           durationMinutes: Number(s.duration) || Number((s as any).durationMinutes) || 45,
           dateStr,
           timeStr,
+          startTimeStr,
+          endTimeStr,
+          timeRangeStr,
           rawTimestamp
         });
       });

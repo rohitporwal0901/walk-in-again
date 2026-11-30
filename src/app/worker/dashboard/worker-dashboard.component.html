@@ -136,15 +136,19 @@
         <div class="mini-header-label">Registered in clinic</div>
         <div class="mini-metric-value">{{ totalPatientsCount() }}</div>
 
-        <!-- Overlapping Patient Avatar Chips -->
+        <!-- Overlapping Patient Avatar Chips (Real patients only) -->
+        @if (recentPatientAvatars().length > 0) {
         <div class="avatar-chips-stack" aria-label="Registered Patients">
           <div class="avatar-chip" *ngFor="let p of recentPatientAvatars()" [title]="p.name">
-            <img [src]="avatarService.getPatientAvatar(p.name)" [alt]="p.name" class="avatar-photo-img" />
+            <img [src]="avatarService.getPatientAvatar(p.name, p.gender)" [alt]="p.name" class="avatar-photo-img" />
           </div>
           <div class="avatar-chip chip-more" *ngIf="remainingPatientsCount() > 0" title="More patients">
             +{{ remainingPatientsCount() }}
           </div>
         </div>
+        } @else {
+        <div class="mini-subtext" style="font-size: 11px; color: #64748B; margin-top: 4px;">No patients yet</div>
+        }
       </div>
     </div>
   </div>
@@ -272,6 +276,13 @@
             [id]="'start-' + session.sessionId">
             Enter OTP
           </button>
+          } @else if (session.status === 'pending_payment') {
+          <button type="button" class="btn-start btn-active" routerLink="/worker/search"
+            [id]="'pay-' + session.sessionId">
+            Payment Pending
+          </button>
+          } @else if (session.status === 'cancelled') {
+          <span class="status-badge" style="background: #FEE2E2; color: #DC2626;">Cancelled</span>
           } @else {
           <button type="button" class="btn-start" (click)="startSession(session)" [id]="'start-' + session.sessionId">
             Start

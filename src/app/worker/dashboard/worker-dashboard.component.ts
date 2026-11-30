@@ -41,6 +41,7 @@ export class WorkerDashboardComponent implements OnDestroy {
 
   allWorkerSessions = signal<Session[]>([]);
   registeredPatientsCount = signal<number>(0);
+  registeredPatientsList = signal<Array<{ name: string; gender?: string }>>([]);
   isLoading = signal<boolean>(true);
 
   private parseDate(val: any): Date | null {
@@ -55,6 +56,8 @@ export class WorkerDashboardComponent implements OnDestroy {
   todaySessions = computed(() => {
     const todayStr = new Date().toDateString();
     return this.allWorkerSessions().filter(s => {
+      if (s.status === 'cancelled') return false;
+
       const d = this.parseDate(s.date) || this.parseDate(s.createdAt);
       const u = this.parseDate(s.updatedAt);
       const isDateToday = d ? d.toDateString() === todayStr : false;
@@ -140,8 +143,9 @@ export class WorkerDashboardComponent implements OnDestroy {
       d.setDate(monday.getDate() + i);
       const dStr = d.toDateString();
 
-      // Find sessions on this calendar day
+      // Find sessions on this calendar day (exclude cancelled/unused sessions)
       const daySessions = sessions.filter(s => {
+        if (s.status === 'cancelled') return false;
         const sDate = this.parseDate(s.date) || this.parseDate(s.createdAt) || this.parseDate(s.updatedAt);
         return sDate ? sDate.toDateString() === dStr : false;
       });
@@ -189,12 +193,13 @@ export class WorkerDashboardComponent implements OnDestroy {
   });
 
   /**
-   * First 3 unique patient avatars with initials & soft medical colors
+   * First 3 unique real patient avatars (no dummy fallbacks)
    */
   readonly recentPatientAvatars = computed(() => {
     const sessions = this.allWorkerSessions();
+    const registered = this.registeredPatientsList();
     const seen = new Set<string>();
-    const list: Array<{ initial: string; name: string; bg: string; text: string }> = [];
+    const list: Array<{ initial: string; name: string; gender?: string; bg: string; text: string }> = [];
 
     for (const s of sessions) {
       const name = (s.patientName || '').trim();
@@ -203,30 +208,31 @@ export class WorkerDashboardComponent implements OnDestroy {
         const initial = name.charAt(0).toUpperCase();
         const colors = this.getAvatarColor(name);
         list.push({ initial, name, bg: colors.bg, text: colors.text });
-        if (list.length >= 3) break;
+        if (list.length >= 3) return list;
       }
     }
 
-    const fallbacks = [
-      { initial: 'P', name: 'Patient', bg: '#E0F2FE', text: '#0284C7' },
-      { initial: 'A', name: 'Patient', bg: '#EDE9FE', text: '#7C3AED' },
-      { initial: 'R', name: 'Patient', bg: '#FCE7F3', text: '#DB2777' },
-    ];
+      for (const p of registered) {
+        const name = (p.name || '').trim();
+        if (name && !seen.has(name.toLowerCase())) {
+          seen.add(name.toLowerCase());
+          const initial = name.charAt(0).toUpperCase();
+          const colors = this.getAvatarColor(name);
+          list.push({ initial, name, gender: p.gender, bg: colors.bg, text: colors.text });
+          if (list.length >= 3) break;
+        }
+      }
 
-    while (list.length < 3) {
-      list.push(fallbacks[list.length]);
-    }
-
-    return list;
-  });
+      return list;
+    });
 
   /**
-   * Remaining patients count after 3 avatars
+   * Remaining patients count after shown avatars (never fake)
    */
   readonly remainingPatientsCount = computed(() => {
     const total = this.totalPatientsCount();
     const shown = this.recentPatientAvatars().length;
-    return total > shown ? total - shown : (total > 3 ? total - 3 : 5);
+    return Math.max(0, total - shown);
   });
 
   constructor() {
@@ -236,6 +242,14 @@ export class WorkerDashboardComponent implements OnDestroy {
       const q = query(usersRef, where('role', '==', 'patient'));
       this.usersUnsub = onSnapshot(q, snap => {
         this.registeredPatientsCount.set(snap.size);
+        const pts: Array<{ name: string; gender?: string }> = [];
+        snap.forEach(d => {
+          const data = d.data() as any;
+          if (data?.name) {
+            pts.push({ name: data.name, gender: data.gender });
+          }
+        });
+        this.registeredPatientsList.set(pts);
       }, err => {
         console.warn('Error loading registered patients:', err);
       });
@@ -309,6 +323,9 @@ export class WorkerDashboardComponent implements OnDestroy {
   }
 
   startSession(session: Session) {
+    if (session.status === 'cancelled' || session.status === 'pending_payment' || session.status === 'pending_otp') {
+      return;
+    }
     this.router.navigate(['/worker/session', session.sessionId]);
   }
 
