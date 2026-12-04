@@ -8,42 +8,101 @@ import { AuthService } from '../../core/services/auth.service';
   standalone: true,
   imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive],
   template: `
-    <div class="mobile-shell" style="background: #EBF5F9;">
-      <main class="page-scroll">
+    <div class="ac-app-shell">
+      <!-- Desktop / Tablet Left Navigation Rail -->
+      <aside class="ac-sidebar" aria-label="Patient Navigation">
+        <div class="ac-brand-block">
+          <div class="ac-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <div class="ac-brand-text">
+            <span class="ac-brand-name">Walk In Again</span>
+            <span class="ac-brand-role">Patient Portal</span>
+          </div>
+        </div>
+
+        <nav class="ac-sidebar-nav">
+          <a routerLink="home" routerLinkActive="active" class="ac-nav-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a routerLink="sessions" routerLinkActive="active" class="ac-nav-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>My Sessions</span>
+          </a>
+          <a routerLink="payments" routerLinkActive="active" class="ac-nav-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+              <line x1="1" y1="10" x2="23" y2="10"></line>
+            </svg>
+            <span>Payments</span>
+          </a>
+          <a routerLink="subscription" routerLinkActive="active" class="ac-nav-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Care Plans</span>
+          </a>
+        </nav>
+
+        <div class="ac-sidebar-footer">
+          <button class="ac-logout-rail-btn" (click)="openLogoutConfirm()" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Viewport -->
+      <main class="ac-main-viewport">
         <router-outlet></router-outlet>
       </main>
 
-      <!-- Bottom Nav -->
-      <nav class="bottom-nav">
-        <a routerLink="home" routerLinkActive="active" class="nav-item" id="pt-nav-home">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Mobile Floating Bottom Navigation -->
+      <nav class="ac-bottom-nav" aria-label="Mobile Navigation">
+        <a routerLink="home" routerLinkActive="active" class="ac-bottom-item" id="pt-nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
           <span>Home</span>
         </a>
-        <a routerLink="sessions" routerLinkActive="active" class="nav-item" id="pt-nav-sessions">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <a routerLink="sessions" routerLinkActive="active" class="ac-bottom-item" id="pt-nav-sessions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
           <span>Sessions</span>
         </a>
-        <a routerLink="payments" routerLinkActive="active" class="nav-item" id="pt-nav-payments">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <a routerLink="payments" routerLinkActive="active" class="ac-bottom-item" id="pt-nav-payments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
             <line x1="1" y1="10" x2="23" y2="10"></line>
           </svg>
           <span>Payments</span>
         </a>
-        <a routerLink="subscription" routerLinkActive="active" class="nav-item" id="pt-nav-plans">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+        <a routerLink="subscription" routerLinkActive="active" class="ac-bottom-item" id="pt-nav-plans">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
           </svg>
           <span>Plans</span>
         </a>
-        <button class="nav-item" (click)="openLogoutConfirm()" id="pt-nav-logout" type="button" aria-label="Logout">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="ac-bottom-item ac-bottom-item--danger" (click)="openLogoutConfirm()" id="pt-nav-logout" type="button" aria-label="Logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
             <line x1="21" y1="12" x2="9" y2="12"></line>
@@ -54,8 +113,8 @@ import { AuthService } from '../../core/services/auth.service';
 
       <!-- Logout Confirmation Modal -->
       @if (showLogoutConfirm()) {
-        <div class="logout-modal-backdrop" (click)="closeLogoutConfirm()">
-          <div class="logout-modal-card" (click)="$event.stopPropagation()">
+        <div class="ac-modal-backdrop" (click)="closeLogoutConfirm()">
+          <div class="ac-modal-panel logout-modal-card" (click)="$event.stopPropagation()">
             <div class="modal-icon-bubble">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -65,11 +124,11 @@ import { AuthService } from '../../core/services/auth.service';
             </div>
 
             <h3 class="modal-title">Sign Out</h3>
-            <p class="modal-desc">Are you sure you want to log out of your Patient account?</p>
+            <p class="modal-desc">Are you sure you want to sign out of your Patient portal?</p>
 
             <div class="modal-actions">
               <button type="button" class="btn-cancel" (click)="closeLogoutConfirm()" id="pt-logout-cancel">
-                Cancel
+                Stay Signed In
               </button>
               <button type="button" class="btn-confirm-logout" (click)="confirmLogout()" id="pt-logout-confirm">
                 Yes, Sign Out
@@ -81,56 +140,35 @@ import { AuthService } from '../../core/services/auth.service';
     </div>
   `,
   styles: [`
-    .logout-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      animation: fadeIn 0.18s ease;
-    }
-
     .logout-modal-card {
-      background: #FFFFFF;
-      border-radius: 22px;
-      padding: 24px 20px;
-      width: 100%;
-      max-width: 320px;
+      max-width: 380px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .modal-icon-bubble {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
       background: #FEE2E2;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+      margin: 0 auto 16px;
     }
 
     .modal-title {
-      font-size: 18px;
+      font-family: var(--ac-font-display);
+      font-size: 20px;
       font-weight: 800;
-      color: #0F172A;
+      color: var(--ac-obsidian);
       margin: 0 0 6px;
-      letter-spacing: -0.01em;
     }
 
     .modal-desc {
-      font-size: 13.5px;
-      color: #64748B;
-      margin: 0 0 20px;
-      line-height: 1.45;
+      font-size: 14px;
+      color: var(--ac-text-secondary);
+      margin: 0 0 22px;
+      line-height: 1.5;
     }
 
     .modal-actions {
@@ -140,52 +178,38 @@ import { AuthService } from '../../core/services/auth.service';
 
     .btn-cancel {
       flex: 1;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1.5px solid #E2E8F0;
-      background: #F8FAFC;
-      color: #334155;
-      font-size: 13.5px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--ac-border);
+      background: var(--ac-surface-muted);
+      color: var(--ac-obsidian);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease;
 
       &:hover {
-        background: #F1F5F9;
+        background: var(--ac-border);
       }
     }
 
     .btn-confirm-logout {
       flex: 1;
-      padding: 12px;
-      border-radius: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
       border: none;
       background: #DC2626;
       color: #FFFFFF;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
       transition: background 0.15s ease, transform 0.15s ease;
 
       &:hover {
         background: #B91C1C;
         transform: translateY(-1px);
       }
-
-      &:active {
-        transform: scale(0.98);
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes scaleUp {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
     }
   `]
 })

@@ -1,151 +1,108 @@
-<!-- Patient Search Page (With Session OTP & Single-Session Check) -->
-<div class="patient-search-container">
+<div class="ac-page-container patient-search-v2">
 
-  <!-- Top Navigation Header -->
-  <header class="top-nav-bar">
-    <button type="button" class="back-btn" (click)="goBack()" aria-label="Go Back" id="search-back-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-    </button>
-    <h1 class="page-title">Patient Search</h1>
-    <div class="header-placeholder"></div>
+  <!-- Header -->
+  <header class="ac-subpage-header">
+    <div class="ac-header-left">
+      <button type="button" class="ac-back-btn" (click)="goBack()" aria-label="Go Back" id="search-back-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div>
+        <h1 class="ac-page-title">Patient Search</h1>
+        <p class="ac-page-subtitle">Find registered patients &amp; initiate walk-in sessions</p>
+      </div>
+    </div>
   </header>
 
   <!-- Search Input Bar -->
-  <div class="search-input-wrapper">
-    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2"
-      stroke-linecap="round" stroke-linejoin="round">
+  <div class="search-bar-v2">
+    <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="8"></circle>
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
-    <input id="patient-search-input" type="search" class="search-field" placeholder="Search by name or mobile..."
-      [value]="searchQuery()" (input)="onSearch($any($event.target).value)" autocomplete="off" />
+    <input id="patient-search-input" type="search" class="search-field"
+      placeholder="Search by patient name or mobile number..." [value]="searchQuery()"
+      (input)="onSearch($any($event.target).value)" autocomplete="off" />
     @if (searchQuery()) {
-    <button type="button" class="clear-btn" (click)="onSearch('')" aria-label="Clear search">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
+    <button type="button" class="clear-btn" (click)="onSearch('')" aria-label="Clear search">✕</button>
     }
   </div>
 
   <!-- Loading State -->
   @if (isLoading()) {
-  <div class="patients-card-list">
-    @for (i of [1, 2, 3, 4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; track i) {
-    <div class="patient-list-row skeleton-row">
-      <div class="skeleton-avatar"></div>
-      <div class="skeleton-info">
-        <div class="skeleton-line skeleton-title"></div>
-        <div class="skeleton-line skeleton-sub"></div>
-        <div class="skeleton-line skeleton-meta"></div>
-      </div>
-      <div class="skeleton-arrow"></div>
-    </div>
+  <div class="patients-grid-v2">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+    <div class="ac-shimmer" style="height: 108px; border-radius: 18px;"></div>
     }
   </div>
   } @else {
-  <!-- Patients List (Modern Elevated Cards) -->
   @if (filteredPatients().length > 0) {
-  <div class="patients-cards-wrapper">
-    @for (patient of filteredPatients(); track patient.userId; let i = $index) {
-    <div class="patient-elevated-card" [id]="'patient-row-' + patient.userId">
-      <!-- Left: Avatar (Squircle Matching Reference Screen) -->
-      <div class="patient-avatar">
-        <img [src]="avatarService.getPatientAvatar(patient.name, patient.gender)" [alt]="patient.name" class="avatar-photo-img" />
-      </div>
+  <div class="patients-grid-v2">
+    @for (patient of filteredPatients(); track patient.userId) {
+    <article class="ac-card patient-card-v2" [id]="'patient-row-' + patient.userId">
+      <div class="pt-card-left">
+        <div class="pt-av-squircle">
+          <img [src]="avatarService.getPatientAvatar(patient.name, patient.gender)" [alt]="patient.name"
+            class="avatar-photo-img" />
+        </div>
 
-      <!-- Middle: Patient Info -->
-      <div class="patient-info">
-        <div class="patient-name-row">
-          <h3 class="patient-name">{{ patient.name }}</h3>
-          @if (patient.subscriptionStatus === 'active') {
-          <span class="active-member-badge">
-            <span class="active-dot"></span>
-            Active Plan
-          </span>
+        <div class="pt-info-col">
+          <div class="pt-name-row">
+            <h3 class="pt-name">{{ patient.name }}</h3>
+            @if (patient.subscriptionStatus === 'active') {
+            <span class="active-plan-pill"><span class="dot"></span>Active Plan</span>
+            }
+          </div>
+          <p class="pt-phone ac-tabular">+91 {{ patient.mobileNumber }}</p>
+          @if (patient.condition || patient.problemArea) {
+          <span class="condition-tag">{{ patient.condition || patient.problemArea }}</span>
           }
         </div>
-
-        <p class="patient-mobile">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-            </path>
-          </svg>
-          +91 {{ patient.mobileNumber }}
-        </p>
-
-        @if (patient.condition || patient.problemArea) {
-        <div class="patient-condition-row">
-          <span class="condition-pill">
-            {{ patient.condition || patient.problemArea }}
-          </span>
-        </div>
-        }
       </div>
 
-      <!-- Right: Action Button -->
-      <div class="patient-action">
+      <div class="pt-card-action">
         @if (getActiveSession(patient); as activeSess) {
         @if (activeSess.status === 'active') {
-        <button type="button" class="btn-action-card btn-resume" (click)="onPatientAction(patient)"
+        <button type="button" class="action-btn action-btn--live" (click)="onPatientAction(patient)"
           [id]="'btn-resume-' + patient.userId">
-          <span class="active-pulse-dot"></span>
-          <span>Resume</span>
+          Resume
         </button>
         } @else if (activeSess.status === 'pending_payment') {
-        <button type="button" class="btn-action-card btn-otp" (click)="onPatientAction(patient)"
+        <button type="button" class="action-btn action-btn--amber" (click)="onPatientAction(patient)"
           [id]="'btn-pay-' + patient.userId">
-          <span>Payment Pending</span>
+          Payment Pending
         </button>
         } @else {
-        <button type="button" class="btn-action-card btn-otp" (click)="onPatientAction(patient)"
+        <button type="button" class="action-btn action-btn--amber" (click)="onPatientAction(patient)"
           [id]="'btn-otp-' + patient.userId">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Enter OTP</span>
+          Enter OTP
         </button>
         }
         } @else {
-        <button type="button" class="btn-action-card btn-start" (click)="onPatientAction(patient)"
+        <button type="button" class="action-btn" (click)="onPatientAction(patient)"
           [id]="'btn-start-' + patient.userId">
-          <span>Start</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-            <polygon points="6 3 20 12 6 21 6 3"></polygon>
-          </svg>
+          Start ▶
         </button>
         }
       </div>
-    </div>
+    </article>
     }
   </div>
   } @else {
-  <!-- Empty Results State -->
-  <div class="empty-results-centered">
+  <div class="ac-card empty-results-v2">
     <div class="empty-icon-wrap">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
     </div>
-    <h3 class="empty-title">No Patients Found</h3>
-    <p class="empty-subtitle">
-      @if (searchQuery()) {
-      No registered patient matches "{{ searchQuery() }}".
-      } @else {
-      No registered patients found in clinic records.
-      }
+    <h3 class="empty-title ac-heading">No Patients Found</h3>
+    <p class="empty-sub">
+      @if (searchQuery()) { No registered patient matches "{{ searchQuery() }}". }
+      @else { No registered patients found in clinic records. }
     </p>
   </div>
   }
@@ -153,93 +110,49 @@
 
   <!-- Session Confirmation & OTP Modal -->
   @if (showModal()) {
-  <div class="session-modal-backdrop" (click)="closeModal()">
-    <div class="session-modal-card" (click)="$event.stopPropagation()">
-
-      <!-- Drag Indicator Pill (Mobile Sheet Look) -->
-      <div class="modal-drag-pill" aria-hidden="true"></div>
-
-      <!-- Close X Button -->
-
+  <div class="ac-modal-backdrop" (click)="closeModal()">
+    <div class="ac-modal-panel search-modal-v2" (click)="$event.stopPropagation()">
 
       <!-- STEP 1: Confirmation Dialog -->
       @if (modalStep() === 'confirm') {
-      <div class="modal-step-confirm animate-fade-in">
-        <h3 class="modal-title">Start Session</h3>
+      <div class="animate-fade-in">
+        <h3 class="modal-heading ac-heading">Start Therapy Session</h3>
 
         @if (selectedPatient(); as pt) {
-        <div class="selected-patient-box">
-          <div class="pt-av-wrapper">
-            <div class="pt-av">
-              <img [src]="avatarService.getPatientAvatar(pt.name, pt.gender)" [alt]="pt.name" class="avatar-photo-img" />
-            </div>
-            <span class="pt-active-dot" aria-hidden="true"></span>
+        <div class="selected-pt-card">
+          <div class="sel-av">
+            <img [src]="avatarService.getPatientAvatar(pt.name, pt.gender)" [alt]="pt.name" class="avatar-photo-img" />
           </div>
-
-          <div class="pt-meta">
-            <div class="pt-name-wrap">
-              <h4 class="pt-meta-name">{{ pt.name }}</h4>
+          <div class="sel-meta">
+            <div class="sel-name-row">
+              <h4 class="sel-name">{{ pt.name }}</h4>
               @if (pt.subscriptionStatus === 'active') {
-              <span class="pt-plan-badge">
-                <span class="active-dot"></span>
-                Active Plan
-              </span>
+              <span class="active-plan-pill">Active Plan</span>
               }
             </div>
-            <p class="pt-meta-phone">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                </path>
-              </svg>
-              <span>+91 {{ pt.mobileNumber }}</span>
-            </p>
-            <div class="pt-condition-wrap">
-              <span class="pt-meta-tag">{{ pt.condition || pt.problemArea || 'Walk-In Consultation' }}</span>
-            </div>
+            <p class="sel-phone ac-tabular">+91 {{ pt.mobileNumber }}</p>
+            <span class="condition-tag">{{ pt.condition || pt.problemArea || 'Walk-In Consultation' }}</span>
           </div>
         </div>
         }
 
-        <!-- Minimal Rapido-Style OTP Note -->
-        <div class="modal-notice">
-          <svg class="notice-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Requires 4-digit patient OTP verification</span>
+        <div class="otp-notice-strip">
+          <span>🔒 Requires 4-digit patient OTP verification</span>
         </div>
 
         @if (otpError()) {
-        <div class="modal-error-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <span>{{ otpError() }}</span>
-        </div>
+        <div class="modal-error">{{ otpError() }}</div>
         }
 
-        <div class="modal-actions-row">
-          <button type="button" class="btn-cancel" (click)="closeModal()" id="modal-cancel-btn">
-            Cancel
-          </button>
-          <button type="button" class="btn-confirm-start" (click)="confirmStartSession()" [disabled]="isCreating()"
+        <div class="modal-btn-row">
+          <button type="button" class="btn-secondary" (click)="closeModal()" id="modal-cancel-btn">Cancel</button>
+          <button type="button" class="btn-primary" (click)="confirmStartSession()" [disabled]="isCreating()"
             id="modal-confirm-btn">
             @if (isCreating()) {
             <span class="spinner-sm"></span>
             <span>Generating OTP...</span>
             } @else {
-            <span>Start Session</span>
-            <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
+            <span>Start Session →</span>
             }
           </button>
         </div>
@@ -248,101 +161,78 @@
 
       <!-- STEP 2: Worker Enters Patient OTP -->
       @if (modalStep() === 'otp') {
-      <div class="modal-step-otp animate-fade-in">
-        <div class="modal-icon-bubble bubble-emerald">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
+      <div class="modal-center animate-fade-in">
+        <div class="modal-badge-icon modal-badge-icon--emerald">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <polyline points="9 12 11 14 15 10"></polyline>
           </svg>
         </div>
 
-        <h3 class="modal-title">Enter Patient OTP</h3>
-        <p class="modal-sub">
-          Ask <strong>{{ selectedPatient()?.name }}</strong> for the 4-digit code
-        </p>
+        <h3 class="modal-heading ac-heading">Enter Patient OTP</h3>
+        <p class="modal-sub">Ask <strong>{{ selectedPatient()?.name }}</strong> for the 4-digit check-in code</p>
 
-        <!-- 4-Box PIN Input -->
         <div class="otp-boxes-grid">
           @for (digit of otpDigits(); track $index; let idx = $index) {
-          <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" [id]="'otp-' + idx" [value]="digit"
-            (input)="onOtpInput($event, idx)" (keydown.backspace)="onOtpBackspace($event, idx)" autocomplete="off" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input ac-tabular" [id]="'otp-' + idx"
+            [value]="digit" (input)="onOtpInput($event, idx)" (keydown.backspace)="onOtpBackspace($event, idx)"
+            autocomplete="off" />
           }
         </div>
 
         @if (otpError()) {
-        <div class="modal-error-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <span>{{ otpError() }}</span>
-        </div>
+        <div class="modal-error">{{ otpError() }}</div>
         }
 
-        <div class="modal-actions-row">
-          <button type="button" class="btn-cancel" (click)="closeModal()" id="otp-cancel-btn">
-            Cancel
-          </button>
-          <button type="button" class="btn-confirm-start" (click)="submitVerifyOtp()" [disabled]="isVerifying()"
+        <div class="modal-btn-row">
+          <button type="button" class="btn-secondary" (click)="closeModal()" id="otp-cancel-btn">Cancel</button>
+          <button type="button" class="btn-primary" (click)="submitVerifyOtp()" [disabled]="isVerifying()"
             id="otp-verify-btn">
             @if (isVerifying()) {
             <span class="spinner-sm"></span>
             <span>Verifying...</span>
             } @else {
-            <span>Verify & Start</span>
-            <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
+            <span>Verify &amp; Start ✓</span>
             }
           </button>
         </div>
       </div>
       }
 
-      <!-- STEP 3: Waiting for Patient Pre-Session Payment (No Active Plan) -->
+      <!-- STEP 3: Waiting for Patient Pre-Session Payment -->
       @if (modalStep() === 'payment') {
-      <div class="modal-step-otp animate-fade-in">
-        <div class="modal-icon-bubble" style="background: #FEF3C7; color: #D97706;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
+      <div class="modal-center animate-fade-in">
+        <div class="modal-badge-icon modal-badge-icon--amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
         </div>
 
-        <h3 class="modal-title">Payment Pending</h3>
+        <h3 class="modal-heading ac-heading">Payment Pending</h3>
         <p class="modal-sub">
-          OTP verified for <strong>{{ selectedPatient()?.name }}</strong>. Waiting for patient to pay <strong>₹{{ walkInFee() }}</strong> from their app to start the session.
+          OTP verified for <strong>{{ selectedPatient()?.name }}</strong>. Waiting for patient to pay <strong>₹{{
+            walkInFee() }}</strong> from their app.
         </p>
 
-        <div class="modal-notice" style="margin: 14px 0; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;">
-          <span class="live-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+        <div class="waiting-strip">
+          <span class="wait-dot"></span>
           <span>Session will auto-start as soon as patient completes payment</span>
         </div>
 
         @if (paymentError()) {
-        <div class="modal-error-box">
-          <span>{{ paymentError() }}</span>
-        </div>
+        <div class="modal-error">{{ paymentError() }}</div>
         }
 
-        <div class="modal-actions-row">
-          <button type="button" class="btn-cancel" (click)="closeModal()" id="pay-wait-btn">
-            Keep Waiting
-          </button>
-          <button type="button" class="btn-confirm-start"
-            style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);"
-            (click)="dismissPendingPaymentSession()" [disabled]="isCancellingSession()"
-            id="pay-dismiss-session-btn">
+        <div class="modal-btn-row">
+          <button type="button" class="btn-secondary" (click)="closeModal()" id="pay-wait-btn">Keep Waiting</button>
+          <button type="button" class="btn-danger" (click)="dismissPendingPaymentSession()"
+            [disabled]="isCancellingSession()" id="pay-dismiss-session-btn">
             @if (isCancellingSession()) {
             <span class="spinner-sm"></span>
             <span>Dismissing...</span>
             } @else {
-            <span>Dismiss / End Session</span>
+            <span>Dismiss Session</span>
             }
           </button>
         </div>

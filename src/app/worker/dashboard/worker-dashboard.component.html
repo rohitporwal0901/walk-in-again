@@ -1,5 +1,4 @@
-<!-- Worker Dashboard (Premium Layout Matching Second Screen Design System) -->
-<div class="worker-dashboard-container">
+<div class="ac-page-container worker-dashboard-v2">
 
   <!-- Toast notification on avatar update -->
   @if (avatarToastMsg()) {
@@ -9,170 +8,155 @@
   }
 
   <!-- Top Bar Header -->
-  <header class="top-bar">
-    <div class="user-greeting">
-      <h1 class="greeting-name">Hi {{ doctorDisplayName() }} <span class="wave-hand">👋</span></h1>
-      <div class="doctor-status-badge">
+  <header class="wk-topbar">
+    <div class="wk-greeting-col">
+      <div class="wk-status-pill">
         <span class="online-pulse-dot"></span>
-        <span class="status-text">Physiotherapy · Online</span>
+        <span>Physiotherapy · Online</span>
       </div>
+      <h1 class="wk-title ac-heading">Hi {{ doctorDisplayName() }}</h1>
     </div>
 
-    <!-- Doctor Profile Avatar with Camera Emoji Badge & File Upload -->
     <div class="header-avatar-container">
       <input type="file" #workerAvatarInput accept="image/*" class="hidden-file-input"
         (change)="onAvatarSelected($event)" />
-      <button type="button" class="profile-avatar-btn" (click)="workerAvatarInput.click()"
+      <button type="button" class="ac-avatar-trigger" (click)="workerAvatarInput.click()"
         title="Upload / Change Doctor Profile Picture" id="worker-avatar-upload-btn">
-        <div class="avatar-photo-wrap">
+        <div class="ac-avatar-inner">
           <img [src]="doctorAvatarUrl()" [alt]="doctorDisplayName()" class="avatar-photo-img" />
         </div>
-        <span class="camera-emoji-badge" aria-label="Upload photo">📷</span>
+        <span class="ac-camera-badge" aria-label="Upload photo">📷</span>
       </button>
     </div>
   </header>
 
-  <!-- 1. DOCTOR EXECUTIVE PRACTICE HERO CARD (Modern Clinical Cockpit) -->
-  <div class="doctor-practice-hero-card">
-    <div class="hero-main-content">
-      <!-- Tag / Clinical Shift Badge -->
-      <div class="hero-top-badge">
-        <span class="badge-icon">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+  <!-- Practice Cockpit Bento Grid -->
+  <div class="wk-bento-grid">
+    <!-- Hero Practice Card -->
+    <section class="practice-hero-card">
+      <div class="hero-main-content">
+        <div class="hero-top-badge">
+          <span class="badge-dot-live"></span>
+          <span>TODAY'S CLINIC PRACTICE</span>
+        </div>
+
+        <div class="hero-count-group ac-tabular">
+          <span class="count-big">{{ completedTodayCount() }}</span>
+          <span class="count-denom">/ {{ todaySessions().length }}</span>
+        </div>
+        <p class="count-desc">Sessions Completed Today</p>
+
+        <div class="hero-meta-badges">
+          <span class="meta-badge badge-completed ac-tabular">
+            <span class="dot-green"></span>
+            {{ completionRate() }} Complete
+          </span>
+          <span class="meta-badge badge-revenue ac-tabular">
+            ₹{{ totalEarnings().toLocaleString('en-IN') }} Paid
+          </span>
+        </div>
+      </div>
+
+      <!-- Radial Progress Ring -->
+      <div class="hero-radial-gauge" aria-label="Shift Completion Gauge">
+        <div class="radial-ring-box">
+          <svg class="radial-svg" viewBox="0 0 92 92" width="94" height="94">
+            <defs>
+              <linearGradient id="doctorRadialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#34D399" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+            <circle cx="46" cy="46" r="38" class="radial-track" />
+            <circle cx="46" cy="46" r="38" class="radial-fill" [style.strokeDashoffset]="radialProgressOffset()" />
           </svg>
-        </span>
-        <span class="badge-text">TODAY'S CLINIC PRACTICE</span>
-        <span class="badge-dot-live"></span>
+          <div class="radial-center-stats ac-tabular">
+            <span class="radial-number">{{ completionPercentageNumber() }}%</span>
+            <span class="radial-caption">Target</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Analytics Column -->
+    <div class="wk-analytics-stack">
+      <!-- Total Earnings + 7-Day Weekly Bar Chart -->
+      <div class="ac-card ac-card-interactive revenue-graph-card" routerLink="/worker/history" role="button"
+        tabindex="0">
+        <div class="rev-top">
+          <div>
+            <span class="rev-eyebrow">TOTAL EARNINGS</span>
+            <div class="rev-value ac-tabular">₹{{ totalEarnings().toLocaleString('en-IN') }}</div>
+            <div class="rev-sub ac-tabular">{{ completedTodayCount() }} completed today</div>
+          </div>
+          <span class="revenue-pill">Revenue</span>
+        </div>
+
+        <div class="weekly-graph-container" aria-label="Weekly Sessions Graph">
+          @for (item of weeklyBarChartData(); track item.day + $index) {
+          <div class="bar-col" [title]="item.fullDay + ': ' + item.count + ' sessions'">
+            <div class="bar-track">
+              <div class="bar-fill" [class.bar-today]="item.isToday" [style.height.%]="item.heightPercent"></div>
+            </div>
+            <span class="bar-label" [class.label-today]="item.isToday">{{ item.day }}</span>
+          </div>
+          }
+        </div>
       </div>
 
-      <!-- Main Count Display -->
-      <div class="hero-count-group">
-        <span class="count-big">{{ completedTodayCount() }}</span>
-        <span class="count-denom">/ {{ todaySessions().length }}</span>
-      </div>
-      <p class="count-desc">Sessions Completed Today</p>
+      <!-- Mini Metrics Pair -->
+      <div class="mini-metrics-row">
+        <div class="ac-card ac-card-interactive mini-stat-card" routerLink="/worker/search" role="button" tabindex="0">
+          <div class="mini-top">
+            <span class="live-dot-pulse"></span>
+            <span class="mini-label">Live Queue</span>
+          </div>
+          <div class="mini-val ac-tabular">{{ todaySessions().length }}</div>
+          <div class="mini-sub">patients today</div>
+        </div>
 
-      <!-- Meta Badges (Completed % & Billed Amount) -->
-      <div class="hero-meta-badges">
-        <span class="meta-badge badge-completed">
-          <span class="dot-green"></span>
-          {{ completionRate() }} Complete
-        </span>
-        <span class="meta-badge badge-revenue">
-          ₹{{ totalEarnings().toLocaleString('en-IN') }} Billed
-        </span>
-      </div>
-    </div>
-
-    <!-- Right Side: Circular Radial Progress Ring -->
-    <div class="hero-radial-gauge" aria-label="Shift Completion Gauge">
-      <div class="radial-ring-box">
-        <svg class="radial-svg" viewBox="0 0 92 92" width="88" height="88">
-          <defs>
-            <linearGradient id="doctorRadialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0284C7" />
-              <stop offset="100%" stop-color="#38BDF8" />
-            </linearGradient>
-          </defs>
-          <!-- Background track -->
-          <circle cx="46" cy="46" r="38" class="radial-track" />
-          <!-- Animated dynamic progress arc -->
-          <circle cx="46" cy="46" r="38" class="radial-fill" [style.strokeDashoffset]="radialProgressOffset()" />
-        </svg>
-
-        <!-- Centered Metric Inside Radial Ring -->
-        <div class="radial-center-stats">
-          <span class="radial-number">{{ completionPercentageNumber() }}%</span>
-          <span class="radial-caption">Target</span>
+        <div class="ac-card ac-card-interactive mini-stat-card" routerLink="/worker/search" role="button" tabindex="0">
+          <div class="mini-top">
+            <span class="mini-label">Registered</span>
+          </div>
+          <div class="mini-val ac-tabular">{{ totalPatientsCount() }}</div>
+          @if (recentPatientAvatars().length > 0) {
+          <div class="avatar-chips-stack" aria-label="Registered Patients">
+            @for (p of recentPatientAvatars(); track p.name + $index) {
+            <div class="avatar-chip" [title]="p.name">
+              <img [src]="avatarService.getPatientAvatar(p.name, p.gender)" [alt]="p.name" class="avatar-photo-img" />
+            </div>
+            }
+            @if (remainingPatientsCount() > 0) {
+            <div class="avatar-chip chip-more ac-tabular">+{{ remainingPatientsCount() }}</div>
+            }
+          </div>
+          } @else {
+          <div class="mini-sub">No patients yet</div>
+          }
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. ASYMMETRICAL METRICS SECTION (Exact Match to Screenshot 1 Layout) -->
-  <div class="analytics-metrics-grid">
-    <!-- Left Column: Total Earnings & Weekly Bar Chart -->
-    <div class="analytics-card revenue-graph-card" routerLink="/worker/history" role="button" tabindex="0">
-      <div class="analytics-card-header">
-        <span class="analytics-title">Total earnings</span>
-        <span class="badge-pill revenue-pill">Revenue</span>
-      </div>
-
-      <div class="analytics-card-body">
-        <div class="analytics-main-value">₹{{ totalEarnings().toLocaleString('en-IN') }}</div>
-        <div class="analytics-sub-caption">{{ completedTodayCount() }} completed sessions</div>
-      </div>
-
-      <!-- 7-Day Weekly Bar Graph (Accurate Session Data) -->
-      <div class="weekly-graph-container" aria-label="Weekly Sessions Graph">
-        <div class="bar-col" *ngFor="let item of weeklyBarChartData()"
-          [title]="item.fullDay + ': ' + item.count + ' sessions'">
-          <div class="bar-track">
-            <div class="bar-fill" [class.bar-today]="item.isToday" [style.height.%]="item.heightPercent"></div>
-          </div>
-          <span class="bar-label" [class.label-today]="item.isToday">{{ item.day }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right Column: Stacked 2 Cards -->
-    <div class="right-stacked-metrics">
-      <!-- Right Card 1: Live Queue -->
-      <div class="analytics-card mini-metric-card live-queue-card" routerLink="/worker/search" role="button"
-        tabindex="0">
-        <div class="mini-status-row">
-          <span class="live-dot-pulse"></span>
-          <span class="live-status-label">Live queue</span>
-        </div>
-        <div class="mini-metric-value">{{ todaySessions().length }}</div>
-        <div class="mini-metric-caption">patients today</div>
-      </div>
-
-      <!-- Right Card 2: Registered in Clinic with Avatars -->
-      <div class="analytics-card mini-metric-card registered-clinic-card" routerLink="/worker/search" role="button"
-        tabindex="0">
-        <div class="mini-header-label">Registered in clinic</div>
-        <div class="mini-metric-value">{{ totalPatientsCount() }}</div>
-
-        <!-- Overlapping Patient Avatar Chips (Real patients only) -->
-        @if (recentPatientAvatars().length > 0) {
-        <div class="avatar-chips-stack" aria-label="Registered Patients">
-          <div class="avatar-chip" *ngFor="let p of recentPatientAvatars()" [title]="p.name">
-            <img [src]="avatarService.getPatientAvatar(p.name, p.gender)" [alt]="p.name" class="avatar-photo-img" />
-          </div>
-          <div class="avatar-chip chip-more" *ngIf="remainingPatientsCount() > 0" title="More patients">
-            +{{ remainingPatientsCount() }}
-          </div>
-        </div>
-        } @else {
-        <div class="mini-subtext" style="font-size: 11px; color: #64748B; margin-top: 4px;">No patients yet</div>
-        }
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. QUICK ACTIONS SECTION (Matching Second Screen 4 Colorful Squircles) -->
-  <div class="quick-actions-section">
-    <h2 class="section-title">Quick Actions</h2>
-    <div class="actions-grid">
-      <!-- Action 1: Search Patient -->
-      <div class="action-item" routerLink="/worker/search" id="qa-search">
-        <div class="action-icon-box action-yellow">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+  <!-- Quick Actions -->
+  <section class="wk-section">
+    <h2 class="wk-section-title ac-heading">Quick Actions</h2>
+    <div class="wk-actions-grid">
+      <div class="ac-card ac-card-interactive wk-action-tile" routerLink="/worker/search" id="qa-search">
+        <div class="wk-qa-icon wk-qa-icon--emerald">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </div>
-        <span class="action-label">Find Patient</span>
+        <span class="wk-qa-label">Find Patient</span>
       </div>
 
-      <!-- Action 2: New Intake -->
-      <div class="action-item" routerLink="/worker/search" id="qa-intake">
-        <div class="action-icon-box action-green">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      <div class="ac-card ac-card-interactive wk-action-tile" routerLink="/worker/search" id="qa-intake">
+        <div class="wk-qa-icon wk-qa-icon--indigo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
@@ -180,13 +164,12 @@
             <line x1="22" y1="11" x2="16" y2="11"></line>
           </svg>
         </div>
-        <span class="action-label">New Intake</span>
+        <span class="wk-qa-label">New Intake</span>
       </div>
 
-      <!-- Action 3: History -->
-      <div class="action-item" routerLink="/worker/history" id="qa-history">
-        <div class="action-icon-box action-purple">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      <div class="ac-card ac-card-interactive wk-action-tile" routerLink="/worker/history" id="qa-history">
+        <div class="wk-qa-icon wk-qa-icon--amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
@@ -194,13 +177,12 @@
             <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
         </div>
-        <span class="action-label">History</span>
+        <span class="wk-qa-label">History</span>
       </div>
 
-      <!-- Action 4: Queue -->
-      <div class="action-item" routerLink="/worker/search" id="qa-queue">
-        <div class="action-icon-box action-orange">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      <div class="ac-card ac-card-interactive wk-action-tile" routerLink="/worker/search" id="qa-queue">
+        <div class="wk-qa-icon wk-qa-icon--coral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -208,134 +190,107 @@
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
         </div>
-        <span class="action-label">Schedule</span>
+        <span class="wk-qa-label">Schedule</span>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 4. TODAY'S PATIENTS SECTION (Clean Symmetrical Cards Matching Image 1 & 2) -->
-  <section class="queue-section">
-    <div class="section-top">
-      <div class="section-title-wrap">
-        <h2 class="section-title">Today's Patients</h2>
-        <span class="queue-count-badge">{{ todaySessions().length }} in Queue</span>
+  <!-- Today's Patients Queue -->
+  <section class="wk-section">
+    <div class="queue-section-head">
+      <div class="queue-title-group">
+        <h2 class="wk-section-title ac-heading">Today's Patients</h2>
+        <span class="queue-count-badge ac-tabular">{{ todaySessions().length }} in Queue</span>
       </div>
-      <a routerLink="/worker/history" class="view-all-link">View All &rsaquo;</a>
+      <a routerLink="/worker/history" class="view-all-link">View All →</a>
     </div>
 
     @if (isLoading()) {
-    <!-- Skeleton Loading State -->
-    <div class="patient-list">
+    <div class="queue-grid">
       @for (i of [1, 2, 3]; track i) {
-      <div class="patient-row-card skeleton-card">
-        <div class="skeleton-circle"></div>
-        <div class="skeleton-lines">
-          <div class="skeleton-line skeleton-title"></div>
-          <div class="skeleton-line skeleton-sub"></div>
-        </div>
-        <div class="skeleton-btn"></div>
-      </div>
+      <div class="ac-shimmer" style="height: 82px; border-radius: 18px;"></div>
       }
     </div>
     } @else {
-    <!-- Patients List -->
-    <div class="patient-list">
+    @if (todaySessions().length > 0) {
+    <div class="queue-grid">
       @for (session of todaySessions(); track session.sessionId) {
-      <div class="patient-row-card" [id]="'patient-card-' + session.sessionId">
-        <!-- Left: Avatar -->
-        <div class="patient-avatar">
-          <img [src]="avatarService.getPatientAvatar(session.patientName)" [alt]="session.patientName"
-            class="avatar-photo-img" />
+      <div class="ac-card patient-queue-card" [id]="'patient-card-' + session.sessionId">
+        <div class="pq-left">
+          <div class="pq-avatar">
+            <img [src]="avatarService.getPatientAvatar(session.patientName)" [alt]="session.patientName"
+              class="avatar-photo-img" />
+          </div>
+          <div class="pq-info">
+            <h3 class="pq-name">{{ session.patientName }}</h3>
+            <p class="pq-meta ac-tabular">
+              @if (session.status === 'completed') {
+              <span class="meta-done">Ended at {{ getEndTime(session) }} ({{ session.duration || 1 }}m)</span>
+              } @else if (session.status === 'active') {
+              <span class="meta-live">● In Progress</span>
+              } @else {
+              <span>{{ session.timeSlot || '10:30 AM' }}</span>
+              }
+            </p>
+          </div>
         </div>
 
-        <!-- Middle: Name & Status Time -->
-        <div class="patient-details">
-          <h3 class="patient-name">{{ session.patientName }}</h3>
-          <p class="patient-meta">
-            @if (session.status === 'completed') {
-            <span class="completed-meta">Ended at {{ getEndTime(session) }} ({{ session.duration || 1 }}m)</span>
-            } @else if (session.status === 'active') {
-            <span class="active-badge-text">● In Progress</span>
-            } @else {
-            <span>{{ session.timeSlot || '10:30 AM' }}</span>
-            }
-          </p>
-        </div>
-
-        <!-- Right: Pill Action (Completed or Start) -->
-        <div class="patient-action">
+        <div class="pq-action">
           @if (session.status === 'completed') {
-          <span class="status-badge status-completed">Completed</span>
+          <span class="pq-badge pq-badge--done">Completed</span>
           } @else if (session.status === 'active') {
-          <button type="button" class="btn-start btn-active" (click)="startSession(session)"
-            [id]="'start-' + session.sessionId">
-            Resume
-          </button>
+          <button type="button" class="pq-btn pq-btn--live" (click)="startSession(session)"
+            [id]="'start-' + session.sessionId">Resume</button>
           } @else if (session.status === 'pending_otp') {
-          <button type="button" class="btn-start btn-active" routerLink="/worker/search"
-            [id]="'start-' + session.sessionId">
-            Enter OTP
-          </button>
+          <button type="button" class="pq-btn pq-btn--amber" routerLink="/worker/search"
+            [id]="'start-' + session.sessionId">Enter OTP</button>
           } @else if (session.status === 'pending_payment') {
-          <button type="button" class="btn-start btn-active" routerLink="/worker/search"
-            [id]="'pay-' + session.sessionId">
-            Payment Pending
-          </button>
+          <button type="button" class="pq-btn pq-btn--amber" routerLink="/worker/search"
+            [id]="'pay-' + session.sessionId">Payment Pending</button>
           } @else if (session.status === 'cancelled') {
-          <span class="status-badge" style="background: #FEE2E2; color: #DC2626;">Cancelled</span>
+          <span class="pq-badge pq-badge--cancelled">Cancelled</span>
           } @else {
-          <button type="button" class="btn-start" (click)="startSession(session)" [id]="'start-' + session.sessionId">
-            Start
-          </button>
+          <button type="button" class="pq-btn" (click)="startSession(session)"
+            [id]="'start-' + session.sessionId">Start</button>
           }
         </div>
       </div>
       }
-
-      <!-- Empty Queue State -->
-      @if (todaySessions().length === 0) {
-      <div class="empty-queue-card">
-        <div class="empty-icon-wrap">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3">
-            </path>
-            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
-            <circle cx="20" cy="10" r="2"></circle>
-          </svg>
-        </div>
-        <h3 class="empty-title">No Patients in Queue</h3>
-        <p class="empty-subtitle">Ready for consultations. Search or intake a walk-in patient to start a therapy
-          session.</p>
-        <button class="btn-intake-primary" routerLink="/worker/search" type="button" id="empty-intake-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          <span>Intake Walk-In Patient</span>
-        </button>
-      </div>
-      }
     </div>
+    } @else {
+    <div class="ac-card empty-queue-v2">
+      <div class="empty-icon-wrap">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3">
+          </path>
+          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
+          <circle cx="20" cy="10" r="2"></circle>
+        </svg>
+      </div>
+      <h3 class="empty-title ac-heading">No Patients in Queue</h3>
+      <p class="empty-sub">Ready for consultations. Search or intake a walk-in patient to begin.</p>
+      <button type="button" class="btn-intake-v2" routerLink="/worker/search" id="empty-intake-btn">
+        + Intake Walk-In Patient
+      </button>
+    </div>
+    }
     }
   </section>
 
-  <!-- 5. WALK-IN INTAKE QUICK BAR (Shown for instant search access) -->
-  <div class="intake-banner">
-    <div class="banner-text">
-      <h4>Walk-In Patient Intake</h4>
-      <p>Search registered patients by Mobile or Name</p>
+  <!-- Walk-In Intake Quick Bar -->
+  <section class="intake-bar-v2">
+    <div>
+      <h4 class="intake-title ac-heading">Walk-In Patient Intake</h4>
+      <p class="intake-sub">Search registered patients by Mobile or Name</p>
     </div>
-    <button class="banner-search-btn" routerLink="/worker/search" id="quick-search" type="button">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" class="intake-btn" routerLink="/worker/search" id="quick-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      Search Patient
+      <span>Search Patient</span>
     </button>
-  </div>
+  </section>
 
 </div>

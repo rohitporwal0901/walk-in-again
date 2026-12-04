@@ -1,437 +1,405 @@
-<div class="auth-viewport">
+<div class="ac-auth-viewport">
+  <!-- Left / Top Hero Showcase -->
+  <section class="ac-auth-hero">
+    <img src="assets/images/hero-desktop-landscape.jpg" alt="Walk In Again Physiotherapy Clinic" class="hero-bg-desktop" />
+    <img src="assets/images/hero-mobile-portrait.jpg" alt="Physiotherapy session" class="hero-bg-mobile" />
+    <div class="hero-scrim"></div>
 
-  <!-- ─── FULL-BLEED PANORAMIC CLINIC BACKGROUND (Option 2 Hero Image) ─── -->
-  <div class="panoramic-bg-layer" aria-hidden="true">
-    <img src="assets/images/hero-desktop-landscape.jpg" alt="Walk In Again Physiotherapy Clinic"
-      class="panoramic-bg-img" />
-    <div class="panoramic-bg-overlay"></div>
-  </div>
-
-  <!-- ─── BOTTOM-LEFT FLOATING STATS PILL (Exact Reference Screenshot) ──── -->
-  <aside class="floating-stats-pill" aria-label="Clinic Trust Metrics">
-    <!-- <div class="stats-badge-edit">Edit</div> -->
-    <div class="floating-stat">
-      <span class="stat-number">4.9 ★</span>
-      <span class="stat-label">Google Rating</span>
-    </div>
-    <div class="floating-divider"></div>
-    <div class="floating-stat">
-      <span class="stat-number">10,000+</span>
-      <span class="stat-label">Sessions Healed</span>
-    </div>
-    <div class="floating-divider"></div>
-    <div class="floating-stat">
-      <span class="stat-number">100%</span>
-      <span class="stat-label">Walk In Ready</span>
-    </div>
-  </aside>
-
-  <!-- ─── BOTTOM-RIGHT FLOATING ACTION BUTTON (Screenshot Accent) ────────── -->
-  <!-- <div class="floating-action-pill" aria-label="Quick Action">
-    <button type="button" class="action-circle-btn" aria-label="Share or clinic info">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-        <polyline points="16 6 12 2 8 6"></polyline>
-        <line x1="12" y1="2" x2="12" y2="15"></line>
-      </svg>
-    </button>
-  </div> -->
-
-  <!-- ─── FLOATING AUTH MAIN PANEL (Glass Card Matching Mockup) ──────────── -->
-  <main class="auth-main-panel">
-    <!-- Phone Container / Screen Frame -->
-    <div class="phone-frame">
-
-      <!-- ─── Top Hero Section with Cinematic Image Overlay (Visible on Mobile) ─ -->
-      <div class="hero-top-section">
-        <img src="assets/images/hero-mobile-portrait.jpg" alt="Physiotherapy session" class="hero-bg-img" />
-        <!-- Smooth Multi-Stop Vignette Gradient Fade -->
-        <div class="hero-image-gradient"></div>
+    <div class="hero-overlay-content">
+      <!-- Desktop Brand -->
+      <div class="ac-auth-brand ac-auth-brand--desktop">
+        <div class="brand-mark-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Walk In Again</span>
+          <span class="brand-sub">PHYSIOTHERAPY</span>
+        </div>
       </div>
 
-      <!-- ─── Bottom Content Section (Curved Card Matching Mockup) ───────── -->
-      <div class="dark-content-section">
-        <!-- Minimalist Card Top Accent Pill -->
-        <div class="card-accent-pill"></div>
+      <!-- Mobile Top Rating Chip (clear of faces) -->
+      <div class="mobile-hero-pill">
+        <span class="pill-star">★ 4.9</span>
+        <span class="pill-dot">·</span>
+        <span>10,000+ Sessions Healed</span>
+      </div>
 
-        <!-- Brand Typography (Walk In Again PHYSIOTHERAPY) -->
-        <div class="brand-text-block">
-          <h1 class="brand-title">Walk In Again</h1>
-          <h2 class="brand-subtitle">P H Y S I O T H E R A P Y</h2>
-          <p class="brand-tagline">Move Better. Live Stronger.</p>
+      <div class="hero-copy-desktop">
+        <span class="hero-pill">CLINICAL &amp; HOME PHYSIOTHERAPY</span>
+        <h2 class="hero-headline ac-heading">Move Better.<br>Live Stronger.</h2>
+        <p class="hero-desc">Walk-in consultations, certified BPT &amp; MPT specialists, and seamless session tracking.</p>
+
+        <div class="trust-metrics-bar">
+          <div class="trust-item">
+            <span class="trust-val ac-tabular">4.9 ★</span>
+            <span class="trust-lbl">Google Rating</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <span class="trust-val ac-tabular">10,000+</span>
+            <span class="trust-lbl">Sessions Healed</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <span class="trust-val ac-tabular">100%</span>
+            <span class="trust-lbl">Walk-In Ready</span>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- ─── Swiggy Style Auto Promo Banner (Wide Width, Compact Height) ─── -->
-        <div class="promo-slider-container">
-          @for (slide of slides; track slide.title; let i = $index) {
-          <div class="promo-slide-card" [class.active-slide]="currentSlide() === i"
-            (click)="setSlide((i + 1) % slides.length)">
-            <!-- Left Content: Badge, Title, Subtitle -->
-            <div class="slide-left-content">
-              <span class="slide-pill-badge" [style.color]="slide.badgeColor" [style.background]="slide.badgeBg">
-                {{ slide.badge }}
-              </span>
+  <!-- Right / Bottom Auth Card Column -->
+  <main class="ac-auth-card-col">
+    <div class="ac-auth-card">
+      <!-- Mobile Brand Header (Shown once, clean) -->
+      <div class="card-brand-mobile">
+        <div class="mobile-brand-row">
+          <div class="brand-mark-sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <h1 class="mobile-title ac-heading">Walk In Again</h1>
+        </div>
+        <span class="mobile-sub">PHYSIOTHERAPY · MOVE BETTER. LIVE STRONGER.</span>
+      </div>
+
+      <!-- Desktop Welcome Header -->
+      <div class="card-welcome-desktop">
+        <span class="welcome-eyebrow">WELCOME TO AURACARE</span>
+        <h1 class="welcome-title ac-heading">Sign In or Register</h1>
+        <p class="welcome-sub">Enter your mobile number to access your Patient or Clinician portal.</p>
+      </div>
+
+      <!-- Compact Feature Carousel -->
+      <div class="promo-slider-v2">
+        @for (slide of slides; track slide.title; let i = $index) {
+          <div class="promo-slide-v2" [class.active-slide]="currentSlide() === i" (click)="setSlide((i + 1) % slides.length)">
+            <div class="slide-copy">
+              <span class="slide-badge">{{ slide.badge }}</span>
               <h3 class="slide-title">{{ slide.title }}</h3>
               <p class="slide-desc">{{ slide.desc }}</p>
             </div>
-
-            <!-- Right Image: Clean 3D Illustration Thumbnail -->
-            <div class="slide-right-visual">
-              <img [src]="slide.img" [alt]="slide.title" class="slide-thumb-img" />
+            <div class="slide-thumb">
+              <img [src]="slide.img" [alt]="slide.title" class="slide-img" />
             </div>
           </div>
-          }
-        </div>
-
-        <!-- Pagination Dots Centered Below Banner (Swiggy / Blinkit style) -->
-        <div class="slider-dots-row">
-          @for (slide of slides; track slide.title; let i = $index) {
-          <button type="button" class="slider-dot" [class.dot-active]="currentSlide() === i" (click)="setSlide(i)"
-            [attr.aria-label]="'Go to slide ' + (i + 1)"></button>
-          }
-        </div>
-
-        <!-- Phone Input & Action Button Section -->
-        <div class="phone-entry-section">
-          <label class="input-label" for="phone-main-input">ENTER MOBILE NUMBER</label>
-
-          <div class="phone-input-card" [class.input-card-active]="phoneNumber().length > 0">
-            <span class="country-code">
-              <span class="flag-icon">🇮🇳</span>
-              <span>+91</span>
-            </span>
-            <div class="phone-divider"></div>
-            <input id="phone-main-input" type="tel" maxlength="10" inputmode="numeric" placeholder="10 digit number"
-              [value]="phoneNumber()" (input)="onPhoneInput($event)" class="phone-input" autocomplete="tel" />
-          </div>
-
-          @if (errorMsg() && sheetMode() === 'closed') {
-          <span class="input-inline-error">{{ errorMsg() }}</span>
-          }
-
-          @if (phoneNumber().length > 0 && phoneNumber().length < 10) { <p class="auto-proceed-hint">
-            <span>{{ 10 - phoneNumber().length }} more digit{{ 10 - phoneNumber().length !== 1 ? 's' : '' }} to
-              go</span>
-            </p>
-            } @else if (phoneNumber().length === 10) {
-            <p class="auto-proceed-hint">
-              <span class="text-success">✓ Ready to continue</span>
-            </p>
-            }
-
-            <!-- Dark Teal / Emerald Gradient Continue Button -->
-            <button class="btn-pill-teal" [disabled]="phoneNumber().length !== 10 || isCheckingPhone()"
-              (click)="checkPhone()" id="btn-login-continue">
-              @if (isCheckingPhone()) {
-              <span class="btn-spinner"></span>
-              <span>Checking...</span>
-              } @else {
-              <span>Continue</span>
-              }
-            </button>
-
-            <div class="auth-security-badge">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              <span>Secured with 4-Digit M-PIN Access</span>
-            </div>
-        </div>
-
+        }
       </div>
 
-      <!-- ─── ACTION SHEET (BOTTOM SHEET) OVERLAY ────────────────────────────── -->
-      @if (sheetMode() !== 'closed') {
-      <div class="sheet-backdrop animate-fade-in" (click)="closeSheet()"></div>
+      <div class="slider-dots-v2">
+        @for (slide of slides; track slide.title; let i = $index) {
+          <button type="button" class="dot-btn" [class.dot-active]="currentSlide() === i" (click)="setSlide(i)" [attr.aria-label]="'Go to slide ' + (i + 1)"></button>
+        }
+      </div>
 
-      <div class="action-sheet animate-slide-up">
-        <!-- Top Drag Handle -->
-        <div class="sheet-handle-bar">
-          <div class="sheet-handle"></div>
+      <!-- Phone Entry -->
+      <div class="phone-entry-v2">
+        <label class="field-label" for="phone-main-input">ENTER MOBILE NUMBER</label>
+
+        <div class="phone-box-v2" [class.is-filled]="phoneNumber().length > 0">
+          <span class="country-prefix">
+            <span>🇮🇳</span>
+            <span class="ac-tabular">+91</span>
+          </span>
+          <span class="prefix-divider"></span>
+          <input
+            id="phone-main-input"
+            type="tel"
+            maxlength="10"
+            inputmode="numeric"
+            placeholder="10-digit mobile number"
+            [value]="phoneNumber()"
+            (input)="onPhoneInput($event)"
+            class="phone-input-v2 ac-tabular"
+            autocomplete="tel"
+          />
         </div>
 
-        <!-- Sheet Top Header: Phone Chip & Close Button -->
-        <div class="sheet-header">
-          <div class="phone-chip">
-            <span class="chip-number">+91 {{ phoneNumber() }}</span>
-            <button class="chip-change-btn" (click)="closeSheet()" type="button">Change</button>
+        @if (errorMsg() && sheetMode() === 'closed') {
+          <div class="inline-err">{{ errorMsg() }}</div>
+        }
+
+        @if (phoneNumber().length > 0 && phoneNumber().length < 10) {
+          <p class="digit-hint ac-tabular">{{ 10 - phoneNumber().length }} more digit{{ 10 - phoneNumber().length !== 1 ? 's' : '' }} to go</p>
+        } @else if (phoneNumber().length === 10) {
+          <p class="digit-hint digit-hint--ready">✓ Ready to continue</p>
+        }
+
+        <button
+          type="button"
+          class="btn-continue-v2"
+          [disabled]="phoneNumber().length !== 10 || isCheckingPhone()"
+          (click)="checkPhone()"
+          id="btn-login-continue"
+        >
+          @if (isCheckingPhone()) {
+            <span class="spinner-sm"></span>
+            <span>Checking...</span>
+          } @else {
+            <span>Continue →</span>
+          }
+        </button>
+
+        <div class="security-footnote">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Secured with 4-Digit M-PIN Access</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── ACTION SHEET / MODAL OVERLAY ────────────────────────────────────── -->
+  @if (sheetMode() !== 'closed') {
+    <div class="ac-modal-backdrop" (click)="closeSheet()">
+      <div class="ac-modal-panel auth-sheet-v2" (click)="$event.stopPropagation()">
+
+        <div class="sheet-top-bar">
+          <div class="phone-chip-v2 ac-tabular">
+            <span>+91 {{ phoneNumber() }}</span>
+            <button type="button" class="chip-edit" (click)="closeSheet()">Change</button>
           </div>
-
-          <button class="sheet-close-btn" (click)="closeSheet()" aria-label="Close" type="button" id="sheet-close-btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
+          <button type="button" class="sheet-x-btn" (click)="closeSheet()" aria-label="Close" id="sheet-close-btn">✕</button>
         </div>
 
-        <!-- ─────────────────────────────────────────────────────────────── -->
-        <!-- SUB-VIEW 1: LOGIN (4-BOX M-PIN) — If Account Exists             -->
-        <!-- ─────────────────────────────────────────────────────────────── -->
+        <!-- SUB-VIEW 1: LOGIN (4-BOX M-PIN) -->
         @if (sheetMode() === 'login-pin') {
-        <div class="sheet-body">
-          <div class="login-greeting">
-            <span class="role-badge" [class.badge-admin]="existingUser()?.role === 'admin'"
-              [class.badge-worker]="existingUser()?.role === 'worker'"
-              [class.badge-patient]="existingUser()?.role === 'patient'">
+          <div class="animate-fade-in">
+            <span class="role-pill"
+              [class.role-pill--admin]="existingUser()?.role === 'admin'"
+              [class.role-pill--worker]="existingUser()?.role === 'worker'"
+              [class.role-pill--patient]="existingUser()?.role === 'patient'">
               @if (existingUser()?.role === 'admin') { Admin Account }
               @else if (existingUser()?.role === 'worker') { Physiotherapist }
               @else { Patient Account }
             </span>
-            <h2 class="sheet-title">Welcome Back, {{ existingUser()?.name }}!</h2>
-            <p class="sheet-subtitle">Enter your 4-digit M-PIN to access your portal</p>
-          </div>
 
-          <!-- 4-Box PIN Input -->
-          <div class="pin-boxes-wrap">
-            @for (idx of [0, 1, 2, 3]; track idx) {
-            <input [id]="'login-' + idx" type="password" maxlength="1" inputmode="numeric" autocomplete="one-time-code"
-              class="pin-single-box" [class.pin-box-filled]="loginPinDigits()[idx] !== ''"
-              [value]="loginPinDigits()[idx]" (input)="onBoxInput($event, idx, 'login')"
-              (keydown.backspace)="onBoxBackspace($event, idx, 'login')" />
-            }
-          </div>
+            <h2 class="sheet-title ac-heading">Welcome Back, {{ existingUser()?.name }}!</h2>
+            <p class="sheet-sub">Enter your 4-digit M-PIN to access your portal</p>
 
-          @if (errorMsg()) {
-          <div class="error-alert animate-fade-in">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
-            </svg>
-            <span>{{ errorMsg() }}</span>
-          </div>
-          }
-
-          <div class="pin-links-row">
-            <span class="pin-auto-hint">Auto-submits on 4th digit</span>
-            <button type="button" class="link-btn-forgot" (click)="openForgotPin()" id="btn-forgot-pin">
-              Forgot M-PIN?
-            </button>
-          </div>
-
-          <button class="btn-pill-teal mt-2" [disabled]="isLoading() || loginPinDigits().join('').length !== 4"
-            (click)="submitLogin()" id="btn-login-submit">
-            @if (isLoading()) {
-            <span class="btn-spinner"></span>
-            <span>Verifying M-PIN...</span>
-            } @else {
-            <span>Login</span>
-            }
-          </button>
-        </div>
-        }
-
-        <!-- ─────────────────────────────────────────────────────────────── -->
-        <!-- SUB-VIEW 2: REGISTER PATIENT WITH 4-BOX PIN & CONFIRM PIN       -->
-        <!-- ─────────────────────────────────────────────────────────────── -->
-        @if (sheetMode() === 'register') {
-        <div class="sheet-body">
-          <div class="register-greeting">
-            <span class="role-badge badge-patient">New Patient Profile</span>
-            <h2 class="sheet-title">Patient Registration</h2>
-            <p class="sheet-subtitle">Complete your details and set your 4-digit M-PIN</p>
-          </div>
-
-          <form [formGroup]="registerForm" (ngSubmit)="submitRegister()" class="sheet-form">
-
-            <!-- Full Name -->
-            <div class="form-group">
-              <label class="form-label">FULL NAME *</label>
-              <div class="form-input-pill" [class.input-error]="reg['name'].invalid && reg['name'].touched">
-                <svg class="input-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                <input type="text" formControlName="name" placeholder="e.g. Priya Mehta" class="inner-input"
-                  id="reg-input-name" />
-              </div>
-              @if (reg['name'].invalid && reg['name'].touched) {
-              <span class="form-field-err">Full name is required</span>
+            <div class="pin-grid-v2">
+              @for (idx of [0, 1, 2, 3]; track idx) {
+                <input
+                  [id]="'login-' + idx"
+                  type="password"
+                  maxlength="1"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  class="pin-box-v2 ac-tabular"
+                  [class.filled]="loginPinDigits()[idx] !== ''"
+                  [value]="loginPinDigits()[idx]"
+                  (input)="onBoxInput($event, idx, 'login')"
+                  (keydown.backspace)="onBoxBackspace($event, idx, 'login')"
+                />
               }
             </div>
 
-            <!-- Age & Gender Row -->
-            <div class="form-row">
-              <div class="form-group flex-1">
-                <label class="form-label">AGE *</label>
-                <div class="form-input-pill" [class.input-error]="reg['age'].invalid && reg['age'].touched">
-                  <svg class="input-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                  </svg>
-                  <input type="number" formControlName="age" placeholder="Age" min="1" max="120" class="inner-input"
-                    id="reg-input-age" />
-                </div>
+            @if (errorMsg()) {
+              <div class="sheet-err-box">{{ errorMsg() }}</div>
+            }
+
+            <div class="pin-meta-row">
+              <span class="auto-hint">Auto-submits on 4th digit</span>
+              <button type="button" class="forgot-link" (click)="openForgotPin()" id="btn-forgot-pin">Forgot M-PIN?</button>
+            </div>
+
+            <button
+              type="button"
+              class="btn-continue-v2"
+              [disabled]="isLoading() || loginPinDigits().join('').length !== 4"
+              (click)="submitLogin()"
+              id="btn-login-submit"
+            >
+              @if (isLoading()) {
+                <span class="spinner-sm"></span>
+                <span>Verifying M-PIN...</span>
+              } @else {
+                <span>Sign In →</span>
+              }
+            </button>
+          </div>
+        }
+
+        <!-- SUB-VIEW 2: REGISTER PATIENT -->
+        @if (sheetMode() === 'register') {
+          <div class="sheet-scroll-body animate-fade-in">
+            <span class="role-pill role-pill--patient">New Patient Profile</span>
+            <h2 class="sheet-title ac-heading">Patient Registration</h2>
+            <p class="sheet-sub">Complete your details and set your 4-digit M-PIN</p>
+
+            <form [formGroup]="registerForm" (ngSubmit)="submitRegister()" class="reg-form-v2">
+              <div class="fg">
+                <label class="fl" for="reg-input-name">Full Name *</label>
+                <input id="reg-input-name" type="text" formControlName="name" placeholder="e.g. Priya Mehta" class="fi" [class.err]="reg['name'].invalid && reg['name'].touched" />
+                @if (reg['name'].invalid && reg['name'].touched) {
+                  <span class="fe">Full name is required</span>
+                }
               </div>
 
-              <div class="form-group flex-1">
-                <label class="form-label">GENDER *</label>
-                <div class="form-input-pill select-pill">
-                  <select formControlName="gender" class="inner-select" id="reg-select-gender">
+              <div class="fg-row">
+                <div class="fg">
+                  <label class="fl" for="reg-input-age">Age *</label>
+                  <input id="reg-input-age" type="number" formControlName="age" placeholder="Age" min="1" max="120" class="fi" [class.err]="reg['age'].invalid && reg['age'].touched" />
+                </div>
+                <div class="fg">
+                  <label class="fl" for="reg-select-gender">Gender *</label>
+                  <select id="reg-select-gender" formControlName="gender" class="fi">
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
                     <option value="Other">Other</option>
                   </select>
-                  <svg class="select-chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
                 </div>
               </div>
-            </div>
 
-            <!-- Primary Concern / Area of Pain -->
-            <div class="form-group">
-              <label class="form-label">PRIMARY AREA OF PAIN / CONCERN *</label>
-              <div class="form-input-pill select-pill">
-                <svg class="input-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                </svg>
-                <select formControlName="condition" class="inner-select" id="reg-select-condition">
+              <div class="fg">
+                <label class="fl" for="reg-select-condition">Primary Area of Pain / Concern *</label>
+                <select id="reg-select-condition" formControlName="condition" class="fi">
                   @for (c of conditions; track c) {
-                  <option [value]="c">{{ c }}</option>
+                    <option [value]="c">{{ c }}</option>
                   }
                 </select>
-                <svg class="select-chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
               </div>
-            </div>
 
-            <!-- 4-Box PIN Input: Set PIN -->
-            <div class="form-group">
-              <label class="form-label">SET 4-DIGIT SECURITY M-PIN *</label>
-              <div class="pin-boxes-wrap pin-boxes-compact">
-                @for (idx of [0, 1, 2, 3]; track idx) {
-                <input [id]="'reg-' + idx" type="password" maxlength="1" inputmode="numeric"
-                  autocomplete="one-time-code" class="pin-single-box pin-box-sm"
-                  [class.pin-box-filled]="registerPinDigits()[idx] !== ''" [value]="registerPinDigits()[idx]"
-                  (input)="onBoxInput($event, idx, 'reg')" (keydown.backspace)="onBoxBackspace($event, idx, 'reg')" />
-                }
+              <div class="fg">
+                <label class="fl">Set 4-Digit Security M-PIN *</label>
+                <div class="pin-grid-v2 pin-grid-compact">
+                  @for (idx of [0, 1, 2, 3]; track idx) {
+                    <input
+                      [id]="'reg-' + idx"
+                      type="password"
+                      maxlength="1"
+                      inputmode="numeric"
+                      autocomplete="one-time-code"
+                      class="pin-box-v2 ac-tabular"
+                      [class.filled]="registerPinDigits()[idx] !== ''"
+                      [value]="registerPinDigits()[idx]"
+                      (input)="onBoxInput($event, idx, 'reg')"
+                      (keydown.backspace)="onBoxBackspace($event, idx, 'reg')"
+                    />
+                  }
+                </div>
               </div>
-            </div>
 
-            <!-- 4-Box PIN Input: Confirm PIN -->
-            <div class="form-group">
-              <label class="form-label">CONFIRM 4-DIGIT M-PIN *</label>
-              <div class="pin-boxes-wrap pin-boxes-compact">
-                @for (idx of [0, 1, 2, 3]; track idx) {
-                <input [id]="'reg-conf-' + idx" type="password" maxlength="1" inputmode="numeric"
-                  autocomplete="one-time-code" class="pin-single-box pin-box-sm"
-                  [class.pin-box-filled]="registerConfirmPinDigits()[idx] !== ''"
-                  [value]="registerConfirmPinDigits()[idx]" (input)="onBoxInput($event, idx, 'reg-conf')"
-                  (keydown.backspace)="onBoxBackspace($event, idx, 'reg-conf')" />
-                }
+              <div class="fg">
+                <label class="fl">Confirm 4-Digit M-PIN *</label>
+                <div class="pin-grid-v2 pin-grid-compact">
+                  @for (idx of [0, 1, 2, 3]; track idx) {
+                    <input
+                      [id]="'reg-conf-' + idx"
+                      type="password"
+                      maxlength="1"
+                      inputmode="numeric"
+                      autocomplete="one-time-code"
+                      class="pin-box-v2 ac-tabular"
+                      [class.filled]="registerConfirmPinDigits()[idx] !== ''"
+                      [value]="registerConfirmPinDigits()[idx]"
+                      (input)="onBoxInput($event, idx, 'reg-conf')"
+                      (keydown.backspace)="onBoxBackspace($event, idx, 'reg-conf')"
+                    />
+                  }
+                </div>
               </div>
-            </div>
 
-            @if (errorMsg()) {
-            <div class="error-alert animate-fade-in">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-              <span>{{ errorMsg() }}</span>
-            </div>
-            }
-
-            <button type="submit" class="btn-pill-teal"
-              [disabled]="isLoading() || registerForm.invalid || registerPinDigits().join('').length !== 4 || registerConfirmPinDigits().join('').length !== 4"
-              id="btn-register-submit">
-              @if (isLoading()) {
-              <span class="btn-spinner"></span>
-              <span>Creating Account...</span>
-              } @else {
-              <span>Complete Patient Registration</span>
+              @if (errorMsg()) {
+                <div class="sheet-err-box">{{ errorMsg() }}</div>
               }
-            </button>
-          </form>
-        </div>
+
+              <button
+                type="submit"
+                class="btn-continue-v2"
+                [disabled]="isLoading() || registerForm.invalid || registerPinDigits().join('').length !== 4 || registerConfirmPinDigits().join('').length !== 4"
+                id="btn-register-submit"
+              >
+                @if (isLoading()) {
+                  <span class="spinner-sm"></span>
+                  <span>Creating Account...</span>
+                } @else {
+                  <span>Complete Registration →</span>
+                }
+              </button>
+            </form>
+          </div>
         }
 
-        <!-- ─────────────────────────────────────────────────────────────── -->
-        <!-- SUB-VIEW 3: FORGOT PIN / SECURITY RECOVERY                      -->
-        <!-- ─────────────────────────────────────────────────────────────── -->
+        <!-- SUB-VIEW 3: FORGOT PIN -->
         @if (sheetMode() === 'forgot-pin') {
-        <div class="sheet-body animate-fade-in">
-          <div class="login-greeting">
-            <span class="role-badge badge-warning">Security Recovery</span>
-            <h2 class="sheet-title">Reset Security M-PIN</h2>
-            <p class="sheet-subtitle">Enter and confirm a new 4-digit M-PIN for your account</p>
-          </div>
+          <div class="animate-fade-in">
+            <span class="role-pill role-pill--amber">Security Recovery</span>
+            <h2 class="sheet-title ac-heading">Reset Security M-PIN</h2>
+            <p class="sheet-sub">Enter and confirm a new 4-digit M-PIN for your account</p>
 
-          <div class="sheet-form">
-            <!-- New PIN -->
-            <div class="form-group">
-              <label class="form-label">NEW 4-DIGIT M-PIN *</label>
-              <div class="pin-boxes-wrap pin-boxes-compact">
-                @for (idx of [0, 1, 2, 3]; track idx) {
-                <input [id]="'forgot-' + idx" type="password" maxlength="1" inputmode="numeric"
-                  autocomplete="one-time-code" class="pin-single-box pin-box-sm"
-                  [class.pin-box-filled]="forgotPinDigits()[idx] !== ''" [value]="forgotPinDigits()[idx]"
-                  (input)="onBoxInput($event, idx, 'forgot')"
-                  (keydown.backspace)="onBoxBackspace($event, idx, 'forgot')" />
-                }
+            <div class="reg-form-v2">
+              <div class="fg">
+                <label class="fl">New 4-Digit M-PIN *</label>
+                <div class="pin-grid-v2 pin-grid-compact">
+                  @for (idx of [0, 1, 2, 3]; track idx) {
+                    <input
+                      [id]="'forgot-' + idx"
+                      type="password"
+                      maxlength="1"
+                      inputmode="numeric"
+                      autocomplete="one-time-code"
+                      class="pin-box-v2 ac-tabular"
+                      [class.filled]="forgotPinDigits()[idx] !== ''"
+                      [value]="forgotPinDigits()[idx]"
+                      (input)="onBoxInput($event, idx, 'forgot')"
+                      (keydown.backspace)="onBoxBackspace($event, idx, 'forgot')"
+                    />
+                  }
+                </div>
               </div>
-            </div>
 
-            <!-- Confirm New PIN -->
-            <div class="form-group">
-              <label class="form-label">CONFIRM NEW 4-DIGIT M-PIN *</label>
-              <div class="pin-boxes-wrap pin-boxes-compact">
-                @for (idx of [0, 1, 2, 3]; track idx) {
-                <input [id]="'forgot-conf-' + idx" type="password" maxlength="1" inputmode="numeric"
-                  autocomplete="one-time-code" class="pin-single-box pin-box-sm"
-                  [class.pin-box-filled]="forgotConfirmPinDigits()[idx] !== ''" [value]="forgotConfirmPinDigits()[idx]"
-                  (input)="onBoxInput($event, idx, 'forgot-conf')"
-                  (keydown.backspace)="onBoxBackspace($event, idx, 'forgot-conf')" />
-                }
+              <div class="fg">
+                <label class="fl">Confirm New 4-Digit M-PIN *</label>
+                <div class="pin-grid-v2 pin-grid-compact">
+                  @for (idx of [0, 1, 2, 3]; track idx) {
+                    <input
+                      [id]="'forgot-conf-' + idx"
+                      type="password"
+                      maxlength="1"
+                      inputmode="numeric"
+                      autocomplete="one-time-code"
+                      class="pin-box-v2 ac-tabular"
+                      [class.filled]="forgotConfirmPinDigits()[idx] !== ''"
+                      [value]="forgotConfirmPinDigits()[idx]"
+                      (input)="onBoxInput($event, idx, 'forgot-conf')"
+                      (keydown.backspace)="onBoxBackspace($event, idx, 'forgot-conf')"
+                    />
+                  }
+                </div>
               </div>
-            </div>
 
-            @if (errorMsg()) {
-            <div class="error-alert animate-fade-in">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-              <span>{{ errorMsg() }}</span>
-            </div>
-            }
-
-            <button type="button" class="btn-pill-teal"
-              [disabled]="isLoading() || forgotPinDigits().join('').length !== 4 || forgotConfirmPinDigits().join('').length !== 4"
-              (click)="submitResetPin()" id="btn-reset-pin-submit">
-              @if (isLoading()) {
-              <span class="btn-spinner"></span>
-              <span>Updating PIN...</span>
-              } @else {
-              <span>Reset M-PIN & Login</span>
+              @if (errorMsg()) {
+                <div class="sheet-err-box">{{ errorMsg() }}</div>
               }
-            </button>
 
-            <button type="button" class="link-btn-back" (click)="sheetMode.set('login-pin')">
-              ← Back to Login
-            </button>
+              <button
+                type="button"
+                class="btn-continue-v2"
+                [disabled]="isLoading() || forgotPinDigits().join('').length !== 4 || forgotConfirmPinDigits().join('').length !== 4"
+                (click)="submitResetPin()"
+                id="btn-reset-pin-submit"
+              >
+                @if (isLoading()) {
+                  <span class="spinner-sm"></span>
+                  <span>Updating PIN...</span>
+                } @else {
+                  <span>Reset M-PIN &amp; Login →</span>
+                }
+              </button>
+
+              <button type="button" class="back-login-link" (click)="sheetMode.set('login-pin')">← Back to Login</button>
+            </div>
           </div>
-        </div>
         }
 
       </div>
-      }
-
     </div>
-  </main>
+  }
 </div>

@@ -1,433 +1,299 @@
 @if (!showSummary()) {
-<!-- Active Session Screen -->
-<div class="session-screen animate-fade-in">
+  <!-- Active Session Screen -->
+  <div class="ac-page-container session-screen-v2 animate-fade-in">
 
-  <!-- Top Nav Header -->
-  <header class="top-nav-bar">
-    <button type="button" class="back-btn" (click)="goBack()" aria-label="Go Back" id="back-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-    </button>
-    <h1 class="page-title">Active Session</h1>
-    <div class="header-status-badge">
-      <span class="live-pulse-dot"></span>
-      <span class="status-txt">In Session</span>
-    </div>
-  </header>
-
-  <!-- Patient Profile Header Card -->
-  <div class="patient-hero-card animate-fade-in-up">
-    <div class="patient-hero-avatar">
-      <img [src]="avatarService.getPatientAvatar(patientName())" [alt]="patientName()" class="avatar-photo-img" />
-    </div>
-    <div class="patient-hero-details">
-      <div class="patient-name-row">
-        <h2 class="patient-hero-name">{{ patientName() }}</h2>
-        @if (isCoveredByPlan()) {
-        <span class="hero-plan-badge">● {{ planName() || 'Active Plan' }}</span>
-        }
-      </div>
-      <div class="patient-meta-row">
-        <span class="condition-chip">{{ patientCondition() || 'Physiotherapy Consultation' }}</span>
-        @if (patientMobile()) {
-        <span class="meta-dot">·</span>
-        <span class="mobile-text">+91 {{ patientMobile() }}</span>
-        }
-      </div>
-    </div>
-  </div>
-
-  <!-- Circular Timer Widget -->
-  <div class="timer-widget-card animate-scale-in">
-    <div class="circular-timer-ring" [class.paused]="!timerRunning()">
-      <svg class="ring-svg" viewBox="0 0 220 220">
-        <!-- Background track -->
-        <circle cx="110" cy="110" r="92" stroke="#E2E8F0" stroke-width="8" fill="none" opacity="0.6" />
-        <!-- Animated Progress Arc -->
-        <circle cx="110" cy="110" r="92" stroke="url(#timerGrad)" stroke-width="10" stroke-linecap="round" fill="none"
-          stroke-dasharray="578" [attr.stroke-dashoffset]="getTimerDashOffset()" class="progress-circle" />
-        <defs>
-          <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0284C7" />
-            <stop offset="60%" stop-color="#0EA5E9" />
-            <stop offset="100%" stop-color="#10B981" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <div class="timer-center-content">
-        <div class="time-elapsed-val" id="session-timer">{{ timerDisplay() }}</div>
-        <span class="time-elapsed-lbl" [class.paused]="!timerRunning()">
-          {{ timerRunning() ? 'Time Elapsed' : 'Session Paused' }}
-        </span>
-      </div>
-    </div>
-
-    <!-- Quick Pause / Resume Action -->
-    <button type="button" class="pause-chip-btn" (click)="togglePause()" id="pause-resume-btn"
-      [class.paused]="!timerRunning()">
-      @if (timerRunning()) {
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-        <rect x="6" y="4" width="4" height="16" rx="1.5" />
-        <rect x="14" y="4" width="4" height="16" rx="1.5" />
-      </svg>
-      <span>Pause Session</span>
-      } @else {
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-        <polygon points="5 3 19 12 5 21 5 3" />
-      </svg>
-      <span>Resume Session</span>
-      }
-    </button>
-  </div>
-
-  <!-- Therapy Trackers Checklist Card -->
-  <div class="therapy-trackers-card animate-fade-in-up">
-    <div class="trackers-card-header">
-      <div class="card-header-left">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-        </svg>
-        <h3 class="trackers-title">Therapy Checklist</h3>
-      </div>
-      <span class="trackers-progress-pill">
-        {{ completedTherapiesCount() }}/{{ therapies().length }} Done
-      </span>
-    </div>
-
-    <div class="trackers-list">
-      @for (therapy of therapies(); track therapy.id; let i = $index) {
-      <div class="tracker-row" [class.checked]="therapy.checked" (click)="toggleTherapy(i)" [id]="'therapy-row-' + i">
-        <div class="tracker-check-bubble" [class.is-checked]="therapy.checked">
-          @if (therapy.checked) {
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
+    <header class="ac-subpage-header">
+      <div class="ac-header-left">
+        <button type="button" class="ac-back-btn" (click)="goBack()" aria-label="Go Back" id="back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
-          }
+        </button>
+        <div>
+          <h1 class="ac-page-title">Active Session</h1>
+          <p class="ac-page-subtitle">Live clinical therapy timer &amp; treatment checklist</p>
         </div>
-        <span class="tracker-label">{{ therapy.label }}</span>
-        <svg class="tracker-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
       </div>
-      }
-    </div>
-  </div>
 
-  <!-- Clinical Notes Input Box -->
-  <div class="clinical-notes-card animate-fade-in-up">
-    <div class="notes-header-row">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-      </svg>
-      <span class="notes-title">Clinical Notes</span>
-    </div>
-    <textarea class="notes-input" id="session-notes" placeholder="Add clinical observations, pain level, comments..."
-      rows="2" [value]="sessionNotes()" (input)="updateNotes($any($event.target).value)"></textarea>
-  </div>
+      <div class="header-live-badge">
+        <span class="live-pulse-dot"></span>
+        <span>In Session</span>
+      </div>
+    </header>
 
-  <!-- Rapido-Style Red Swipe to End Session Slider -->
-  <div class="swipe-slider-container animate-fade-in-up" id="swipe-container" [class.is-swiping]="isSwiping()"
-    [class.is-completed]="swipeCompleted()" (touchstart)="onSwipeStart($event)" (touchmove)="onSwipeMove($event)"
-    (touchend)="onSwipeEnd()" (touchcancel)="onSwipeEnd()" (mousedown)="onSwipeStart($event)">
-    <!-- Background Track Fill that expands as you swipe -->
-    <div class="swipe-track-fill" [style.width.px]="swipeOffset() + 52"></div>
+    <div class="session-bento-grid">
+      <!-- Left Column: Patient + Circular Timer -->
+      <div class="session-col-left">
+        <!-- Patient Profile Header Card -->
+        <div class="ac-card patient-hero-v2">
+          <div class="patient-hero-av">
+            <img [src]="avatarService.getPatientAvatar(patientName())" [alt]="patientName()" class="avatar-photo-img" />
+          </div>
+          <div class="patient-hero-info">
+            <div class="pt-name-row">
+              <h2 class="pt-hero-name ac-heading">{{ patientName() }}</h2>
+              @if (isCoveredByPlan()) {
+                <span class="plan-pill">● {{ planName() || 'Active Plan' }}</span>
+              }
+            </div>
+            <div class="pt-meta-row">
+              <span class="cond-chip">{{ patientCondition() || 'Physiotherapy Consultation' }}</span>
+              @if (patientMobile()) {
+                <span class="ac-tabular mobile-txt">+91 {{ patientMobile() }}</span>
+              }
+            </div>
+          </div>
+        </div>
 
-    <!-- Shimmering Text & Animated Chevrons (Rapido Style) -->
-    <div class="swipe-label-wrap" [style.opacity]="1 - (swipeProgress() * 1.3)">
-      <span class="swipe-text">Slide to End Session</span>
-      <div class="swipe-chevrons">
-        <span class="chevron c1">›</span>
-        <span class="chevron c2">›</span>
-        <span class="chevron c3">›</span>
+        <!-- Circular Timer Widget -->
+        <div class="timer-card-v2">
+          <div class="circular-timer-ring" [class.paused]="!timerRunning()">
+            <svg class="ring-svg" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="92" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none" />
+              <circle
+                cx="110"
+                cy="110"
+                r="92"
+                stroke="url(#timerGrad)"
+                stroke-width="10"
+                stroke-linecap="round"
+                fill="none"
+                stroke-dasharray="578"
+                [attr.stroke-dashoffset]="getTimerDashOffset()"
+                class="progress-circle"
+              />
+              <defs>
+                <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#34D399" />
+                  <stop offset="100%" stop-color="#10B981" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="timer-center-content">
+              <div class="time-elapsed-val ac-tabular" id="session-timer">{{ timerDisplay() }}</div>
+              <span class="time-elapsed-lbl" [class.paused]="!timerRunning()">
+                {{ timerRunning() ? 'Time Elapsed' : 'Session Paused' }}
+              </span>
+            </div>
+          </div>
+
+          <button type="button" class="pause-chip-btn" (click)="togglePause()" id="pause-resume-btn" [class.paused]="!timerRunning()">
+            @if (timerRunning()) {
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1.5" />
+                <rect x="14" y="4" width="4" height="16" rx="1.5" />
+              </svg>
+              <span>Pause Session</span>
+            } @else {
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span>Resume Session</span>
+            }
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Checklist + Notes + Slide to End -->
+      <div class="session-col-right">
+        <!-- Therapy Trackers Checklist -->
+        <div class="ac-card checklist-card-v2">
+          <div class="checklist-head">
+            <h3 class="checklist-title ac-heading">Therapy Checklist</h3>
+            <span class="checklist-pill ac-tabular">{{ completedTherapiesCount() }}/{{ therapies().length }} Done</span>
+          </div>
+
+          <div class="trackers-list">
+            @for (therapy of therapies(); track therapy.id; let i = $index) {
+              <div class="tracker-row" [class.checked]="therapy.checked" (click)="toggleTherapy(i)" [id]="'therapy-row-' + i">
+                <div class="tracker-check-bubble" [class.is-checked]="therapy.checked">
+                  @if (therapy.checked) {
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  }
+                </div>
+                <span class="tracker-label">{{ therapy.label }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Clinical Notes -->
+        <div class="ac-card notes-card-v2">
+          <label class="notes-title" for="session-notes">Clinical Notes</label>
+          <textarea
+            class="notes-input"
+            id="session-notes"
+            placeholder="Add clinical observations, pain level, comments..."
+            rows="3"
+            [value]="sessionNotes()"
+            (input)="updateNotes($any($event.target).value)"
+          ></textarea>
+        </div>
+
+        <!-- Slide to End Session Slider -->
+        <div
+          class="swipe-slider-container"
+          id="swipe-container"
+          [class.is-swiping]="isSwiping()"
+          [class.is-completed]="swipeCompleted()"
+          (touchstart)="onSwipeStart($event)"
+          (touchmove)="onSwipeMove($event)"
+          (touchend)="onSwipeEnd()"
+          (touchcancel)="onSwipeEnd()"
+          (mousedown)="onSwipeStart($event)"
+        >
+          <div class="swipe-track-fill" [style.width.px]="swipeOffset() + 52"></div>
+
+          <div class="swipe-label-wrap" [style.opacity]="1 - (swipeProgress() * 1.3)">
+            <span class="swipe-text">Slide to End Session ›››</span>
+          </div>
+
+          <div class="swipe-thumb" [style.transform]="'translateX(' + swipeOffset() + 'px)'" [class.completed]="swipeCompleted()">
+            @if (swipeCompleted()) {
+              <span>✓</span>
+            } @else {
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                <line x1="12" y1="2" x2="12" y2="12"></line>
+              </svg>
+            }
+          </div>
+        </div>
       </div>
     </div>
-
-    <!-- Draggable Circular Thumb Knob with Red Accent -->
-    <div class="swipe-thumb" [style.transform]="'translateX(' + swipeOffset() + 'px)'"
-      [class.completed]="swipeCompleted()">
-      @if (swipeCompleted()) {
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-      } @else {
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
-        <line x1="12" y1="2" x2="12" y2="12"></line>
-      </svg>
-      }
-    </div>
   </div>
-
-</div>
 }
 
 @if (showSummary()) {
-<!-- Session Summary Screen (Exact Image 1 Right Phone Mockup) -->
-<div class="session-screen animate-fade-in">
-
-  <!-- Top Nav Header -->
-  <header class="top-nav-bar">
-    <button type="button" class="back-btn" (click)="resumeSession()" aria-label="Back to Session" id="summary-back-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-    </button>
-    <h1 class="page-title">Session Summary</h1>
-    <div class="header-placeholder"></div>
-  </header>
-
-  <!-- Green Checkmark Header with Soft Glowing Halo -->
-  <div class="summary-success-header animate-scale-in">
-    <div class="success-icon-bubble">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-    </div>
-    <h2 class="summary-success-title">Session Completed!</h2>
-    <div class="summary-patient-pill">
-      <span class="patient-dot">●</span>
-      <span class="patient-name-txt">{{ patientName() }}</span>
-      @if (patientCondition()) {
-      <span class="pill-divider">·</span>
-      <span class="patient-condition-txt">{{ patientCondition() }}</span>
-      }
-    </div>
-  </div>
-
-  <!-- Patient Details & Metrics Card -->
-  <div class="summary-card animate-fade-in-up">
-    <div class="summary-pt-row">
-      <div class="summary-pt-av">
-        <img [src]="avatarService.getPatientAvatar(patientName())" [alt]="patientName()" class="avatar-photo-img" />
-      </div>
-      <div class="summary-pt-info">
-        <div class="pt-title-wrap">
-          <h3 class="pt-name-heading">{{ patientName() }}</h3>
-          @if (isCoveredByPlan()) {
-          <span class="summary-plan-tag">● {{ planName() || 'Active Plan' }}</span>
-          }
-        </div>
-        <p class="pt-meta-time">
-          <span>+91 {{ patientMobile() || 'Walk-In' }}</span>
-          <span class="meta-dot">·</span>
-          <span>{{ timeDisplayNow() }}</span>
-        </p>
-      </div>
-    </div>
-
-    <!-- Two Highlight Metric Boxes -->
-    <div class="summary-metrics-row">
-      <div class="metric-box duration-box">
-        <div class="metric-header">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
+  <!-- Session Summary Screen -->
+  <div class="ac-page-container session-screen-v2 animate-fade-in">
+    <header class="ac-subpage-header">
+      <div class="ac-header-left">
+        <button type="button" class="ac-back-btn" (click)="resumeSession()" aria-label="Back to Session" id="summary-back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
-          <span class="metric-label">Duration</span>
+        </button>
+        <div>
+          <h1 class="ac-page-title">Session Summary</h1>
+          <p class="ac-page-subtitle">Review therapy duration &amp; billing</p>
         </div>
-        <div class="metric-val">{{ timerDisplay() }}</div>
       </div>
+    </header>
 
-      <div class="metric-box earning-box">
-        <div class="metric-header">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 5H7h3a4 4 0 0 1 0 8H7l6 6M7 9h11"></path>
+    <div class="summary-wrapper-v2">
+      <!-- Success Hero -->
+      <div class="summary-hero-v2">
+        <div class="success-icon-bubble">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
-          <span class="metric-label earning-label">{{ isCoveredByPlan() ? 'Your Earning' : 'Session Fee' }}</span>
         </div>
-        <div class="metric-val earning-val">
-          ₹{{ isCoveredByPlan() ? sessionValue() : sessionFee() }}
-          @if (isCoveredByPlan()) {
-          <span class="metric-plan-pill">{{ planName() || 'Weekly' }}</span>
-          } @else if (isAlreadyPaid()) {
-          <span class="metric-plan-pill">Paid</span>
+        <h2 class="summary-title ac-heading">Session Completed!</h2>
+        <div class="summary-patient-pill">
+          <span>● {{ patientName() }}</span>
+          @if (patientCondition()) {
+            <span>· {{ patientCondition() }}</span>
           }
         </div>
       </div>
-    </div>
 
-    <!-- Start & End Date/Time Row -->
-    <div
-      style="display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(226, 232, 240, 0.7); font-size: 12px; color: #475569;">
-      <div>
-        <span
-          style="display: block; font-size: 10.5px; color: #94A3B8; font-weight: 700; text-transform: uppercase;">Started</span>
-        <strong style="color: #0F172A;">{{ startedAtDisplay() }}</strong>
-      </div>
-      <div style="text-align: right;">
-        <span
-          style="display: block; font-size: 10.5px; color: #94A3B8; font-weight: 700; text-transform: uppercase;">Ended</span>
-        <strong style="color: #0F172A;">{{ endedAtDisplay() }}</strong>
-      </div>
-    </div>
-  </div>
-
-  <!-- Subscription Coverage Benefit Card -->
-  @if (isCoveredByPlan()) {
-  <div class="sub-coverage-card animate-fade-in-up">
-    <div class="sub-card-top">
-      <div class="sub-badge-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <polyline points="9 12 11 14 15 10"></polyline>
-        </svg>
-      </div>
-      <div class="sub-card-header-text">
-        <div class="sub-title-row">
-          <h4 class="sub-cov-title">Covered by {{ planName() || 'Weekly' }}</h4>
-          <span class="sub-verified-badge">✓ Verified Plan</span>
-        </div>
-        <p class="sub-cov-desc">Earning credited to your dashboard: <strong class="earning-accent">+₹{{ sessionValue()
-            }}</strong></p>
-      </div>
-    </div>
-
-    <div class="sub-deduction-callout">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="12" y1="16" x2="12" y2="12"></line>
-        <line x1="12" y1="8" x2="12.01" y2="8"></line>
-      </svg>
-      <span>1 session will be deducted from patient's plan balance.</span>
-    </div>
-  </div>
-
-  <!-- Complete Session Action Button for Subscription -->
-  <button type="button" class="btn-proceed-payment animate-fade-in-up" (click)="endSessionAndBillPatient()"
-    [disabled]="isEndingSession()" id="complete-covered-session-btn">
-    @if (isEndingSession()) {
-    <span class="spinner-sm"></span>
-    <span>Completing Session...</span>
-    } @else {
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"
-      stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span>Complete Session (Deduct 1 from Plan)</span>
-    }
-  </button>
-
-  } @else if (isAlreadyPaid()) {
-
-  <!-- Walk-In Session Already Paid Before Session Started -->
-  <div class="sub-coverage-card animate-fade-in-up">
-    <div class="sub-card-top">
-      <div class="sub-badge-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
-      </div>
-      <div class="sub-card-header-text">
-        <div class="sub-title-row">
-          <h4 class="sub-cov-title">Pre-Session Payment Received</h4>
-          <span class="sub-verified-badge">✓ Paid ({{ paidMethod() || 'Online' }})</span>
-        </div>
-        <p class="sub-cov-desc">Session fee <strong class="earning-accent">₹{{ sessionFee() }}</strong> was collected
-          before session start.</p>
-      </div>
-    </div>
-  </div>
-
-  <button type="button" class="btn-proceed-payment animate-fade-in-up" (click)="endSessionAndBillPatient()"
-    [disabled]="isEndingSession()" id="complete-prepaid-session-btn">
-    @if (isEndingSession()) {
-    <span class="spinner-sm"></span>
-    <span>Completing Session...</span>
-    } @else {
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"
-      stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span>Complete Session</span>
-    }
-  </button>
-
-  } @else {
-
-  <!-- Non-Subscription Walk-In Session -->
-  <div class="summary-actions-stack animate-fade-in-up">
-
-    <!-- Primary Action: End Session & Send Payment Request to Patient App -->
-    <button type="button" class="btn-proceed-payment btn-end-bill" (click)="endSessionAndBillPatient()"
-      [disabled]="isEndingSession()" id="end-bill-patient-btn">
-      @if (isEndingSession()) {
-      <span class="spinner-sm"></span>
-      <span>Ending Session...</span>
-      } @else if (isAlreadyPaid()) {
-
-      <!-- Walk-In Session Already Paid Before Session Started -->
-      <div class="sub-coverage-card animate-fade-in-up">
-        <div class="sub-card-top">
-          <div class="sub-badge-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
+      <!-- Patient Details & Metrics Card -->
+      <div class="ac-card summary-details-card">
+        <div class="summary-pt-row">
+          <div class="summary-pt-av">
+            <img [src]="avatarService.getPatientAvatar(patientName())" [alt]="patientName()" class="avatar-photo-img" />
           </div>
-          <div class="sub-card-header-text">
-            <div class="sub-title-row">
-              <h4 class="sub-cov-title">Pre-Session Payment Received</h4>
-              <span class="sub-verified-badge">✓ Paid ({{ paidMethod() || 'Online' }})</span>
+          <div>
+            <div class="pt-title-wrap">
+              <h3 class="pt-name-heading">{{ patientName() }}</h3>
+              @if (isCoveredByPlan()) {
+                <span class="plan-pill">● {{ planName() || 'Active Plan' }}</span>
+              }
             </div>
-            <p class="sub-cov-desc">Session fee <strong class="earning-accent">₹{{ sessionFee() }}</strong> was
-              collected before session start.</p>
+            <p class="pt-meta-time ac-tabular">+91 {{ patientMobile() || 'Walk-In' }} · {{ timeDisplayNow() }}</p>
+          </div>
+        </div>
+
+        <div class="summary-metrics-row">
+          <div class="metric-box">
+            <span class="metric-label">Duration</span>
+            <div class="metric-val ac-tabular">{{ timerDisplay() }}</div>
+          </div>
+          <div class="metric-box metric-box--emerald">
+            <span class="metric-label">{{ isCoveredByPlan() ? 'Your Earning' : 'Session Fee' }}</span>
+            <div class="metric-val ac-tabular">
+              ₹{{ isCoveredByPlan() ? sessionValue() : sessionFee() }}
+              @if (isCoveredByPlan()) {
+                <span class="metric-tag">{{ planName() || 'Weekly' }}</span>
+              } @else if (isAlreadyPaid()) {
+                <span class="metric-tag">Paid</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="timestamps-row ac-tabular">
+          <div>
+            <span class="ts-label">Started</span>
+            <strong class="ts-val">{{ startedAtDisplay() }}</strong>
+          </div>
+          <div style="text-align: right;">
+            <span class="ts-label">Ended</span>
+            <strong class="ts-val">{{ endedAtDisplay() }}</strong>
           </div>
         </div>
       </div>
 
-      <button type="button" class="btn-proceed-payment animate-fade-in-up" (click)="endSessionAndBillPatient()"
-        [disabled]="isEndingSession()" id="complete-prepaid-session-btn">
-        @if (isEndingSession()) {
-        <span class="spinner-sm"></span>
-        <span>Completing Session...</span>
-        } @else {
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        <span>Complete Session</span>
-        }
-      </button>
+      <!-- Billing / Completion Actions -->
+      @if (isCoveredByPlan()) {
+        <div class="ac-card coverage-callout-v2">
+          <div class="cov-head">
+            <h4 class="cov-title">Covered by {{ planName() || 'Weekly' }}</h4>
+            <span class="cov-badge">✓ Verified Plan</span>
+          </div>
+          <p class="cov-desc">Earning credited to your dashboard: <strong>+₹{{ sessionValue() }}</strong>. 1 session will be deducted from patient's plan balance.</p>
+        </div>
 
+        <button type="button" class="btn-complete-primary" (click)="endSessionAndBillPatient()" [disabled]="isEndingSession()" id="complete-covered-session-btn">
+          @if (isEndingSession()) {
+            <span class="spinner-sm"></span>
+            <span>Completing Session...</span>
+          } @else {
+            <span>✓ Complete Session (Deduct 1 from Plan)</span>
+          }
+        </button>
+      } @else if (isAlreadyPaid()) {
+        <div class="ac-card coverage-callout-v2">
+          <div class="cov-head">
+            <h4 class="cov-title">Pre-Session Payment Received</h4>
+            <span class="cov-badge">✓ Paid ({{ paidMethod() || 'Online' }})</span>
+          </div>
+          <p class="cov-desc">Session fee <strong>₹{{ sessionFee() }}</strong> was collected before session start.</p>
+        </div>
+
+        <button type="button" class="btn-complete-primary" (click)="endSessionAndBillPatient()" [disabled]="isEndingSession()" id="complete-prepaid-session-btn">
+          @if (isEndingSession()) {
+            <span class="spinner-sm"></span>
+            <span>Completing Session...</span>
+          } @else {
+            <span>✓ Complete Session</span>
+          }
+        </button>
       } @else {
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-      </svg>
-      <span>End Session (Bill to Patient App)</span>
+        <button type="button" class="btn-complete-primary" (click)="endSessionAndBillPatient()" [disabled]="isEndingSession()" id="end-bill-patient-btn">
+          @if (isEndingSession()) {
+            <span class="spinner-sm"></span>
+            <span>Ending Session...</span>
+          } @else {
+            <span>✓ End Session (Bill to Patient App)</span>
+          }
+        </button>
+        <p class="action-note">Patient will receive a ₹{{ sessionFee() }} payment prompt on their phone to pay via UPI or Card.</p>
       }
-    </button>
-    <p class="action-note">Patient will receive a ₹{{ sessionFee() }} payment prompt on their phone to pay via UPI or
-      Card.</p>
-
-    <!-- Secondary Option: Or collect cash/payment directly on spot -->
-
-
+    </div>
   </div>
-  }
-
-</div>
 }

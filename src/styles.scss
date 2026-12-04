@@ -1,13 +1,9 @@
-// ─── Google Fonts ─────────────────────────────────────────────────────────────
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
-
 // ─── Design System Imports ────────────────────────────────────────────────────
 @import 'styles/variables';
 @import 'styles/mixins';
 @import 'styles/animations';
 @import 'styles/admin-dark-theme';
-@import 'styles/user-glass-theme';
-@import 'styles/mobile-premium';
+@import 'styles/auracare-theme';
 
 // ─── Reset & Base ─────────────────────────────────────────────────────────────
 *, *::before, *::after {
@@ -237,80 +233,6 @@ input, textarea, select {
   margin-top: 2px;
 }
 
-// ─── Mobile App Shell ─────────────────────────────────────────────────────────
-.mobile-shell {
-  max-width: 430px;
-  margin: 0 auto;
-  min-height: 100vh;
-  background: var(--bg);
-  position: relative;
-  overflow-x: hidden;
-}
-
-.mobile-header {
-  @include navy-gradient;
-  padding: max(calc(env(safe-area-inset-top, 0px) + 18px), 48px) var(--space-lg) var(--space-lg);
-  color: white;
-  position: sticky;
-  top: 0;
-  z-index: var(--z-header);
-}
-
-.mobile-content {
-  padding: var(--space-md);
-  padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) + 88px), 96px); // space for bottom nav
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 430px;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  padding: 8px 0 max(calc(env(safe-area-inset-bottom, 0px) + 8px), 12px);
-  z-index: var(--z-header);
-  box-shadow: 0 -4px 16px rgba(11, 37, 69, 0.08);
-
-  .nav-item {
-    flex: 1;
-    @include flex-center;
-    flex-direction: column;
-    gap: 4px;
-    padding: 6px;
-    border-radius: var(--radius-md);
-    color: var(--text-muted);
-    font-size: 10px;
-    font-weight: 500;
-    transition: all var(--transition-fast);
-    cursor: pointer;
-
-    .nav-icon {
-      font-size: 22px;
-      stroke: currentColor;
-      transition: stroke var(--transition-fast), transform var(--transition-fast);
-    }
-
-    &.active {
-      color: var(--accent);
-      font-weight: 700;
-      .nav-icon {
-        color: var(--accent);
-        stroke: var(--accent);
-        transform: translateY(-1px);
-      }
-    }
-    &:hover {
-      color: var(--accent);
-      .nav-icon { stroke: var(--accent); }
-    }
-  }
-}
-
 // ─── Avatar ───────────────────────────────────────────────────────────────────
 .avatar {
   border-radius: 50%;
@@ -440,7 +362,6 @@ input, textarea, select {
   border-radius: inherit;
 }
 
-// ─── Header Profile Avatar Uploader with Camera Badge ─────────────────────────
 .hidden-file-input {
   display: none !important;
 }
@@ -450,61 +371,6 @@ input, textarea, select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.profile-avatar-btn {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  padding: 0;
-  border: 2px solid #FFFFFF;
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  .avatar-photo-wrap {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-  }
-
-  &:hover {
-    transform: scale(1.06);
-    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.28);
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-
-  .camera-emoji-badge {
-    position: absolute;
-    bottom: -2px;
-    right: -2px;
-    width: 18px;
-    height: 18px;
-    background: #0284C7;
-    border: 1.5px solid #FFFFFF;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease;
-    user-select: none;
-    line-height: 1;
-  }
-
-  &:hover .camera-emoji-badge {
-    transform: scale(1.15);
-    background: #0369A1;
-  }
 }
 
 .avatar-update-toast {
@@ -526,4 +392,3 @@ input, textarea, select {
   gap: 8px;
   animation: fadeInDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
