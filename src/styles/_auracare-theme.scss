@@ -255,29 +255,29 @@
   }
 }
 
-// Mobile Floating Frosted-Glass Obsidian-Emerald Capsule Navigation Bar
+// Mobile Floating Frosted-Glass Dock Navigation Bar
 .ac-bottom-nav {
   position: fixed;
   bottom: max(12px, env(safe-area-inset-bottom, 12px));
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 24px);
-  max-width: 406px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(6, 78, 59, 0.88) 100%);
+  width: calc(100% - 28px);
+  max-width: 404px;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(110, 231, 183, 0.24);
-  border-radius: 999px;
-  padding: 7px 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 22px;
+  padding: 6px;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   gap: 4px;
   z-index: 600;
   box-shadow:
-  0 14px 34px rgba(15, 23, 42, 0.28),
-  0 2px 8px rgba(6, 78, 59, 0.18),
-  inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 12px 32px rgba(15, 23, 42, 0.1),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
   @media (min-width: 768px) {
     display: none;
@@ -290,16 +290,17 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 6px 4px;
-    border-radius: 999px;
-    color: rgba(255, 255, 255, 0.68);
+    padding: 7px 4px;
+    border-radius: 16px;
+    color: #64748B;
     font-size: 10.5px;
     font-weight: 600;
+    letter-spacing: 0.01em;
     transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
     svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       transition: transform 0.2s ease, color 0.2s ease;
     }
 
@@ -308,23 +309,24 @@
     }
 
     &.active {
-      background: linear-gradient(135deg, var(--ac-primary) 0%, var(--ac-mint) 100%);
-      color: #FFFFFF;
+      background: var(--ac-primary-soft, #ECFDF5);
+      color: var(--ac-primary-dark, #047857);
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.38);
+      box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.14);
 
       svg {
-        color: #FFFFFF;
+        color: var(--ac-primary, #059669);
         transform: translateY(-1px);
       }
     }
 
     &--danger {
-      color: #FCA5A5;
+      color: #EF4444;
 
       &:hover,
       &:active {
-        background: rgba(220, 38, 38, 0.2);
+        background: #FEF2F2;
+        color: #DC2626;
       }
     }
   }
