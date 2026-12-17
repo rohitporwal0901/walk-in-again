@@ -65,9 +65,11 @@
   } @else {
   <div class="plans-grid-v2">
     @for (plan of plans(); track plan.id) {
-    <article class="ac-card plan-card-v2" [class.is-popular]="plan.isPopular"
+    <article class="ac-card ac-card-interactive plan-card-v2" [class.is-popular]="plan.isPopular"
       [class.is-active-user]="activeSub()?.planId === plan.id" [class.is-monthly]="plan.id === 'plan_monthly'"
-      [id]="'plan-card-' + plan.id">
+      [id]="'plan-card-' + plan.id"
+      (click)="activeSub()?.planId === plan.id ? viewCurrentPlanDetails() : selectPlan(plan)"
+      role="button" tabindex="0">
       @if (plan.isPopular) {
       <div class="popular-badge-top">★ Most Popular</div>
       }
@@ -107,12 +109,12 @@
 
       <div class="plan-cta-wrap">
         @if (activeSub()?.planId === plan.id) {
-        <button type="button" class="plan-cta-btn is-current" (click)="viewCurrentPlanDetails()"
+        <button type="button" class="plan-cta-btn is-current" (click)="$event.stopPropagation(); viewCurrentPlanDetails()"
           [id]="'current-plan-' + plan.id">
           ✓ Current Plan (Active)
         </button>
         } @else {
-        <button type="button" class="plan-cta-btn" [class.is-popular-btn]="plan.isPopular" (click)="selectPlan(plan)"
+        <button type="button" class="plan-cta-btn" [class.is-popular-btn]="plan.isPopular" (click)="$event.stopPropagation(); selectPlan(plan)"
           [id]="'choose-' + plan.id">
           Choose {{ plan.name }} Plan →
         </button>
