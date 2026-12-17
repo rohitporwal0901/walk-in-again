@@ -1,33 +1,30 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 // AURACARE CLINICAL DESIGN SYSTEM — Patient & Worker Roles
-// Palette: Deep Forest Emerald (#059669) + Obsidian Slate (#0F172A) + Warm Alabaster (#F6F7F5)
+// Palette: Sage Teal (#0F766E) + Warm Coral (#EA580C) + Warm Cream (#FAF8F5)
 // Responsive: Mobile-first (<768px), Tablet (768px–1023px), Desktop (>=1024px)
 // ═══════════════════════════════════════════════════════════════════════════════
 
 :root {
-  // Brand & Clinical Palette
-  --ac-primary: #059669;
-  --ac-primary-dark: #047857;
-  --ac-primary-deep: #064E3B;
-  --ac-primary-soft: #ECFDF5;
-  --ac-primary-ring: rgba(5, 150, 105, 0.18);
-  --ac-mint: #10B981;
-  --ac-mint-light: #34D399;
+  // Brand & Clinical Palette (Sage Teal)
+  --ac-primary: #0F766E;
+  --ac-primary-dark: #115E59;
+  --ac-primary-deep: #134E4A;
+  --ac-primary-soft: #F0FDFA;
+  --ac-primary-ring: rgba(15, 118, 110, 0.16);
+  --ac-mint: #14B8A6;
+  --ac-mint-light: #2DD4BF;
 
-  // Obsidian & Neutral Surfaces (Clean Soft Canvas)
+  // Obsidian & Pure White Surfaces
   --ac-obsidian: #0F172A;
   --ac-obsidian-light: #1E293B;
-  --ac-bg: #F2F6F4;
-  --ac-bg-gradient: radial-gradient(ellipse 80% 50% at 10% 0%, rgba(16, 185, 129, 0.11) 0%, transparent 55%),
-    radial-gradient(ellipse 65% 45% at 92% 8%, rgba(79, 70, 229, 0.07) 0%, transparent 50%),
-    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(52, 211, 153, 0.08) 0%, transparent 60%),
-    #F2F6F4;
-  --ac-surface: rgba(255, 255, 255, 0.76);
+  --ac-bg: #FFFFFF;
+  --ac-bg-gradient: #FFFFFF;
+  --ac-surface: #FFFFFF;
   --ac-surface-solid: #FFFFFF;
-  --ac-surface-muted: rgba(241, 245, 242, 0.78);
-  --ac-border: rgba(255, 255, 255, 0.86);
-  --ac-border-subtle: rgba(15, 23, 42, 0.07);
-  --ac-border-strong: rgba(15, 23, 42, 0.14);
+  --ac-surface-muted: #F8FAFC;
+  --ac-border: rgba(15, 23, 42, 0.09);
+  --ac-border-subtle: rgba(15, 23, 42, 0.08);
+  --ac-border-strong: rgba(15, 23, 42, 0.15);
 
   // Semantic & Accent Colors
   --ac-amber: #D97706;
@@ -45,11 +42,11 @@
   --ac-text-muted: #64748B;
 
   // Elevation Shadows
-  --ac-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --ac-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-  --ac-shadow-md: 0 10px 28px -4px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
-  --ac-shadow-lg: 0 20px 44px -8px rgba(15, 23, 42, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.05);
-  --ac-shadow-emerald: 0 12px 28px -6px rgba(5, 150, 105, 0.28);
+  --ac-shadow-xs: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --ac-shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --ac-shadow-md: 0 12px 30px -4px rgba(15, 23, 42, 0.11), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+  --ac-shadow-lg: 0 20px 44px -8px rgba(15, 23, 42, 0.16), 0 8px 18px -4px rgba(15, 23, 42, 0.07);
+  --ac-shadow-emerald: 0 14px 30px -6px rgba(15, 118, 110, 0.32);
 
   // Radii
   --ac-radius-sm: 10px;
@@ -309,13 +306,13 @@
     }
 
     &.active {
-      background: var(--ac-primary-soft, #ECFDF5);
-      color: var(--ac-primary-dark, #047857);
+      background: var(--ac-primary-soft, #F0FDFA);
+      color: var(--ac-primary-dark, #115E59);
       font-weight: 700;
-      box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.16);
 
       svg {
-        color: var(--ac-primary, #059669);
+        color: var(--ac-primary, #0F766E);
         transform: translateY(-1px);
       }
     }
@@ -342,14 +339,11 @@
 
 .ac-card {
   background: var(--ac-surface);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--ac-border);
   border-radius: var(--ac-radius-lg);
   box-shadow:
-    0 8px 24px -4px rgba(15, 23, 42, 0.05),
-    0 2px 6px rgba(15, 23, 42, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 10px 28px -4px rgba(15, 23, 42, 0.1),
+    0 4px 10px -2px rgba(15, 23, 42, 0.05);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.22s ease,
@@ -361,12 +355,11 @@
 
   &:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.9);
+    background: #FFFFFF;
     box-shadow:
-      0 14px 32px -6px rgba(15, 23, 42, 0.08),
-      0 4px 10px rgba(15, 23, 42, 0.04),
-      inset 0 1px 0 #FFFFFF;
-    border-color: #FFFFFF;
+      0 16px 36px -6px rgba(15, 23, 42, 0.14),
+      0 6px 14px rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 118, 110, 0.22);
   }
 
   &:active {
@@ -380,7 +373,7 @@
 
 // Shimmer Skeleton
 .ac-shimmer {
-  background: linear-gradient(90deg, #E8ECE9 25%, #F4F6F4 50%, #E8ECE9 75%);
+  background: linear-gradient(90deg, #CBD5E1 25%, #E2E8F0 50%, #CBD5E1 75%);
   background-size: 200% 100%;
   animation: acShimmer 1.4s infinite linear;
   border-radius: 10px;

@@ -19,19 +19,19 @@ import { AuthService } from './core/services/auth.service';
             <svg class="splash-logo-svg" viewBox="0 0 128 128" width="76" height="76">
               <defs>
                 <linearGradient id="splashBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0B2545" />
-                  <stop offset="100%" stop-color="#0284C7" />
+                  <stop offset="0%" stop-color="#134E4A" />
+                  <stop offset="100%" stop-color="#0F766E" />
                 </linearGradient>
                 <linearGradient id="splashCross" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="100%" stop-color="#F0F9FF" />
+                  <stop offset="100%" stop-color="#F0FDFA" />
                 </linearGradient>
               </defs>
-              <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#splashBg)" stroke="#38BDF8" stroke-width="3" stroke-opacity="0.5"/>
+              <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#splashBg)" stroke="#2DD4BF" stroke-width="3" stroke-opacity="0.5"/>
               <rect x="49" y="24" width="30" height="80" rx="9" fill="url(#splashCross)"/>
               <rect x="24" y="49" width="80" height="30" rx="9" fill="url(#splashCross)"/>
-              <circle cx="64" cy="64" r="14" fill="#0284C7"/>
-              <circle cx="64" cy="64" r="8" fill="#10B981"/>
+              <circle cx="64" cy="64" r="14" fill="#0F766E"/>
+              <circle cx="64" cy="64" r="8" fill="#EA580C"/>
               <circle cx="61.5" cy="61.5" r="2.8" fill="#FFFFFF" opacity="0.9"/>
             </svg>
           </div>
@@ -100,7 +100,7 @@ import { AuthService } from './core/services/auth.service';
     .splash-brand-category {
       font-size: 11px;
       font-weight: 800;
-      color: #0284C7;
+      color: #0F766E;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       margin-bottom: 6px;
@@ -135,7 +135,7 @@ import { AuthService } from './core/services/auth.service';
       position: absolute;
       top: 0;
       bottom: 0;
-      background: #0284C7;
+      background: #0F766E;
       border-radius: 999px;
       will-change: left, right;
     }

@@ -55,15 +55,16 @@
 .practice-hero-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0F172A 0%, #064E3B 68%, #047857 100%);
-  color: #FFFFFF;
-  border-radius: var(--ac-radius-xl);
+  background: #FFFFFF;
+  color: var(--ac-obsidian);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 22px;
   padding: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: var(--ac-shadow-lg);
+  box-shadow: var(--ac-shadow-md);
 
   &::after {
     content: '';
@@ -101,11 +102,11 @@
     gap: 7px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--ac-primary-soft);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #A7F3D0;
+    color: var(--ac-primary-dark);
     margin-bottom: 12px;
   }
 
@@ -113,7 +114,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #34D399;
+    background: var(--ac-coral);
   }
 
   .hero-count-group {
@@ -127,49 +128,57 @@
     font-size: 42px;
     font-weight: 800;
     line-height: 1;
+    color: var(--ac-obsidian);
   }
 
   .count-denom {
     font-family: var(--ac-font-display);
     font-size: 22px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--ac-text-muted);
     font-weight: 700;
   }
 
   .count-desc {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--ac-text-secondary);
     margin: 6px 0 14px;
   }
 
   .hero-meta-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
 
   .meta-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
+    gap: 5px;
+    padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    font-size: 12px;
+    background: var(--ac-coral-soft);
+    color: var(--ac-coral);
+    font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
+
+    &.badge-revenue {
+      background: var(--ac-primary-soft);
+      color: var(--ac-primary-dark);
+    }
 
     .dot-green {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #34D399;
+      background: var(--ac-coral);
     }
   }
 
   .radial-ring-box {
     position: relative;
-    width: 94px;
-    height: 94px;
+    width: 98px;
+    height: 98px;
     flex-shrink: 0;
   }
 
@@ -179,14 +188,14 @@
 
   .radial-track {
     fill: none;
-    stroke: rgba(255, 255, 255, 0.14);
-    stroke-width: 8;
+    stroke: #F1EFEA;
+    stroke-width: 10;
   }
 
   .radial-fill {
     fill: none;
     stroke: url(#doctorRadialGrad);
-    stroke-width: 8;
+    stroke-width: 10;
     stroke-linecap: round;
     stroke-dasharray: 238.76;
     transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -203,14 +212,16 @@
 
   .radial-number {
     font-family: var(--ac-font-display);
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
     line-height: 1;
+    color: var(--ac-obsidian);
   }
 
   .radial-caption {
     font-size: 10px;
-    color: rgba(255, 255, 255, 0.65);
+    font-weight: 600;
+    color: var(--ac-text-muted);
     margin-top: 2px;
   }
 }
@@ -256,8 +267,8 @@
   .revenue-pill {
     padding: 4px 10px;
     border-radius: 999px;
-    background: var(--ac-primary-soft);
-    color: var(--ac-primary-dark);
+    background: var(--ac-coral-soft);
+    color: var(--ac-coral);
     font-size: 11px;
     font-weight: 700;
   }
@@ -281,9 +292,9 @@
   .bar-track {
     flex: 1;
     width: 100%;
-    max-width: 18px;
-    border-radius: 999px;
-    background: var(--ac-surface-muted);
+    max-width: 20px;
+    border-radius: 7px;
+    background: transparent;
     display: flex;
     align-items: flex-end;
     overflow: hidden;
@@ -291,13 +302,13 @@
 
   .bar-fill {
     width: 100%;
-    min-height: 6px;
-    border-radius: 999px;
-    background: #A7F3D0;
+    min-height: 10px;
+    border-radius: 7px;
+    background: var(--ac-primary);
     transition: height 0.4s ease;
 
     &.bar-today {
-      background: linear-gradient(180deg, var(--ac-mint), var(--ac-primary-dark));
+      background: linear-gradient(180deg, #F97316 0%, #EA580C 100%);
     }
   }
 
@@ -307,7 +318,7 @@
     color: var(--ac-text-muted);
 
     &.label-today {
-      color: var(--ac-primary-dark);
+      color: var(--ac-coral);
     }
   }
 }

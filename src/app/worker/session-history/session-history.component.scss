@@ -31,7 +31,7 @@
   background: var(--ac-obsidian);
   color: #FFFFFF;
 
-  .chip-num { font-family: var(--ac-font-display); font-size: 18px; font-weight: 800; color: #6EE7B7; }
+  .chip-num { font-family: var(--ac-font-display); font-size: 18px; font-weight: 800; color: #5EEAD4; }
   .chip-lbl { font-size: 12px; font-weight: 600; opacity: 0.85; }
 }
 
@@ -59,7 +59,7 @@
     flex-shrink: 0;
 
     &--emerald  { background: var(--ac-primary-soft); color: var(--ac-primary); }
-    &--obsidian { background: var(--ac-obsidian); color: #6EE7B7; }
+    &--obsidian { background: var(--ac-obsidian); color: #5EEAD4; }
   }
 
   .kpi-val {

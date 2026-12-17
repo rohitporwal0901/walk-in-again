@@ -44,7 +44,7 @@
 
 // ─── OTP Live Card ────────────────────────────────────────────────────────────
 .otp-live-card {
-  background: linear-gradient(135deg, #0F172A 0%, #064E3B 100%);
+  background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%);
   color: #FFFFFF;
   border-radius: var(--ac-radius-xl);
   padding: 16px 18px;
@@ -68,7 +68,7 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #6EE7B7;
+    color: #5EEAD4;
     margin-bottom: 4px;
   }
 
@@ -76,7 +76,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #34D399;
+    background: #2DD4BF;
     box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
     animation: pulseRing 1.8s infinite;
   }
@@ -173,8 +173,8 @@
 
 // ─── Live Active Session Banner ───────────────────────────────────────────────
 .live-session-card {
-  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-  border: 1.5px solid #6EE7B7;
+  background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%);
+  border: 1.5px solid #5EEAD4;
   border-radius: var(--ac-radius-xl);
   padding: 16px 18px;
   box-shadow: var(--ac-shadow-sm);
@@ -274,8 +274,8 @@
 
 .recovery-hero-card {
   position: relative;
-  border-radius: var(--ac-radius-xl);
-  background: linear-gradient(135deg, #0F172A 0%, #064E3B 65%, #047857 100%);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0F766E 0%, #0D5C56 100%);
   color: #FFFFFF;
   padding: 22px;
   display: flex;
@@ -283,7 +283,7 @@
   justify-content: space-between;
   gap: 16px;
   overflow: hidden;
-  box-shadow: var(--ac-shadow-lg);
+  box-shadow: 0 16px 34px -8px rgba(15, 118, 110, 0.34);
 
   &::after {
     content: '';
@@ -329,7 +329,7 @@
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #A7F3D0;
+    color: #99F6E4;
     margin-bottom: 12px;
   }
 
@@ -337,7 +337,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #34D399;
+    background: #2DD4BF;
   }
 
   .hero-numbers {
@@ -368,12 +368,13 @@
 
   .hero-pct-pill {
     margin-left: 6px;
-    padding: 3px 9px;
+    padding: 4px 11px;
     border-radius: 999px;
-    background: rgba(52, 211, 153, 0.22);
-    color: #6EE7B7;
+    background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+    color: #FFFFFF;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(234, 88, 12, 0.28);
   }
 
   .hero-caption {
@@ -394,7 +395,7 @@
   .hero-progress-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #34D399 0%, #A7F3D0 100%);
+    background: linear-gradient(90deg, #2DD4BF 0%, #F97316 100%);
     transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -422,19 +423,29 @@
 
 .pt-metrics-stack {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
 
-  @media (min-width: 540px) and (max-width: 899px) {
-    grid-template-columns: 1fr 1fr;
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr;
   }
 }
 
 .metric-tile {
-  padding: 16px 18px;
+  padding: 15px 14px;
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: #FFFFFF;
+  border-radius: 20px;
+
+  @media (min-width: 900px) {
+    padding: 16px 18px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
 
   .metric-tile-icon {
     width: 46px;
@@ -468,25 +479,39 @@
 
   .metric-tile-top {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 3px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 6px;
+
+    @media (min-width: 900px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
   }
 
   .metric-tile-label {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--ac-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
   .metric-tile-value {
     font-family: var(--ac-font-display);
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 800;
     color: var(--ac-obsidian);
+    line-height: 1.25;
+
+    @media (min-width: 900px) {
+      font-size: 17px;
+    }
   }
 
   .metric-tile-sub {
@@ -572,8 +597,8 @@
     flex-shrink: 0;
 
     &[data-type="sessions"] {
-      background: #ECFDF5;
-      color: #059669;
+      background: var(--ac-primary-soft);
+      color: var(--ac-primary);
     }
 
     &[data-type="payments"] {
@@ -856,7 +881,7 @@
   margin: 0;
   border-radius: 26px 26px 0 0;
   padding: 2px 2px 0;
-  background: linear-gradient(135deg, #34D399, #059669, #4F46E5);
+  background: linear-gradient(135deg, #2DD4BF, #0F766E, #EA580C);
   box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.4);
   animation: acSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -896,13 +921,13 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #6EE7B7;
+      color: #5EEAD4;
 
       .dot {
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #34D399;
+        background: #2DD4BF;
       }
     }
 
@@ -951,8 +976,8 @@
     padding: 18px 20px;
     background:
       linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.1) 50%, transparent 65%),
-      radial-gradient(circle at 85% 18%, rgba(52, 211, 153, 0.22), transparent 52%),
-      linear-gradient(135deg, #065F46 0%, #0F172A 100%);
+      radial-gradient(circle at 85% 18%, rgba(45, 212, 191, 0.22), transparent 52%),
+      linear-gradient(135deg, #115E59 0%, #0F172A 100%);
     background-size: 240% 100%, 100% 100%, 100% 100%;
     animation: cardBgShimmer 4.5s ease-in-out infinite;
     border: 1px solid rgba(167, 243, 208, 0.24);
@@ -992,7 +1017,7 @@
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #6EE7B7;
+      color: #5EEAD4;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(110, 231, 183, 0.28);
       padding: 4px 10px;
@@ -1018,7 +1043,7 @@
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: #A7F3D0;
+      color: #99F6E4;
     }
 
     .bt {
@@ -1042,7 +1067,7 @@
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #A7F3D0;
+      color: #99F6E4;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4px 8px;
@@ -1220,9 +1245,17 @@
 }
 
 @keyframes cardBgShimmer {
-  0%   { background-position: 140% 0, 0 0, 0 0; }
-  50%  { background-position: -100% 0, 0 0, 0 0; }
-  100% { background-position: -100% 0, 0 0, 0 0; }
+  0% {
+    background-position: 140% 0, 0 0, 0 0;
+  }
+
+  50% {
+    background-position: -100% 0, 0 0, 0 0;
+  }
+
+  100% {
+    background-position: -100% 0, 0 0, 0 0;
+  }
 }
 
 @keyframes slideTextShimmer {

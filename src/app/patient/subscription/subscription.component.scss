@@ -19,12 +19,12 @@
 }
 
 .active-plan-hero-v2 {
-  background: linear-gradient(135deg, #0F172A 0%, #064E3B 70%, #047857 100%);
+  background: linear-gradient(135deg, #0F766E 0%, #0D5C56 100%);
   color: #FFFFFF;
-  border-radius: var(--ac-radius-xl);
+  border-radius: 22px;
   padding: 22px 24px;
   cursor: pointer;
-  box-shadow: var(--ac-shadow-lg);
+  box-shadow: 0 16px 34px -8px rgba(15, 118, 110, 0.34);
 
   .active-top-row {
     display: flex;
@@ -41,14 +41,14 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #A7F3D0;
+    color: #99F6E4;
   }
 
   .live-pulse {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #34D399;
+    background: #2DD4BF;
   }
 
   .active-sessions-pill {
@@ -88,7 +88,7 @@
       font-size: 32px;
       font-weight: 800;
       line-height: 1;
-      color: #6EE7B7;
+      color: #5EEAD4;
     }
 
     .big-label {
@@ -110,7 +110,7 @@
   .active-progress-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #34D399, #A7F3D0);
+    background: linear-gradient(90deg, #FFFFFF, #F97316);
   }
 
   .active-progress-meta {
@@ -154,12 +154,12 @@
   border-radius: 22px;
 
   &.is-popular {
-    border: 2px solid var(--ac-primary);
-    box-shadow: var(--ac-shadow-emerald);
+    border: 2px solid var(--ac-coral);
+    box-shadow: 0 12px 28px -6px rgba(234, 88, 12, 0.22);
   }
 
   &.is-active-user {
-    background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+    background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
     border: 2px solid var(--ac-primary);
   }
 
@@ -169,11 +169,12 @@
     right: 20px;
     padding: 4px 12px;
     border-radius: 999px;
-    background: var(--ac-primary);
+    background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
     color: #FFFFFF;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.04em;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
   }
 
   .plan-card-head {
@@ -263,14 +264,14 @@
     }
 
     &.is-popular-btn {
-      background: linear-gradient(135deg, var(--ac-primary) 0%, var(--ac-primary-dark) 100%);
-      box-shadow: var(--ac-shadow-emerald);
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      box-shadow: 0 10px 24px -6px rgba(234, 88, 12, 0.35);
     }
 
     &.is-current {
       background: var(--ac-primary-soft);
       color: var(--ac-primary-deep);
-      border: 1px solid #A7F3D0;
+      border: 1px solid #99F6E4;
     }
   }
 }
@@ -456,7 +457,7 @@
   margin: 0;
   border-radius: 26px 26px 0 0;
   padding: 2px 2px 0;
-  background: linear-gradient(135deg, #34D399, #059669, #4F46E5);
+  background: linear-gradient(135deg, #2DD4BF, #0F766E, #EA580C);
   box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.4);
   animation: acSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -497,14 +498,14 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #6EE7B7;
+    color: #5EEAD4;
   }
 
   .badge .dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #34D399;
+    background: #2DD4BF;
   }
 
   .x {
@@ -551,8 +552,8 @@
     padding: 18px 20px;
     background:
       linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.1) 50%, transparent 65%),
-      radial-gradient(circle at 85% 18%, rgba(52, 211, 153, 0.22), transparent 52%),
-      linear-gradient(135deg, #065F46 0%, #0F172A 100%);
+      radial-gradient(circle at 85% 18%, rgba(45, 212, 191, 0.22), transparent 52%),
+      linear-gradient(135deg, #115E59 0%, #0F172A 100%);
     background-size: 240% 100%, 100% 100%, 100% 100%;
     animation: cardBgShimmer 4.5s ease-in-out infinite;
     border: 1px solid rgba(167, 243, 208, 0.24);
@@ -592,7 +593,7 @@
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #6EE7B7;
+      color: #5EEAD4;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(110, 231, 183, 0.28);
       padding: 4px 10px;
@@ -618,7 +619,7 @@
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: #A7F3D0;
+      color: #99F6E4;
     }
 
     .bt {
@@ -642,7 +643,7 @@
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #A7F3D0;
+      color: #99F6E4;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4px 8px;
@@ -805,9 +806,17 @@
 }
 
 @keyframes cardBgShimmer {
-  0%   { background-position: 140% 0, 0 0, 0 0; }
-  50%  { background-position: -100% 0, 0 0, 0 0; }
-  100% { background-position: -100% 0, 0 0, 0 0; }
+  0% {
+    background-position: 140% 0, 0 0, 0 0;
+  }
+
+  50% {
+    background-position: -100% 0, 0 0, 0 0;
+  }
+
+  100% {
+    background-position: -100% 0, 0 0, 0 0;
+  }
 }
 
 @keyframes slideTextShimmer {
@@ -821,9 +830,17 @@
 }
 
 @keyframes cardBgShimmer {
-  0%   { background-position: 140% 0, 0 0, 0 0; }
-  50%  { background-position: -100% 0, 0 0, 0 0; }
-  100% { background-position: -100% 0, 0 0, 0 0; }
+  0% {
+    background-position: 140% 0, 0 0, 0 0;
+  }
+
+  50% {
+    background-position: -100% 0, 0 0, 0 0;
+  }
+
+  100% {
+    background-position: -100% 0, 0 0, 0 0;
+  }
 }
 
 @keyframes slideTextShimmer {

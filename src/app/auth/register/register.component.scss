@@ -7,7 +7,7 @@
   align-items: stretch;
 
   @media (min-width: 640px) {
-    background: #F1F5F4;
+    background: var(--ac-bg, #FAF8F5);
     align-items: center;
     padding: 28px 16px;
   }
@@ -78,8 +78,8 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ac-primary-dark, #047857);
-  background: var(--ac-primary-soft, #ECFDF5);
+  color: var(--ac-primary-dark, #115E59);
+  background: var(--ac-primary-soft, #F0FDFA);
   padding: 3px 11px;
   border-radius: 999px;
 }
@@ -171,7 +171,7 @@
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 
   &:focus-within {
-    border-color: var(--ac-primary, #059669);
+    border-color: var(--ac-primary, #0F766E);
     box-shadow: 0 0 0 3px var(--ac-primary-ring, rgba(5, 150, 105, 0.14));
   }
 
@@ -229,7 +229,7 @@
   width: 100%;
   height: 48px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--ac-primary, #059669) 0%, var(--ac-primary-dark, #047857) 100%);
+  background: linear-gradient(135deg, var(--ac-primary, #0F766E) 0%, var(--ac-primary-dark, #115E59) 100%);
   color: #FFFFFF;
   font-size: 15px;
   font-weight: 700;
@@ -238,7 +238,7 @@
   justify-content: center;
   gap: 8px;
   margin-top: 4px;
-  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
   transition: filter 0.18s ease, transform 0.15s ease, opacity 0.18s ease;
 
   &:hover:not(:disabled) {
@@ -263,7 +263,7 @@
 }
 
 .med-footer-link {
-  color: var(--ac-primary-dark, #047857);
+  color: var(--ac-primary-dark, #115E59);
   font-weight: 700;
   text-decoration: none;
   margin-left: 4px;

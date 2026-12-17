@@ -50,7 +50,7 @@ import { RouterLink } from '@angular/router';
 
     @media (min-width: 640px) {
       .med-welcome-page {
-        background: #F1F5F4;
+        background: var(--ac-bg, #FAF8F5);
         align-items: center;
         padding: 28px 16px;
       }
@@ -141,9 +141,9 @@ import { RouterLink } from '@angular/router';
     }
 
     .med-btn-solid {
-      background: linear-gradient(135deg, var(--ac-primary, #059669) 0%, var(--ac-primary-dark, #047857) 100%);
+      background: linear-gradient(135deg, var(--ac-primary, #0F766E) 0%, var(--ac-primary-dark, #115E59) 100%);
       color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
     }
 
     .med-btn-solid:hover {
@@ -152,12 +152,12 @@ import { RouterLink } from '@angular/router';
 
     .med-btn-outline {
       background: #FFFFFF;
-      color: var(--ac-primary-dark, #047857);
-      border: 1.5px solid var(--ac-primary, #059669);
+      color: var(--ac-primary-dark, #115E59);
+      border: 1.5px solid var(--ac-primary, #0F766E);
     }
 
     .med-btn-outline:hover {
-      background: var(--ac-primary-soft, #ECFDF5);
+      background: var(--ac-primary-soft, #F0FDFA);
     }
 
     .med-btn-solid:active,

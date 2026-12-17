@@ -340,7 +340,7 @@ export class SubscriptionComponent implements OnInit, OnDestroy {
     }
 
     const colors = [
-      '#0284C7', '#0D9488', '#10B981', '#3B82F6',
+      '#0F766E', '#14B8A6', '#2DD4BF', '#EA580C', '#F97316', '#F59E0B',
       '#8B5CF6', '#EC4899', '#F59E0B', '#EF4444',
       '#FACC15', '#FFD700', '#14B8A6', '#6366F1'
     ];

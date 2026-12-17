@@ -49,7 +49,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       img: 'assets/images/slider-walkin.jpg',
       bg: '#FFFFFF',
       border: '#E2E8F0',
-      badgeColor: '#0284C7',
+      badgeColor: '#0F766E',
       badgeBg: '#FFFFFF'
     },
     {
@@ -59,7 +59,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       img: 'assets/images/slider-specialist.jpg',
       bg: '#FFFFFF',
       border: '#E2E8F0',
-      badgeColor: '#0D9488',
+      badgeColor: '#EA580C',
       badgeBg: '#FFFFFF'
     },
     {
