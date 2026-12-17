@@ -2,9 +2,9 @@
 
   <!-- Toast notification on avatar update -->
   @if (avatarToastMsg()) {
-    <div class="avatar-update-toast animate-fade-in">
-      <span>{{ avatarToastMsg() }}</span>
-    </div>
+  <div class="avatar-update-toast animate-fade-in">
+    <span>{{ avatarToastMsg() }}</span>
+  </div>
   }
 
   <!-- Top Header -->
@@ -16,20 +16,10 @@
     </div>
 
     <div class="header-avatar-container">
-      <input
-        type="file"
-        #patientAvatarInput
-        accept="image/*"
-        class="hidden-file-input"
-        (change)="onAvatarSelected($event)"
-      />
-      <button
-        type="button"
-        class="ac-avatar-trigger"
-        (click)="patientAvatarInput.click()"
-        title="Upload / Change Profile Picture"
-        id="pt-avatar-upload-btn"
-      >
+      <input type="file" #patientAvatarInput accept="image/*" class="hidden-file-input"
+        (change)="onAvatarSelected($event)" />
+      <button type="button" class="ac-avatar-trigger" (click)="patientAvatarInput.click()"
+        title="Upload / Change Profile Picture" id="pt-avatar-upload-btn">
         <div class="ac-avatar-inner">
           <img [src]="userAvatarUrl()" [alt]="patientName()" class="avatar-photo-img" />
         </div>
@@ -39,162 +29,170 @@
   </header>
 
   @if (isLoading()) {
-    <!-- Skeleton Loading State -->
-    <div class="pt-bento-grid">
-      <div class="ac-shimmer" style="height: 190px; border-radius: 22px;"></div>
-      <div class="pt-metrics-stack">
-        <div class="ac-shimmer" style="height: 88px; border-radius: 18px;"></div>
-        <div class="ac-shimmer" style="height: 88px; border-radius: 18px;"></div>
-      </div>
+  <!-- Skeleton Loading State -->
+  <div class="pt-bento-grid">
+    <div class="ac-shimmer" style="height: 190px; border-radius: 22px;"></div>
+    <div class="pt-metrics-stack">
+      <div class="ac-shimmer" style="height: 88px; border-radius: 18px;"></div>
+      <div class="ac-shimmer" style="height: 88px; border-radius: 18px;"></div>
     </div>
+  </div>
   } @else {
 
-    <!-- Live OTP Verification Strip -->
-    @if (pendingOtpSession(); as pendingSess) {
-      <div class="otp-live-card animate-slide-down" id="patient-otp-pill">
-        <div class="otp-live-left">
-          <div class="otp-live-badge">
-            <span class="otp-pulse"></span>
-            <span>CHECK-IN OTP</span>
-          </div>
-          <p class="otp-live-hint">Share this 4-digit code with {{ formatDoctorName(pendingSess.workerName) }} to begin</p>
-        </div>
-        <div class="otp-digits-row" aria-label="Session OTP Code">
-          @for (digit of (pendingSess.otp || '1234').split(''); track $index) {
-            <span class="otp-digit-tile ac-tabular">{{ digit }}</span>
-          }
-        </div>
+  <!-- Live OTP Verification Strip -->
+  @if (pendingOtpSession(); as pendingSess) {
+  <div class="otp-live-card animate-slide-down" id="patient-otp-pill">
+    <div class="otp-live-left">
+      <div class="otp-live-badge">
+        <span class="otp-pulse"></span>
+        <span>CHECK-IN OTP</span>
       </div>
-    }
+      <p class="otp-live-hint">Share this 4-digit code with {{ formatDoctorName(pendingSess.workerName) }} to begin</p>
+    </div>
+    <div class="otp-digits-row" aria-label="Session OTP Code">
+      @for (digit of (pendingSess.otp || '1234').split(''); track $index) {
+      <span class="otp-digit-tile ac-tabular">{{ digit }}</span>
+      }
+    </div>
+  </div>
+  }
 
-    <!-- Pre-Session Payment Required Banner -->
-    @if (pendingPaymentSession(); as paySess) {
-      <div class="prepay-alert-card animate-fade-in" (click)="dismissPayment.set(false)" role="button" tabindex="0">
-        <div class="prepay-left">
-          <div class="prepay-icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="1" y="4" width="22" height="16" rx="2"></rect>
-              <line x1="1" y1="10" x2="23" y2="10"></line>
-            </svg>
-          </div>
-          <div>
-            <div class="prepay-title">OTP Verified · Payment Required</div>
-            <p class="prepay-desc">Complete payment to start your session with {{ formatDoctorName(paySess.workerName) }}.</p>
-          </div>
-        </div>
-        <span class="prepay-cta-pill ac-tabular">Pay ₹{{ paySess.fee || defaultWalkInFee() }} →</span>
+  <!-- Pre-Session Payment Required Banner -->
+  @if (pendingPaymentSession(); as paySess) {
+  <div class="prepay-alert-card animate-fade-in" (click)="dismissPayment.set(false)" role="button" tabindex="0">
+    <div class="prepay-left">
+      <div class="prepay-icon-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="1" y="4" width="22" height="16" rx="2"></rect>
+          <line x1="1" y1="10" x2="23" y2="10"></line>
+        </svg>
       </div>
-    }
-
-    <!-- Active Session In Progress Banner -->
-    @if (activeSession(); as active) {
-      <div class="live-session-card animate-fade-in">
-        <div class="live-session-top">
-          <div class="live-badge">
-            <span class="live-pulse-dot"></span>
-            <span>SESSION IN PROGRESS</span>
-          </div>
-          <span class="live-time-pill ac-tabular">{{ active.timeSlot || 'Active Now' }} · {{ active.date | date:'mediumDate' }}</span>
-        </div>
-        <div class="live-session-body">
-          <div class="live-dr-wrap">
-            <div class="live-dr-avatar">
-              <img [src]="avatarService.getWorkerAvatar(active.workerName)" [alt]="active.workerName" class="avatar-photo-img" />
-            </div>
-            <div>
-              <h4 class="live-dr-name">{{ formatDoctorName(active.workerName) }}</h4>
-              <span class="live-dr-note">{{ active.notes || 'Physiotherapy Session' }}</span>
-            </div>
-          </div>
-          <span class="live-active-tag">Active Therapy</span>
-        </div>
-      </div>
-    }
-
-    <!-- Main Bento Grid -->
-    <div class="pt-bento-grid">
-      <!-- Hero Recovery Progress Card -->
-      <section class="recovery-hero-card">
-        <div class="hero-content">
-          <div class="hero-top-tag">
-            <span class="hero-dot"></span>
-            <span>TREATMENT PROGRESS</span>
-          </div>
-          <div class="hero-numbers ac-tabular">
-            <span class="hero-done">{{ completedSessions() }}</span>
-            <span class="hero-sep">/</span>
-            <span class="hero-total">{{ totalRecommendedSessions() }}</span>
-            <span class="hero-pct-pill">{{ progressPercent() }}%</span>
-          </div>
-          <p class="hero-caption">Physiotherapy sessions completed</p>
-
-          <div class="hero-progress-track">
-            <div class="hero-progress-fill" [style.width.%]="progressPercent()"></div>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <img src="assets/images/hero-physio-progress.jpg" alt="Physiotherapy Exercise" class="hero-visual-img" />
-        </div>
-      </section>
-
-      <!-- Right Metric Stack -->
-      <div class="pt-metrics-stack">
-        <!-- Walk-In Status Card -->
-        <div class="ac-card ac-card-interactive metric-tile" (click)="navigate('/patient/sessions')">
-          <div class="metric-tile-icon metric-tile-icon--emerald">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 21h18"></path>
-              <path d="M5 21V7l8-4v18"></path>
-              <path d="M19 21V11l-6-4"></path>
-            </svg>
-          </div>
-          <div class="metric-tile-info">
-            <div class="metric-tile-top">
-              <span class="metric-tile-label">Walk-In Hours</span>
-              <span class="status-chip status-chip--open"><span class="chip-dot"></span>Open Now</span>
-            </div>
-            <div class="metric-tile-value ac-tabular">9:00 AM – 8:00 PM</div>
-            <div class="metric-tile-sub">Clinic &amp; Home Visits</div>
-          </div>
-        </div>
-
-        <!-- Subscription / Daily Visit Card -->
-        @if (activePlanSub(); as sub) {
-          <div class="ac-card ac-card-interactive metric-tile" (click)="navigate('/patient/subscription')">
-            <div class="metric-tile-icon metric-tile-icon--indigo">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <div class="metric-tile-info">
-              <div class="metric-tile-top">
-                <span class="metric-tile-label">{{ sub.planName }} Plan</span>
-                <span class="status-chip status-chip--plan">Active Plan</span>
-              </div>
-              <div class="metric-tile-value ac-tabular">{{ sub.remainingSessions }} Sessions Left</div>
-              <div class="metric-tile-sub">of {{ sub.totalSessions }} Sessions Pack</div>
-            </div>
-          </div>
-        } @else {
-          <div class="ac-card ac-card-interactive metric-tile" (click)="navigate('/patient/subscription')">
-            <div class="metric-tile-icon metric-tile-icon--coral">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-              </svg>
-            </div>
-            <div class="metric-tile-info">
-              <div class="metric-tile-top">
-                <span class="metric-tile-label">Daily Walk-In</span>
-                <span class="status-chip status-chip--payg">Pay-As-You-Go</span>
-              </div>
-              <div class="metric-tile-value ac-tabular">{{ completedSessions() }} Visits Done</div>
-              <div class="metric-tile-sub metric-tile-link">Save with a Care Plan →</div>
-            </div>
-          </div>
-        }
+      <div>
+        <div class="prepay-title">OTP Verified · Payment Required</div>
+        <p class="prepay-desc">Complete payment to start your session with {{ formatDoctorName(paySess.workerName) }}.
+        </p>
       </div>
     </div>
+    <span class="prepay-cta-pill ac-tabular">Pay ₹{{ paySess.fee || defaultWalkInFee() }} →</span>
+  </div>
+  }
+
+  <!-- Active Session In Progress Banner -->
+  @if (activeSession(); as active) {
+  <div class="live-session-card animate-fade-in">
+    <div class="live-session-top">
+      <div class="live-badge">
+        <span class="live-pulse-dot"></span>
+        <span>SESSION IN PROGRESS</span>
+      </div>
+      <span class="live-time-pill ac-tabular">{{ active.timeSlot || 'Active Now' }} · {{ active.date | date:'mediumDate'
+        }}</span>
+    </div>
+    <div class="live-session-body">
+      <div class="live-dr-wrap">
+        <div class="live-dr-avatar">
+          <img [src]="avatarService.getWorkerAvatar(active.workerName)" [alt]="active.workerName"
+            class="avatar-photo-img" />
+        </div>
+        <div>
+          <h4 class="live-dr-name">{{ formatDoctorName(active.workerName) }}</h4>
+          <span class="live-dr-note">{{ active.notes || 'Physiotherapy Session' }}</span>
+        </div>
+      </div>
+      <span class="live-active-tag">Active Therapy</span>
+    </div>
+  </div>
+  }
+
+  <!-- Main Bento Grid -->
+  <div class="pt-bento-grid">
+    <!-- Hero Recovery Progress Card -->
+    <section class="recovery-hero-card">
+      <div class="hero-content">
+        <div class="hero-top-tag">
+          <span class="hero-dot"></span>
+          <span>TREATMENT PROGRESS</span>
+        </div>
+        <div class="hero-numbers ac-tabular">
+          <span class="hero-done">{{ completedSessions() }}</span>
+          <span class="hero-sep">/</span>
+          <span class="hero-total">{{ totalRecommendedSessions() }}</span>
+          <span class="hero-pct-pill">{{ progressPercent() }}%</span>
+        </div>
+        <p class="hero-caption">Physiotherapy sessions completed</p>
+
+        <div class="hero-progress-track">
+          <div class="hero-progress-fill" [style.width.%]="progressPercent()"></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <img src="assets/images/hero-physio-progress.jpg" alt="Physiotherapy Exercise" class="hero-visual-img" />
+      </div>
+    </section>
+
+    <!-- Right Metric Stack -->
+    <div class="pt-metrics-stack">
+      <!-- Walk-In Status Card -->
+      <div class="ac-card ac-card-interactive metric-tile" (click)="navigate('/patient/sessions')">
+        <div class="metric-tile-icon metric-tile-icon--emerald">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l8-4v18"></path>
+            <path d="M19 21V11l-6-4"></path>
+          </svg>
+        </div>
+        <div class="metric-tile-info">
+          <div class="metric-tile-top">
+            <span class="metric-tile-label">Walk-In Hours</span>
+            <span class="status-chip status-chip--open"><span class="chip-dot"></span>Open Now</span>
+          </div>
+          <div class="metric-tile-value ac-tabular">9:00 AM – 8:00 PM</div>
+          <div class="metric-tile-sub">Clinic &amp; Home Visits</div>
+        </div>
+      </div>
+
+      <!-- Subscription / Daily Visit Card -->
+      @if (activePlanSub(); as sub) {
+      <div class="ac-card ac-card-interactive metric-tile" (click)="navigate('/patient/subscription')">
+        <div class="metric-tile-icon metric-tile-icon--indigo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+            </polygon>
+          </svg>
+        </div>
+        <div class="metric-tile-info">
+          <div class="metric-tile-top">
+            <span class="metric-tile-label">{{ sub.planName }} Plan</span>
+            <span class="status-chip status-chip--plan">Active Plan</span>
+          </div>
+          <div class="metric-tile-value ac-tabular">{{ sub.remainingSessions }} Sessions Left</div>
+          <div class="metric-tile-sub">of {{ sub.totalSessions }} Sessions Pack</div>
+        </div>
+      </div>
+      } @else {
+      <div class="ac-card ac-card-interactive metric-tile" (click)="navigate('/patient/subscription')">
+        <div class="metric-tile-icon metric-tile-icon--coral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <div class="metric-tile-info">
+          <div class="metric-tile-top">
+            <span class="metric-tile-label">Daily Walk-In</span>
+            <span class="status-chip status-chip--payg">Pay-As-You-Go</span>
+          </div>
+          <div class="metric-tile-value ac-tabular">{{ completedSessions() }} Visits Done</div>
+          <div class="metric-tile-sub metric-tile-link">Save with a Care Plan →</div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
 
   }
 
@@ -205,36 +203,43 @@
     </div>
     <div class="actions-bento-grid">
       @for (action of quickActions; track action.id) {
-        <button type="button" class="ac-card ac-card-interactive quick-action-tile" [id]="action.id" (click)="navigate(action.route)">
-          <div class="qa-icon-wrap" [attr.data-type]="action.type">
-            @if (action.type === 'sessions') {
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-            } @else if (action.type === 'payments') {
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                <line x1="1" y1="10" x2="23" y2="10"></line>
-              </svg>
-            } @else if (action.type === 'plans') {
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            } @else {
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-            }
-          </div>
-          <div class="qa-text-wrap">
-            <span class="qa-title">{{ action.label }}</span>
-            <span class="qa-hint">Open →</span>
-          </div>
-        </button>
+      <button type="button" class="ac-card ac-card-interactive quick-action-tile" [id]="action.id"
+        (click)="navigate(action.route)">
+        <div class="qa-icon-wrap" [attr.data-type]="action.type">
+          @if (action.type === 'sessions') {
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          } @else if (action.type === 'payments') {
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          } @else if (action.type === 'plans') {
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+            </polygon>
+          </svg>
+          } @else {
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          }
+        </div>
+        <div class="qa-text-wrap">
+          <span class="qa-title">{{ action.label }}</span>
+          <span class="qa-hint">Open →</span>
+        </div>
+      </button>
       }
     </div>
   </section>
@@ -256,164 +261,171 @@
 
 <!-- Payment Bottom Sheet for Walk-In Session -->
 @if (showPaymentSheet()) {
-  <div class="ac-modal-backdrop" (click)="closePaymentSheet()">
-    <div class="ac-modal-panel payment-sheet-v2" (click)="$event.stopPropagation()">
-      @if (selectedSessionToPay(); as sess) {
-        <div class="sheet-header">
-          <h2 class="sheet-title ac-heading">Pay Session Fee</h2>
-          <button type="button" class="sheet-close" (click)="closePaymentSheet()" aria-label="Close">✕</button>
-        </div>
-
-        <div class="sheet-summary-box">
-          <div class="dr-summary-avatar">
-            <img [src]="avatarService.getWorkerAvatar(sess.workerName)" [alt]="sess.workerName" class="avatar-photo-img" />
-          </div>
-          <div class="summary-left">
-            <h3 class="summary-name">Dr. {{ sess.workerName }}</h3>
-            <p class="summary-detail">Walk-in Session · {{ sess.duration || 30 }} mins</p>
-          </div>
-          <div class="summary-price ac-tabular">₹{{ sess.fee || defaultWalkInFee() }}</div>
-        </div>
-
-        <div class="method-section">
-          <p class="method-label">Select Payment Method</p>
-          <div class="method-grid">
-            @for (m of ['UPI', 'Card', 'Cash']; track m) {
-              <button
-                type="button"
-                class="method-btn"
-                [class.method-btn--active]="selectedMethod() === m"
-                (click)="selectedMethod.set($any(m)); paymentError.set('')"
-                [id]="'session-method-' + m"
-              >
-                <span class="method-name">{{ m === 'Card' ? 'Card / Online' : m }}</span>
-              </button>
-            }
-          </div>
-        </div>
-
-        @if (selectedMethod() === 'Cash') {
-          <div class="cash-notice-box">
-            <span>Please hand over <strong>₹{{ sess.fee || defaultWalkInFee() }}</strong> cash directly to Dr. {{ sess.workerName }} or at reception.</span>
-          </div>
-        }
-
-        @if (paymentError()) {
-          <div class="sheet-error">{{ paymentError() }}</div>
-        }
-
-        <button class="sheet-confirm-btn" [disabled]="isPaying()" (click)="confirmSessionPayment()" id="confirm-session-pay-btn">
-          @if (isPaying()) {
-            <span class="spinner-sm"></span>
-            <span>Processing Payment...</span>
-          } @else if (selectedMethod() === 'Cash') {
-            <span>Confirm Cash Payment (₹{{ sess.fee || defaultWalkInFee() }})</span>
-          } @else {
-            <span>Pay ₹{{ sess.fee || defaultWalkInFee() }} via {{ selectedMethod() }}</span>
-          }
-        </button>
-      }
+<div class="ac-modal-backdrop" (click)="closePaymentSheet()">
+  <div class="ac-modal-panel payment-sheet-v2" (click)="$event.stopPropagation()">
+    @if (selectedSessionToPay(); as sess) {
+    <div class="sheet-header">
+      <h2 class="sheet-title ac-heading">Pay Session Fee</h2>
+      <button type="button" class="sheet-close" (click)="closePaymentSheet()" aria-label="Close">✕</button>
     </div>
+
+    <div class="sheet-summary-box">
+      <div class="dr-summary-avatar">
+        <img [src]="avatarService.getWorkerAvatar(sess.workerName)" [alt]="sess.workerName" class="avatar-photo-img" />
+      </div>
+      <div class="summary-left">
+        <h3 class="summary-name">Dr. {{ sess.workerName }}</h3>
+        <p class="summary-detail">Walk-in Session · {{ sess.duration || 30 }} mins</p>
+      </div>
+      <div class="summary-price ac-tabular">₹{{ sess.fee || defaultWalkInFee() }}</div>
+    </div>
+
+    <div class="method-section">
+      <p class="method-label">Select Payment Method</p>
+      <div class="method-grid">
+        @for (m of ['UPI', 'Card', 'Cash']; track m) {
+        <button type="button" class="method-btn" [class.method-btn--active]="selectedMethod() === m"
+          (click)="selectedMethod.set($any(m)); paymentError.set('')" [id]="'session-method-' + m">
+          <span class="method-name">{{ m === 'Card' ? 'Card / Online' : m }}</span>
+        </button>
+        }
+      </div>
+    </div>
+
+    @if (selectedMethod() === 'Cash') {
+    <div class="cash-notice-box">
+      <span>Please hand over <strong>₹{{ sess.fee || defaultWalkInFee() }}</strong> cash directly to Dr. {{
+        sess.workerName }} or at reception.</span>
+    </div>
+    }
+
+    @if (paymentError()) {
+    <div class="sheet-error">{{ paymentError() }}</div>
+    }
+
+    <button class="sheet-confirm-btn" [disabled]="isPaying()" (click)="confirmSessionPayment()"
+      id="confirm-session-pay-btn">
+      @if (isPaying()) {
+      <span class="spinner-sm"></span>
+      <span>Processing Payment...</span>
+      } @else if (selectedMethod() === 'Cash') {
+      <span>Confirm Cash Payment (₹{{ sess.fee || defaultWalkInFee() }})</span>
+      } @else {
+      <span>Pay ₹{{ sess.fee || defaultWalkInFee() }} via {{ selectedMethod() }}</span>
+      }
+    </button>
+    }
   </div>
+</div>
 }
 
 <!-- PAYMENT LOCK OVERLAY: Pre-Session or Due session payment card -->
 @if (!dismissPayment() && (pendingPaymentSession() || unpaidCompletedSession()); as completedSess) {
-  <div class="payment-lock-overlay" id="payment-lock-overlay" aria-modal="true" role="dialog">
-    <div class="lock-blur-shield" (click)="dismissPayment.set(true)"></div>
+<div class="payment-lock-overlay" id="payment-lock-overlay" aria-modal="true" role="dialog">
+  <div class="lock-blur-shield" (click)="dismissPayment.set(true)"></div>
 
-    <div class="pay animate-card-rise" id="payment-card-dock" (click)="$event.stopPropagation()">
-      <div class="in">
-        <div class="top">
-          <span class="badge"><span class="dot"></span>{{ completedSess.status === 'pending_payment' ? 'PAY TO START SESSION' : 'SESSION PAYMENT' }}</span>
-          <button type="button" class="x" (click)="dismissPayment.set(true)" aria-label="Close" id="due-sheet-close">✕</button>
-        </div>
-
-        <!-- 3D CARD -->
-        <div class="cc">
-          <div class="ccin" id="ccin" [class.flip]="selectedMethod() === 'Card'">
-            <div class="face front">
-              <div class="r">
-                <div style="display:flex;align-items:center"><div class="chip"></div><span class="nfc">)))</span></div>
-                <span class="plan">{{ completedSess.workerName ? formatDoctorName(completedSess.workerName) : 'SESSION PASS' }}</span>
-              </div>
-              <div class="fee-group">
-                <div class="l">SESSION FEE</div>
-                <div class="v ac-tabular">₹{{ (completedSess.fee || defaultWalkInFee()) | number }}</div>
-              </div>
-              <div class="num" id="num">•••• •••• •••• ••••</div>
-              <div class="bt">
-                <div><div class="l">CARD HOLDER</div><b id="nm">{{ patientName() || 'PATIENT' }}</b></div>
-                <div><div class="l">VALID THRU</div><b id="ex">NOW</b></div>
-                <div class="net"><i></i><i></i></div>
-              </div>
-            </div>
-            <div class="face back">
-              <div class="strip"></div>
-              <div class="sig-box">
-                <div class="l">AUTHORISED SIGNATURE</div>
-                <div class="sig"><div></div><b id="cv">849</b></div>
-              </div>
-              <div class="bk">
-                <div class="bk-tag">🔒 256-Bit Encrypted Health Membership</div>
-                <span>Authorised signature · CVV · Valid for session visit · Non-transferable</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TABS -->
-        <div class="tabs">
-          <div class="thumb" id="thumb" [style.transform]="selectedMethod() === 'UPI' ? 'translateX(0)' : selectedMethod() === 'Card' ? 'translateX(100%)' : 'translateX(200%)'"></div>
-          <button type="button" class="tab" [class.on]="selectedMethod() === 'UPI'" (click)="selectedMethod.set('UPI'); paymentError.set('')" id="due-method-upi">UPI</button>
-          <button type="button" class="tab" [class.on]="selectedMethod() === 'Card'" (click)="selectedMethod.set('Card'); paymentError.set('')" id="due-method-card">Card</button>
-          <button type="button" class="tab" [class.on]="selectedMethod() === 'Cash'" (click)="selectedMethod.set('Cash'); paymentError.set('')" id="due-method-cash">Cash</button>
-        </div>
-
-        @if (selectedMethod() === 'Cash') {
-          <div class="pane on" id="cash">
-            <div class="note">
-              <b>Pay at the clinic</b><br>
-              Pay ₹{{ (completedSess.fee || defaultWalkInFee()) | number }} in cash on your visit.
-            </div>
-          </div>
-        }
-
-        @if (paymentError()) {
-          <div class="err-note"><span>{{ paymentError() }}</span></div>
-        }
-
-        <!-- SLIDE TO PAY -->
-        <div
-          class="slide"
-          id="pay-swipe-container"
-          [class.is-swiping]="isPaySwiping()"
-          [class.is-completed]="paySwipeCompleted()"
-          (touchstart)="onPaySwipeStart($event, completedSess)"
-          (touchmove)="onPaySwipeMove($event)"
-          (touchend)="onPaySwipeEnd(completedSess)"
-          (touchcancel)="onPaySwipeEnd(completedSess)"
-          (mousedown)="onPaySwipeStart($event, completedSess)"
-          (click)="onSliderClick(completedSess)"
-        >
-          <div class="fill" id="fill" [style.width.px]="paySwipeOffset() > 0 ? (paySwipeOffset() + 50) : 0"></div>
-          <div class="lbl" id="lbl" [style.opacity]="1 - (paySwipeProgress() * 1.4)">
-            @if (isPaying()) { Processing Payment... }
-            @else { Slide to pay ₹{{ (completedSess.fee || defaultWalkInFee()) | number }} via {{ selectedMethod() }}  ››› }
-          </div>
-          <div class="knob" id="knob" [style.transform]="'translateX(' + paySwipeOffset() + 'px)'">
-            @if (isPaying()) {
-              <span class="knob-spinner"></span>
-            } @else if (paySwipeCompleted()) {
-              <span>✓</span>
-            } @else {
-              <span>›</span>
-            }
-          </div>
-        </div>
-
-        <div class="sec"><span>🔒</span><span>256-bit encrypted · UPI · Card · Cash</span></div>
+  <div class="pay animate-card-rise" id="payment-card-dock" (click)="$event.stopPropagation()">
+    <div class="in">
+      <div class="top">
+        <span class="badge"><span class="dot"></span>{{ completedSess.status === 'pending_payment' ? 'PAY TO START
+          SESSION' : 'SESSION PAYMENT' }}</span>
+        <button type="button" class="x" (click)="dismissPayment.set(true)" aria-label="Close"
+          id="due-sheet-close">✕</button>
       </div>
+
+      <!-- 3D CARD -->
+      <div class="cc">
+        <div class="ccin" id="ccin" [class.flip]="selectedMethod() === 'Card'">
+          <div class="face front">
+            <div class="r">
+              <div style="display:flex;align-items:center">
+                <div class="chip"></div><span class="nfc">)))</span>
+              </div>
+              <span class="plan">{{ completedSess.workerName ? formatDoctorName(completedSess.workerName) : 'SESSION
+                PASS' }}</span>
+            </div>
+            <div class="fee-group">
+              <div class="l">SESSION FEE · WALK-IN CARE</div>
+              <div class="v ac-tabular">₹{{ (completedSess.fee || defaultWalkInFee()) | number }}</div>
+            </div>
+            <div class="num" id="num">WALK IN AGAIN · SESSION PASS</div>
+            <div class="bt">
+              <div>
+                <div class="l">PATIENT</div><b id="nm">{{ patientName() || 'Member' }}</b>
+              </div>
+              <div>
+                <div class="l">VISIT TYPE</div><b id="ex">Single Visit</b>
+              </div>
+              <div class="pass-badge">VERIFIED</div>
+            </div>
+          </div>
+          <div class="face back">
+            <div class="strip"></div>
+            <div class="sig-box">
+              <div class="l">AUTHORISED SIGNATURE</div>
+              <div class="sig">
+                <div></div><b id="cv">849</b>
+              </div>
+            </div>
+            <div class="bk">
+              <div class="bk-tag">🔒 256-Bit Encrypted Health Membership</div>
+              <span>Authorised signature · CVV · Valid for session visit · Non-transferable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="thumb" id="thumb"
+          [style.transform]="selectedMethod() === 'UPI' ? 'translateX(0)' : selectedMethod() === 'Card' ? 'translateX(100%)' : 'translateX(200%)'">
+        </div>
+        <button type="button" class="tab" [class.on]="selectedMethod() === 'UPI'"
+          (click)="selectedMethod.set('UPI'); paymentError.set('')" id="due-method-upi">UPI</button>
+        <button type="button" class="tab" [class.on]="selectedMethod() === 'Card'"
+          (click)="selectedMethod.set('Card'); paymentError.set('')" id="due-method-card">Card</button>
+        <button type="button" class="tab" [class.on]="selectedMethod() === 'Cash'"
+          (click)="selectedMethod.set('Cash'); paymentError.set('')" id="due-method-cash">Cash</button>
+      </div>
+
+      @if (selectedMethod() === 'Cash') {
+      <div class="pane on" id="cash">
+        <div class="note">
+          <b>Pay at the clinic</b><br>
+          Pay ₹{{ (completedSess.fee || defaultWalkInFee()) | number }} in cash on your visit.
+        </div>
+      </div>
+      }
+
+      @if (paymentError()) {
+      <div class="err-note"><span>{{ paymentError() }}</span></div>
+      }
+
+      <!-- SLIDE TO PAY -->
+      <div class="slide" id="pay-swipe-container" [class.is-swiping]="isPaySwiping()"
+        [class.is-completed]="paySwipeCompleted()" (touchstart)="onPaySwipeStart($event, completedSess)"
+        (touchmove)="onPaySwipeMove($event)" (touchend)="onPaySwipeEnd(completedSess)"
+        (touchcancel)="onPaySwipeEnd(completedSess)" (mousedown)="onPaySwipeStart($event, completedSess)"
+        (click)="onSliderClick(completedSess)">
+        <div class="fill" id="fill" [style.width.px]="paySwipeOffset() > 0 ? (paySwipeOffset() + 50) : 0"></div>
+        <div class="lbl" id="lbl" [style.opacity]="1 - (paySwipeProgress() * 1.4)">
+          @if (isPaying()) { Processing Payment... }
+          @else { Slide to pay ₹{{ (completedSess.fee || defaultWalkInFee()) | number }} via {{ selectedMethod() }} ›››
+          }
+        </div>
+        <div class="knob" id="knob" [style.transform]="'translateX(' + paySwipeOffset() + 'px)'">
+          @if (isPaying()) {
+          <span class="knob-spinner"></span>
+          } @else if (paySwipeCompleted()) {
+          <span>✓</span>
+          } @else {
+          <span>›</span>
+          }
+        </div>
+      </div>
+
+      <div class="sec"><span>🔒</span><span>256-bit encrypted · UPI · Card · Cash</span></div>
     </div>
   </div>
+</div>
 }

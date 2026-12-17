@@ -128,182 +128,182 @@
 <canvas #confettiCanvas class="confetti-canvas" [class.canvas-active]="purchaseSuccess()"></canvas>
 
 <!-- Celebration Success Modal -->
-  @if (purchaseSuccess()) {
-  <div class="ac-modal-backdrop" (click)="closeCelebration()">
-    <div class="ac-modal-panel celebration-modal-v2" (click)="$event.stopPropagation()">
-      <div class="cel-icon-bubble">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
-
-      <h2 class="cel-title ac-heading">🎉 Plan Activated!</h2>
-      <p class="cel-subtitle">Your therapy subscription is now live and ready to use.</p>
-
-      @if (lastPurchasedPlan(); as p) {
-      <div class="cel-plan-box">
-        <div>
-          <span class="cel-plan-name">{{ p.name }} Plan</span>
-          <span class="cel-plan-sessions">{{ p.sessions }} Sessions Added to Balance</span>
-        </div>
-        <span class="cel-active-pill">Active</span>
-      </div>
-      }
-
-      <div class="cel-benefits">
-        <div>✓ 100% Cashless Home &amp; Clinic Visits</div>
-        <div>✓ Priority Certified Physiotherapist</div>
-        <div>✓ Session-by-Session Progress Tracking</div>
-      </div>
-
-      <button type="button" class="cel-done-btn" (click)="closeCelebration()" id="btn-celebration-done">
-        Awesome, Let's Go! →
-      </button>
+@if (purchaseSuccess()) {
+<div class="ac-modal-backdrop" (click)="closeCelebration()">
+  <div class="ac-modal-panel celebration-modal-v2" (click)="$event.stopPropagation()">
+    <div class="cel-icon-bubble">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
     </div>
-  </div>
-  }
 
-  <!-- Mini Active Plan Switch Modal -->
-  @if (showActivePlanModal()) {
-  <div class="ac-modal-backdrop" (click)="closeActivePlanModal()">
-    <div class="ac-modal-panel switch-modal-v2" (click)="$event.stopPropagation()">
-      <div class="switch-top">
-        <span class="switch-icon">⚡</span>
-        <button type="button" class="switch-close" (click)="closeActivePlanModal()" aria-label="Close"
-          id="btn-mini-close">✕</button>
+    <h2 class="cel-title ac-heading">🎉 Plan Activated!</h2>
+    <p class="cel-subtitle">Your therapy subscription is now live and ready to use.</p>
+
+    @if (lastPurchasedPlan(); as p) {
+    <div class="cel-plan-box">
+      <div>
+        <span class="cel-plan-name">{{ p.name }} Plan</span>
+        <span class="cel-plan-sessions">{{ p.sessions }} Sessions Added to Balance</span>
       </div>
-
-      <h3 class="switch-title ac-heading">Plan Already Active</h3>
-
-      @if (activeSub(); as sub) {
-      <p class="switch-desc">
-        You currently have an active <strong>{{ sub.planName }} Plan</strong> with <strong>{{ sub.remainingSessions }}
-          {{ sub.remainingSessions === 1 ? 'session' : 'sessions' }}</strong> remaining.
-      </p>
-
-      @if (attemptedPlan(); as attempt) {
-      <p class="switch-prompt">
-        Do you want to switch to the <strong>{{ attempt.name }} Plan</strong> (₹{{ attempt.price | number }})?
-      </p>
-      <div class="switch-actions">
-        <button type="button" class="btn-keep" (click)="closeActivePlanModal()" id="btn-mini-keep">Keep Current</button>
-        <button type="button" class="btn-switch" (click)="proceedWithPlanChange()" id="btn-mini-switch">Switch to {{
-          attempt.name }}</button>
-      </div>
-      } @else {
-      <button type="button" class="btn-switch" (click)="closeActivePlanModal()" id="btn-mini-ok">Got It,
-        Thanks!</button>
-      }
-      }
+      <span class="cel-active-pill">Active</span>
     </div>
+    }
+
+    <div class="cel-benefits">
+      <div>✓ 100% Cashless Home &amp; Clinic Visits</div>
+      <div>✓ Priority Certified Physiotherapist</div>
+      <div>✓ Session-by-Session Progress Tracking</div>
+    </div>
+
+    <button type="button" class="cel-done-btn" (click)="closeCelebration()" id="btn-celebration-done">
+      Awesome, Let's Go! →
+    </button>
   </div>
-  }
+</div>
+}
 
-  <!-- PAYMENT LOCK OVERLAY -->
-  @if (showPaymentSheet()) {
-  @if (selectedPlan(); as plan) {
-  <div class="payment-lock-overlay" id="plan-payment-lock-overlay" aria-modal="true" role="dialog">
-    <div class="lock-blur-shield" (click)="closeSheet()"></div>
+<!-- Mini Active Plan Switch Modal -->
+@if (showActivePlanModal()) {
+<div class="ac-modal-backdrop" (click)="closeActivePlanModal()">
+  <div class="ac-modal-panel switch-modal-v2" (click)="$event.stopPropagation()">
+    <div class="switch-top">
+      <span class="switch-icon">⚡</span>
+      <button type="button" class="switch-close" (click)="closeActivePlanModal()" aria-label="Close"
+        id="btn-mini-close">✕</button>
+    </div>
 
-    <div class="pay animate-card-rise" id="pay" (click)="$event.stopPropagation()">
-      <div class="in">
-        <div class="top">
-          <span class="badge"><span class="dot"></span>PLAN PAYMENT</span>
-          <button type="button" class="x" (click)="closeSheet()" aria-label="Close" id="plan-sheet-close">✕</button>
-        </div>
+    <h3 class="switch-title ac-heading">Plan Already Active</h3>
 
-        <!-- 3D CARD -->
-        <div class="cc">
-          <div class="ccin" id="ccin" [class.flip]="selectedMethod() === 'Card'">
-            <div class="face front">
-              <div class="r">
-                <div style="display:flex;align-items:center">
-                  <div class="chip"></div><span class="nfc">)))</span>
-                </div>
-                <span class="plan">{{ plan.name | uppercase }} PLAN</span>
+    @if (activeSub(); as sub) {
+    <p class="switch-desc">
+      You currently have an active <strong>{{ sub.planName }} Plan</strong> with <strong>{{ sub.remainingSessions }}
+        {{ sub.remainingSessions === 1 ? 'session' : 'sessions' }}</strong> remaining.
+    </p>
+
+    @if (attemptedPlan(); as attempt) {
+    <p class="switch-prompt">
+      Do you want to switch to the <strong>{{ attempt.name }} Plan</strong> (₹{{ attempt.price | number }})?
+    </p>
+    <div class="switch-actions">
+      <button type="button" class="btn-keep" (click)="closeActivePlanModal()" id="btn-mini-keep">Keep Current</button>
+      <button type="button" class="btn-switch" (click)="proceedWithPlanChange()" id="btn-mini-switch">Switch to {{
+        attempt.name }}</button>
+    </div>
+    } @else {
+    <button type="button" class="btn-switch" (click)="closeActivePlanModal()" id="btn-mini-ok">Got It,
+      Thanks!</button>
+    }
+    }
+  </div>
+</div>
+}
+
+<!-- PAYMENT LOCK OVERLAY -->
+@if (showPaymentSheet()) {
+@if (selectedPlan(); as plan) {
+<div class="payment-lock-overlay" id="plan-payment-lock-overlay" aria-modal="true" role="dialog">
+  <div class="lock-blur-shield" (click)="closeSheet()"></div>
+
+  <div class="pay animate-card-rise" id="pay" (click)="$event.stopPropagation()">
+    <div class="in">
+      <div class="top">
+        <span class="badge"><span class="dot"></span>PLAN PAYMENT</span>
+        <button type="button" class="x" (click)="closeSheet()" aria-label="Close" id="plan-sheet-close">✕</button>
+      </div>
+
+      <!-- 3D CARD -->
+      <div class="cc">
+        <div class="ccin" id="ccin" [class.flip]="selectedMethod() === 'Card'">
+          <div class="face front">
+            <div class="r">
+              <div style="display:flex;align-items:center">
+                <div class="chip"></div><span class="nfc">)))</span>
               </div>
-              <div class="fee-group">
-                <div class="l">PACKAGE FEE</div>
-                <div class="v ac-tabular">₹{{ plan.price | number }}</div>
-              </div>
-              <div class="num" id="num">•••• •••• •••• ••••</div>
-              <div class="bt">
-                <div>
-                  <div class="l">CARD HOLDER</div><b id="nm">{{ patientName() || 'PATIENT' }}</b>
-                </div>
-                <div>
-                  <div class="l">VALID THRU</div><b id="ex">NOW</b>
-                </div>
-                <div class="net"><i></i><i></i></div>
-              </div>
+              <span class="plan">{{ plan.name | uppercase }} PLAN</span>
             </div>
-            <div class="face back">
-              <div class="strip"></div>
-              <div class="sig-box">
-                <div class="l">AUTHORISED SIGNATURE</div>
-                <div class="sig">
-                  <div></div><b id="cv">849</b>
-                </div>
+            <div class="fee-group">
+              <div class="l">PACKAGE FEE · {{ plan.sessions }} SESSIONS</div>
+              <div class="v ac-tabular">₹{{ plan.price | number }}</div>
+            </div>
+            <div class="num" id="num">WALK IN AGAIN · CARE PASS</div>
+            <div class="bt">
+              <div>
+                <div class="l">PATIENT</div><b id="nm">{{ patientName() || 'Member' }}</b>
               </div>
-              <div class="bk">
-                <div class="bk-tag">🔒 256-Bit Encrypted Health Membership</div>
-                <span>Authorised signature · CVV · Valid for plan sessions · Non-transferable</span>
+              <div>
+                <div class="l">VALIDITY</div><b id="ex">{{ plan.durationDays }} Days</b>
               </div>
+              <div class="pass-badge">CASHLESS</div>
             </div>
           </div>
-        </div>
-
-        <!-- TABS -->
-        <div class="tabs">
-          <div class="thumb" id="thumb"
-            [style.transform]="selectedMethod() === 'UPI' ? 'translateX(0)' : selectedMethod() === 'Card' ? 'translateX(100%)' : 'translateX(200%)'">
-          </div>
-          <button type="button" class="tab" [class.on]="selectedMethod() === 'UPI'"
-            (click)="selectedMethod.set('UPI'); errorMsg.set('')" id="plan-method-upi">UPI</button>
-          <button type="button" class="tab" [class.on]="selectedMethod() === 'Card'"
-            (click)="selectedMethod.set('Card'); errorMsg.set('')" id="plan-method-card">Card</button>
-          <button type="button" class="tab" [class.on]="selectedMethod() === 'Cash'"
-            (click)="selectedMethod.set('Cash'); errorMsg.set('')" id="plan-method-cash">Cash</button>
-        </div>
-
-        @if (selectedMethod() === 'Cash') {
-        <div class="pane on" id="cash">
-          <div class="note">
-            <b>Pay at the clinic</b><br>
-            Pay ₹{{ plan.price | number }} in cash on your session visit.
+          <div class="face back">
+            <div class="strip"></div>
+            <div class="sig-box">
+              <div class="l">AUTHORISED SIGNATURE</div>
+              <div class="sig">
+                <div></div><b id="cv">849</b>
+              </div>
+            </div>
+            <div class="bk">
+              <div class="bk-tag">🔒 256-Bit Encrypted Health Membership</div>
+              <span>Authorised signature · CVV · Valid for plan sessions · Non-transferable</span>
+            </div>
           </div>
         </div>
-        }
-
-        @if (errorMsg()) {
-        <div class="err-note"><span>{{ errorMsg() }}</span></div>
-        }
-
-        <!-- SLIDE TO PAY -->
-        <div class="slide" id="plan-pay-swipe-container" [class.is-swiping]="isPaySwiping()"
-          [class.is-completed]="paySwipeCompleted()" (touchstart)="onPaySwipeStart($event)"
-          (touchmove)="onPaySwipeMove($event)" (touchend)="onPaySwipeEnd()" (touchcancel)="onPaySwipeEnd()"
-          (mousedown)="onPaySwipeStart($event)" (click)="onSliderClick()">
-          <div class="fill" id="fill" [style.width.px]="paySwipeOffset() > 0 ? (paySwipeOffset() + 50) : 0"></div>
-          <div class="lbl" id="lbl" [style.opacity]="1 - (paySwipeProgress() * 1.4)">
-            @if (isPurchasing()) { Processing Payment... }
-            @else { Slide to pay ₹{{ plan.price | number }} via {{ selectedMethod() }} ››› }
-          </div>
-          <div class="knob" id="knob" [style.transform]="'translateX(' + paySwipeOffset() + 'px)'">
-            @if (isPurchasing()) {
-            <span class="knob-spinner"></span>
-            } @else if (paySwipeCompleted()) {
-            <span>✓</span>
-            } @else {
-            <span>›</span>
-            }
-          </div>
-        </div>
-
-        <div class="sec"><span>🔒</span><span>256-bit encrypted · UPI · Card · Cash</span></div>
       </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="thumb" id="thumb"
+          [style.transform]="selectedMethod() === 'UPI' ? 'translateX(0)' : selectedMethod() === 'Card' ? 'translateX(100%)' : 'translateX(200%)'">
+        </div>
+        <button type="button" class="tab" [class.on]="selectedMethod() === 'UPI'"
+          (click)="selectedMethod.set('UPI'); errorMsg.set('')" id="plan-method-upi">UPI</button>
+        <button type="button" class="tab" [class.on]="selectedMethod() === 'Card'"
+          (click)="selectedMethod.set('Card'); errorMsg.set('')" id="plan-method-card">Card</button>
+        <button type="button" class="tab" [class.on]="selectedMethod() === 'Cash'"
+          (click)="selectedMethod.set('Cash'); errorMsg.set('')" id="plan-method-cash">Cash</button>
+      </div>
+
+      @if (selectedMethod() === 'Cash') {
+      <div class="pane on" id="cash">
+        <div class="note">
+          <b>Pay at the clinic</b><br>
+          Pay ₹{{ plan.price | number }} in cash on your session visit.
+        </div>
+      </div>
+      }
+
+      @if (errorMsg()) {
+      <div class="err-note"><span>{{ errorMsg() }}</span></div>
+      }
+
+      <!-- SLIDE TO PAY -->
+      <div class="slide" id="plan-pay-swipe-container" [class.is-swiping]="isPaySwiping()"
+        [class.is-completed]="paySwipeCompleted()" (touchstart)="onPaySwipeStart($event)"
+        (touchmove)="onPaySwipeMove($event)" (touchend)="onPaySwipeEnd()" (touchcancel)="onPaySwipeEnd()"
+        (mousedown)="onPaySwipeStart($event)" (click)="onSliderClick()">
+        <div class="fill" id="fill" [style.width.px]="paySwipeOffset() > 0 ? (paySwipeOffset() + 50) : 0"></div>
+        <div class="lbl" id="lbl" [style.opacity]="1 - (paySwipeProgress() * 1.4)">
+          @if (isPurchasing()) { Processing Payment... }
+          @else { Slide to pay ₹{{ plan.price | number }} via {{ selectedMethod() }} ››› }
+        </div>
+        <div class="knob" id="knob" [style.transform]="'translateX(' + paySwipeOffset() + 'px)'">
+          @if (isPurchasing()) {
+          <span class="knob-spinner"></span>
+          } @else if (paySwipeCompleted()) {
+          <span>✓</span>
+          } @else {
+          <span>›</span>
+          }
+        </div>
+      </div>
+
+      <div class="sec"><span>🔒</span><span>256-bit encrypted · UPI · Card · Cash</span></div>
     </div>
   </div>
-  }
-  }
+</div>
+}
+}
