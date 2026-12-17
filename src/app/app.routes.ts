@@ -5,7 +5,15 @@ import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
   // Default redirect
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '', redirectTo: '/welcome', pathMatch: 'full' },
+
+  // Welcome / Startup (Protected by guestGuard)
+  {
+    path: 'welcome',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('./auth/welcome/welcome.component').then(m => m.WelcomeComponent)
+  },
 
   // Auth (Protected by guestGuard: logged-in users won't see login/register)
   {
@@ -46,5 +54,5 @@ export const routes: Routes = [
   },
 
   // Wildcard
-  { path: '**', redirectTo: '/login' }
+  { path: '**', redirectTo: '/welcome' }
 ];

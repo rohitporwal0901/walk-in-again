@@ -134,8 +134,13 @@ import { AuthService } from '../../core/services/auth.service';
   `,
   styles: [`
     .logout-modal-card {
-      max-width: 380px;
       text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .logout-modal-card {
+        max-width: 380px;
+      }
     }
 
     .modal-icon-bubble {

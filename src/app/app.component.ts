@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs';
 import { AuthService } from './core/services/auth.service';
 
 @Component({
@@ -197,4 +199,25 @@ import { AuthService } from './core/services/auth.service';
 })
 export class AppComponent {
   auth = inject(AuthService);
+  private router = inject(Router);
+  private document = inject(DOCUMENT);
+  private destroyRef = inject(DestroyRef);
+
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => {
+        this.scrollToTop();
+      });
+  }
+
+  private scrollToTop(): void {
+    this.document.defaultView?.scrollTo(0, 0);
+    this.document.querySelectorAll<HTMLElement>('.admin-content, .page-scroll').forEach(el => {
+      el.scrollTop = 0;
+    });
+  }
 }

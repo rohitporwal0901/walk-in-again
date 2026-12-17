@@ -20,7 +20,7 @@ export const roleGuard = (allowedRoles: UserRole[]): CanActivateFn => {
     if (role) {
       auth.navigateByRole(role);
     } else {
-      router.navigate(['/login']);
+      router.navigate(['/welcome']);
     }
     return false;
   };

@@ -390,8 +390,12 @@ interface WorkerRow {
     .spinner-ring { width: 28px; height: 28px; border: 2.5px solid #E2E8F0; border-top-color: #0284C7; border-radius: 50%; animation: spin 0.8s linear infinite; }
 
     // Modal
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(5px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
-    .worker-modal { position: relative; width: 100%; max-width: 440px; max-height: calc(100vh - 40px); overflow-y: auto; background: white; border-radius: 20px; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2); border: 1px solid rgba(226, 232, 240, 0.8); z-index: 10000; display: flex; flex-direction: column; box-sizing: border-box; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(5px); z-index: 9999; display: flex; align-items: flex-end; justify-content: center; padding: 0; box-sizing: border-box; }
+    .worker-modal { position: relative; width: 100%; max-width: 460px; max-height: 90dvh; overflow-y: auto; background: white; border-radius: 24px 24px 0 0; padding: 24px 20px max(24px, env(safe-area-inset-bottom, 24px)); box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.2); border: 1px solid rgba(226, 232, 240, 0.8); z-index: 10000; display: flex; flex-direction: column; box-sizing: border-box; }
+    @media (min-width: 640px) {
+      .modal-overlay { align-items: center; padding: 20px; }
+      .worker-modal { max-width: 440px; max-height: calc(100vh - 40px); border-radius: 20px; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2); }
+    }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
     .modal-title { font-size: 17px; font-weight: 800; color: #0F172A; margin: 0 0 2px; }
     .modal-sub { font-size: 12px; color: #64748B; margin: 0; }

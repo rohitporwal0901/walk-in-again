@@ -16,9 +16,6 @@
     </div>
   </header>
 
-  <!-- Fullscreen Confetti Canvas -->
-  <canvas #confettiCanvas class="confetti-canvas" [class.canvas-active]="purchaseSuccess()"></canvas>
-
   <!-- Active Subscription Hero Card -->
   @if (activeSub(); as sub) {
   <section class="active-plan-hero-v2" (click)="viewCurrentPlanDetails()" role="button" tabindex="0">
@@ -125,8 +122,12 @@
     }
   </div>
   }
+</div>
 
-  <!-- Celebration Success Modal -->
+<!-- Fullscreen Confetti Canvas -->
+<canvas #confettiCanvas class="confetti-canvas" [class.canvas-active]="purchaseSuccess()"></canvas>
+
+<!-- Celebration Success Modal -->
   @if (purchaseSuccess()) {
   <div class="ac-modal-backdrop" (click)="closeCelebration()">
     <div class="ac-modal-panel celebration-modal-v2" (click)="$event.stopPropagation()">
@@ -306,5 +307,3 @@
   </div>
   }
   }
-
-</div>

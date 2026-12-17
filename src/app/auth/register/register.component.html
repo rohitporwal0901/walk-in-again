@@ -1,110 +1,168 @@
-<div class="ac-register-viewport">
-  <div class="ac-register-card">
+<div class="med-auth-page">
+  <div class="med-auth-shell med-auth-shell--signup">
+    <!-- Top Organic Curved Header (Matches Reference) -->
+    <div class="med-top-art" aria-hidden="true">
+      <svg class="med-wave-svg" viewBox="0 0 400 130" preserveAspectRatio="none">
+        <path d="M0,0 L72,0 C74,44 36,68 0,68 Z" fill="#059669" />
+        <path d="M295,0 L400,0 L400,56 C350,62 310,36 295,0 Z" fill="#059669" />
+        <path d="M0,88 C68,94 115,42 132,0" fill="none" stroke="#A7F3D0" stroke-width="1.2" />
+        <path d="M274,0 C288,52 346,78 400,66" fill="none" stroke="#A7F3D0" stroke-width="1.2" />
+      </svg>
 
-    <!-- Header -->
-    <header class="reg-header">
-      <a routerLink="/login" class="ac-back-btn" aria-label="Back to login">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <a routerLink="/login" class="med-back-btn" aria-label="Back to login">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </a>
-      <div>
-        <span class="reg-eyebrow">WALK IN AGAIN · PATIENT PORTAL</span>
-        <h1 class="reg-title ac-heading">Patient Registration</h1>
-        <p class="reg-sub">Create your profile to start your recovery journey</p>
+
+      <div class="med-header-text">
+        <span class="med-brand-pill">Walk In Again</span>
+        <h1 class="med-page-title">Sign up</h1>
       </div>
-    </header>
+    </div>
 
-    @if (errorMessage()) {
-      <div class="reg-error-banner">{{ errorMessage() }}</div>
-    }
+    <!-- 3D Clinician Illustration -->
+    <div class="med-hero-illustration med-hero-illustration--compact">
+      <img
+        src="assets/images/auth-doctor-signup.jpg"
+        alt="Walk In Again Clinician"
+        class="med-hero-img"
+      />
+    </div>
 
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="reg-form">
-      <!-- Full Name -->
-      <div class="fg">
-        <label class="fl" for="name">Full Name *</label>
-        <input id="name" type="text" formControlName="name" placeholder="e.g. Priya Mehta" class="fi" [class.err]="f['name'].invalid && f['name'].touched" />
-        @if (f['name'].hasError('required') && f['name'].touched) {
-          <span class="fe">Full name is required</span>
-        }
-      </div>
+    <div class="med-form-body">
+      @if (errorMessage()) {
+        <div class="reg-error-banner">{{ errorMessage() }}</div>
+      }
 
-      <!-- Mobile Number -->
-      <div class="fg">
-        <label class="fl" for="reg-mobile">Mobile Number *</label>
-        <div class="phone-wrap" [class.err]="f['mobileNumber'].invalid && f['mobileNumber'].touched">
-          <span class="prefix ac-tabular">🇮🇳 +91</span>
-          <input id="reg-mobile" type="tel" formControlName="mobileNumber" placeholder="10-digit mobile number" maxlength="10" class="fi-inner ac-tabular" />
-        </div>
-        @if (f['mobileNumber'].hasError('required') && f['mobileNumber'].touched) {
-          <span class="fe">Mobile number is required</span>
-        }
-        @if (f['mobileNumber'].hasError('pattern') && f['mobileNumber'].touched) {
-          <span class="fe">Enter a valid 10-digit Indian mobile number</span>
-        }
-      </div>
-
-      <!-- Age & Gender -->
-      <div class="fg-row">
-        <div class="fg">
-          <label class="fl" for="age">Age *</label>
-          <input id="age" type="number" formControlName="age" placeholder="e.g. 28" min="1" max="120" class="fi" [class.err]="f['age'].invalid && f['age'].touched" />
-          @if (f['age'].invalid && f['age'].touched) {
-            <span class="fe">Valid age is required</span>
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="reg-form">
+        <!-- Full Name -->
+        <div class="med-field-group">
+          <label class="med-label" for="name">Full Name</label>
+          <div class="med-input-box" [class.err]="f['name'].invalid && f['name'].touched">
+            <span class="med-input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input id="name" type="text" formControlName="name" placeholder="e.g. Priya Mehta" class="med-input" />
+          </div>
+          @if (f['name'].hasError('required') && f['name'].touched) {
+            <span class="fe">Full name is required</span>
           }
         </div>
-        <div class="fg">
-          <label class="fl" for="gender">Gender *</label>
-          <select id="gender" formControlName="gender" class="fi">
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-      </div>
 
-      <!-- Condition -->
-      <div class="fg">
-        <label class="fl" for="condition">Primary Concern / Area of Pain *</label>
-        <select id="condition" formControlName="condition" class="fi">
-          @for (c of conditions; track c) {
-            <option [value]="c">{{ c }}</option>
+        <!-- Phone No -->
+        <div class="med-field-group">
+          <label class="med-label" for="reg-mobile">Phone No</label>
+          <div class="med-input-box" [class.err]="f['mobileNumber'].invalid && f['mobileNumber'].touched">
+            <span class="med-input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <span class="med-country-code ac-tabular">+91</span>
+            <span class="med-input-divider"></span>
+            <input id="reg-mobile" type="tel" formControlName="mobileNumber" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" class="med-input ac-tabular" />
+          </div>
+          @if (f['mobileNumber'].hasError('required') && f['mobileNumber'].touched) {
+            <span class="fe">Mobile number is required</span>
           }
-        </select>
-      </div>
-
-      <!-- M-PIN Row -->
-      <div class="fg-row">
-        <div class="fg">
-          <label class="fl" for="mpin">Set 4-Digit M-PIN *</label>
-          <input id="mpin" type="password" formControlName="mpin" placeholder="4 digits" maxlength="4" inputmode="numeric" class="fi ac-tabular" [class.err]="f['mpin'].invalid && f['mpin'].touched" />
-          @if (f['mpin'].invalid && f['mpin'].touched) {
-            <span class="fe">Must be 4 digits</span>
+          @if (f['mobileNumber'].hasError('pattern') && f['mobileNumber'].touched) {
+            <span class="fe">Enter a valid 10-digit Indian mobile number</span>
           }
         </div>
-        <div class="fg">
-          <label class="fl" for="confirmMpin">Confirm M-PIN *</label>
-          <input id="confirmMpin" type="password" formControlName="confirmMpin" placeholder="Re-enter M-PIN" maxlength="4" inputmode="numeric" class="fi ac-tabular" [class.err]="f['confirmMpin'].invalid && f['confirmMpin'].touched" />
-          @if (f['confirmMpin'].invalid && f['confirmMpin'].touched) {
-            <span class="fe">Please confirm your M-PIN</span>
-          }
+
+        <!-- Age & Gender -->
+        <div class="fg-row">
+          <div class="med-field-group">
+            <label class="med-label" for="age">Age</label>
+            <div class="med-input-box" [class.err]="f['age'].invalid && f['age'].touched">
+              <input id="age" type="number" formControlName="age" placeholder="e.g. 28" min="1" max="120" class="med-input" />
+            </div>
+            @if (f['age'].invalid && f['age'].touched) {
+              <span class="fe">Valid age is required</span>
+            }
+          </div>
+          <div class="med-field-group">
+            <label class="med-label" for="gender">Gender</label>
+            <div class="med-input-box">
+              <select id="gender" formControlName="gender" class="med-input med-select">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <button type="submit" class="btn-submit-v2" [disabled]="isLoading()">
-        @if (isLoading()) {
-          <span class="spinner-sm"></span>
-          <span>Creating Account...</span>
-        } @else {
-          <span>Complete Registration →</span>
-        }
-      </button>
+        <!-- Primary Concern -->
+        <div class="med-field-group">
+          <label class="med-label" for="condition">Primary Concern</label>
+          <div class="med-input-box">
+            <span class="med-input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </span>
+            <select id="condition" formControlName="condition" class="med-input med-select">
+              @for (c of conditions; track c) {
+                <option [value]="c">{{ c }}</option>
+              }
+            </select>
+          </div>
+        </div>
 
-      <p class="reg-footer">
-        Already registered?
-        <a routerLink="/login" class="footer-link">Sign In with M-PIN</a>
-      </p>
-    </form>
+        <!-- M-PIN & Confirm M-PIN -->
+        <div class="fg-row">
+          <div class="med-field-group">
+            <label class="med-label" for="mpin">4-Digit M-PIN</label>
+            <div class="med-input-box" [class.err]="f['mpin'].invalid && f['mpin'].touched">
+              <span class="med-input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input id="mpin" type="password" formControlName="mpin" placeholder="••••" maxlength="4" inputmode="numeric" class="med-input ac-tabular" />
+            </div>
+            @if (f['mpin'].invalid && f['mpin'].touched) {
+              <span class="fe">Must be 4 digits</span>
+            }
+          </div>
 
+          <div class="med-field-group">
+            <label class="med-label" for="confirmMpin">Confirm M-PIN</label>
+            <div class="med-input-box" [class.err]="f['confirmMpin'].invalid && f['confirmMpin'].touched">
+              <span class="med-input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input id="confirmMpin" type="password" formControlName="confirmMpin" placeholder="••••" maxlength="4" inputmode="numeric" class="med-input ac-tabular" />
+            </div>
+            @if (f['confirmMpin'].invalid && f['confirmMpin'].touched) {
+              <span class="fe">Confirm M-PIN</span>
+            }
+          </div>
+        </div>
+
+        <button type="submit" class="med-primary-btn" [disabled]="isLoading()">
+          @if (isLoading()) {
+            <span class="spinner-sm"></span>
+            <span>Creating Account...</span>
+          } @else {
+            <span>Create an Account</span>
+          }
+        </button>
+
+        <p class="med-footer-prompt">
+          Already have an Account?
+          <a routerLink="/login" class="med-footer-link">Login</a>
+        </p>
+      </form>
+    </div>
   </div>
 </div>
