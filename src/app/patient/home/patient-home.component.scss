@@ -1266,3 +1266,53 @@
     background-position: -120% 0;
   }
 }
+
+// ─── Floating Chat Launcher (Bottom Right) ────────────────────────────────────
+.floating-chat-fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(var(--ac-safe-bottom, 16px) + 84px);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ac-primary, #0284C7) 0%, var(--ac-primary-dark, #0369A1) 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.38);
+  z-index: 550;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 32px rgba(2, 132, 199, 0.45);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  @media (min-width: 768px) {
+    bottom: 28px;
+    right: 28px;
+  }
+
+  .fab-unread-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #EA580C;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

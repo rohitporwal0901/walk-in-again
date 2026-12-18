@@ -26,6 +26,11 @@ export const WORKER_ROUTES: Routes = [
         path: 'history',
         loadComponent: () =>
           import('./session-history/session-history.component').then(m => m.SessionHistoryComponent)
+      },
+      {
+        path: 'chat',
+        loadComponent: () =>
+          import('../shared/chat/chat.component').then(m => m.ChatComponent)
       }
     ]
   }

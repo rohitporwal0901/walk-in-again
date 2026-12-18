@@ -5,6 +5,8 @@ import { Firestore, collection, query, where, onSnapshot, Unsubscribe } from '@a
 import { AuthService } from '../../core/services/auth.service';
 import { SessionService } from '../../core/services/session.service';
 import { AvatarService } from '../../core/services/avatar.service';
+import { ChatService } from '../../core/services/chat.service';
+import { Subscription } from 'rxjs';
 import { Session, calculateSessionEarning } from '../../core/models/session.model';
 
 @Component({
@@ -18,11 +20,14 @@ export class WorkerDashboardComponent implements OnDestroy {
   private auth = inject(AuthService);
   private sessionService = inject(SessionService);
   readonly avatarService = inject(AvatarService);
+  private chatService = inject(ChatService);
   private firestore = inject(Firestore);
   private router = inject(Router);
 
   private sessionsUnsub: Unsubscribe | null = null;
   private usersUnsub: Unsubscribe | null = null;
+  private chatSub?: Subscription;
+  chatUnreadCount = signal<number>(0);
 
   readonly workerName = this.auth.userName;
   readonly doctorAvatarUrl = computed(() => this.avatarService.getUserAvatar(this.auth.currentUser()));
@@ -270,6 +275,11 @@ export class WorkerDashboardComponent implements OnDestroy {
           this.allWorkerSessions.set(sessions);
           this.isLoading.set(false);
         });
+        this.chatSub?.unsubscribe();
+        this.chatSub = this.chatService.watchMyChats(user.uid).subscribe(list => {
+          const total = list.reduce((sum, c) => sum + (c.unreadCount?.[user.uid] || 0), 0);
+          this.chatUnreadCount.set(total);
+        });
       } else if (!isLoadingAuth) {
         // Fallback: If unassigned or auth done, attach clinic listener
         if (!this.sessionsUnsub) {
@@ -292,6 +302,7 @@ export class WorkerDashboardComponent implements OnDestroy {
       this.usersUnsub();
       this.usersUnsub = null;
     }
+    this.chatSub?.unsubscribe();
   }
 
   getAvatarColor(name: string): { bg: string; text: string } {

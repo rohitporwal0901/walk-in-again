@@ -7,6 +7,8 @@ import { SubscriptionService } from '../../core/services/subscription.service';
 import { PaymentService } from '../../core/services/payment.service';
 import { PricingService } from '../../core/services/pricing.service';
 import { AvatarService } from '../../core/services/avatar.service';
+import { ChatService } from '../../core/services/chat.service';
+import { Subscription } from 'rxjs';
 import { Session } from '../../core/models/session.model';
 import { UserSubscription } from '../../core/models/subscription.model';
 import { Unsubscribe } from '@angular/fire/firestore';
@@ -25,12 +27,15 @@ export class PatientHomeComponent implements OnInit, OnDestroy {
   private paymentService = inject(PaymentService);
   public pricingService = inject(PricingService);
   readonly avatarService = inject(AvatarService);
+  private chatService = inject(ChatService);
   private router = inject(Router);
 
   readonly defaultWalkInFee = this.pricingService.walkInFee;
+  chatUnreadCount = signal<number>(0);
 
   private sessionsUnsub: Unsubscribe | null = null;
   private subUnsub: Unsubscribe | null = null;
+  private chatSub?: Subscription;
   private loadTimeout: any = null;
 
   private sessionsLoaded = false;
@@ -157,6 +162,10 @@ export class PatientHomeComponent implements OnInit, OnDestroy {
         this.subLoaded = true;
         this.checkLoaded();
       });
+      this.chatSub = this.chatService.watchMyChats(user.uid).subscribe(list => {
+        const total = list.reduce((sum, c) => sum + (c.unreadCount?.[user.uid] || 0), 0);
+        this.chatUnreadCount.set(total);
+      });
 
       this.loadTimeout = setTimeout(() => {
         this.isLoading.set(false);
@@ -178,6 +187,7 @@ export class PatientHomeComponent implements OnInit, OnDestroy {
       this.subUnsub();
       this.subUnsub = null;
     }
+    this.chatSub?.unsubscribe();
   }
 
   showPaymentSheet = signal<boolean>(false);

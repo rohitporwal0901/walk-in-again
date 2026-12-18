@@ -26,6 +26,11 @@ export const PATIENT_ROUTES: Routes = [
         path: 'subscription',
         loadComponent: () =>
           import('./subscription/subscription.component').then(m => m.SubscriptionComponent)
+      },
+      {
+        path: 'chat',
+        loadComponent: () =>
+          import('../shared/chat/chat.component').then(m => m.ChatComponent)
       }
     ]
   }

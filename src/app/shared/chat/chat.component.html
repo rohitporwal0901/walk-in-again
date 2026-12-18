@@ -1,0 +1,337 @@
+<div class="wa-shell" [class.has-active]="activeChat() !== null">
+  <!-- LEFT PANE: WhatsApp Chat List -->
+  <aside class="wa-sidebar">
+    <header class="wa-sidebar-header">
+      <div class="wa-sidebar-left">
+        <button type="button" class="wa-inbox-back" (click)="goBackToDashboard()" aria-label="Back to Dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div>
+          <h1 class="wa-title">Chats</h1>
+          <p class="wa-subtitle">
+            {{ currentUser()?.role === 'worker' ? 'Message your patients' : 'Message your physiotherapist' }}
+          </p>
+        </div>
+      </div>
+      <button type="button" class="wa-new-btn" (click)="openNewChat()" title="New Chat" id="new-chat-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          <line x1="12" y1="8" x2="12" y2="14"></line>
+          <line x1="9" y1="11" x2="15" y2="11"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="wa-search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" placeholder="Search or start new chat" [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)" />
+    </div>
+
+    <div class="wa-chat-list">
+      @if (filteredChats().length === 0) {
+      <div class="wa-empty-list">
+        <div class="wa-empty-icon">💬</div>
+        <h3>No conversations yet</h3>
+        <p>Start a chat with {{ currentUser()?.role === 'worker' ? 'a patient' : 'your physiotherapist' }}.</p>
+        <button type="button" class="wa-start-cta" (click)="openNewChat()">Start New Chat</button>
+      </div>
+      } @else {
+      @for (chat of filteredChats(); track chat.id) {
+      @let other = getOtherInfo(chat);
+      @let unread = getUnreadCount(chat);
+      <button type="button" class="wa-chat-item" [class.active]="activeChat()?.id === chat.id"
+        (click)="selectChat(chat)">
+        <img [src]="getAvatarUrl(other.name, other.role, other.avatarUrl)" [alt]="other.name" class="wa-avatar" />
+        <div class="wa-chat-meta">
+          <div class="wa-chat-row-top">
+            <span class="wa-chat-name">{{ other.name }}</span>
+            <span class="wa-chat-time" [class.unread]="unread > 0">
+              {{ formatTime(chat.lastMessageAt) }}
+            </span>
+          </div>
+          <div class="wa-chat-row-bot">
+            <span class="wa-chat-preview">
+              @if (chat.lastMessageSenderId === currentUser()?.uid && chat.lastMessage) {
+              <span class="wa-tick" [class.seen]="chat.lastMessageStatus === 'seen'">
+                @if (chat.lastMessageStatus === 'sent') {
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                } @else {
+                <svg width="18" height="14" viewBox="0 0 22 16" fill="none">
+                  <path d="M1.5 8.5L5 12L11.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M7.5 8.5L11 12L18.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                }
+              </span>
+              }
+              {{ chat.lastMessage || ('Tap to chat with ' + other.name) }}
+            </span>
+            @if (unread > 0) {
+            <span class="wa-unread-badge">{{ unread }}</span>
+            } @else if ((chat.blockedBy || []).length > 0) {
+            <span class="wa-blocked-chip">Blocked</span>
+            }
+          </div>
+        </div>
+      </button>
+      }
+      }
+    </div>
+  </aside>
+
+  <!-- RIGHT PANE: WhatsApp Conversation Room -->
+  <section class="wa-room">
+    @if (!activeChat()) {
+    <div class="wa-room-placeholder">
+      <div class="wa-placeholder-badge">💬</div>
+      <h2>Walk In Again Messages</h2>
+      <p>Send messages, exercise guides, prescriptions, images, and PDFs directly with end-to-end care tracking.</p>
+      <button type="button" class="wa-start-cta" (click)="openNewChat()">New Conversation</button>
+    </div>
+    } @else {
+    @let chat = activeChat()!;
+    @let other = getOtherInfo(chat);
+
+    <!-- Chat Header -->
+    <header class="wa-room-header">
+      <div class="wa-room-left">
+        <button type="button" class="wa-back-btn" (click)="closeActiveChat()" aria-label="Back to chats">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <img [src]="getAvatarUrl(other.name, other.role, other.avatarUrl)" [alt]="other.name"
+          class="wa-avatar wa-avatar--sm" />
+        <div class="wa-room-info">
+          <h2 class="wa-room-name">{{ other.name }}</h2>
+          <p class="wa-room-sub">
+            @if (isBlockedByMe()) {
+            Blocked by you
+            } @else if (isBlockedByOther()) {
+            Unavailable
+            } @else {
+            {{ other.subtitle || (other.role === 'worker' ? 'Physiotherapist' : 'Patient') }}
+            }
+          </p>
+        </div>
+      </div>
+
+      <div class="wa-menu-wrap">
+        <button type="button" class="wa-icon-btn" (click)="toggleMenu()" aria-label="Chat options">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="5" r="1.4" fill="currentColor"></circle>
+            <circle cx="12" cy="12" r="1.4" fill="currentColor"></circle>
+            <circle cx="12" cy="19" r="1.4" fill="currentColor"></circle>
+          </svg>
+        </button>
+
+        @if (showMenu()) {
+        <div class="wa-dropdown-menu">
+          <button type="button" class="wa-dropdown-item" [class.danger]="!isBlockedByMe()" (click)="toggleBlock()">
+            {{ isBlockedByMe() ? 'Unblock ' + other.name : 'Block ' + other.name }}
+          </button>
+        </div>
+        }
+      </div>
+    </header>
+
+    @if (errorBanner()) {
+    <div class="wa-error-bar">
+      <span>{{ errorBanner() }}</span>
+      <button type="button" (click)="errorBanner.set(null)">✕</button>
+    </div>
+    }
+
+    <!-- Messages Stream -->
+    <div class="wa-messages-body" (click)="showMenu.set(false); showEmojiPicker.set(false)">
+      @for (msg of messages(); track msg.id; let i = $index) {
+      @if (shouldShowDateDivider(i)) {
+      <div class="wa-date-divider">
+        <span>{{ formatDateLabel(msg.createdAt) }}</span>
+      </div>
+      }
+
+      @let isMe = msg.senderId === currentUser()?.uid;
+      <div class="wa-msg-row" [class.me]="isMe" [class.them]="!isMe">
+        <div class="wa-bubble" [class.me]="isMe" [class.them]="!isMe">
+          @if (msg.type === 'image' && msg.fileUrl) {
+          <div class="wa-media-wrap" (click)="openLightbox(msg.fileUrl)">
+            <img [src]="msg.fileUrl" [alt]="msg.fileName || 'Photo'" class="wa-msg-img" />
+          </div>
+          } @else if (msg.type === 'file' && msg.fileUrl) {
+          <a [href]="msg.fileUrl" target="_blank" rel="noopener noreferrer" class="wa-file-card">
+            <div class="wa-file-icon">📄</div>
+            <div class="wa-file-meta">
+              <span class="wa-file-name">{{ msg.fileName || 'Attachment' }}</span>
+              <span class="wa-file-size">{{ formatFileSize(msg.fileSize) }}</span>
+            </div>
+            <span class="wa-file-dl">⬇</span>
+          </a>
+          }
+
+          @if (msg.text) {
+          <p class="wa-msg-text">{{ msg.text }}</p>
+          }
+
+          <div class="wa-msg-footer">
+            <span class="wa-msg-time">{{ formatTime(msg.createdAt) }}</span>
+            @if (isMe) {
+            <span class="wa-msg-tick" [class.seen]="msg.status === 'seen'" [title]="msg.status">
+              @if (msg.status === 'sent') {
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              } @else {
+              <svg width="18" height="14" viewBox="0 0 22 16" fill="none">
+                <path d="M1.5 8.5L5 12L11.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M7.5 8.5L11 12L18.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              }
+            </span>
+            }
+          </div>
+        </div>
+      </div>
+      }
+      <div #messagesEnd></div>
+    </div>
+
+    @if (uploadProgress() !== null) {
+    <div class="wa-upload-bar">
+      <span>Uploading attachment… {{ uploadProgress() }}%</span>
+      <div class="wa-upload-track">
+        <div class="wa-upload-fill" [style.width.%]="uploadProgress()"></div>
+      </div>
+    </div>
+    }
+
+    <!-- Emoji Picker Popover -->
+    @if (showEmojiPicker() && !isAnyBlocked()) {
+    <div class="wa-emoji-popover">
+      <div class="wa-emoji-tabs">
+        @for (cat of emojiCategories; track cat.label; let idx = $index) {
+        <button type="button" class="wa-emoji-tab" [class.active]="activeEmojiTab() === idx"
+          (click)="activeEmojiTab.set(idx)">
+          {{ cat.label }}
+        </button>
+        }
+      </div>
+      <div class="wa-emoji-grid">
+        @for (em of emojiCategories[activeEmojiTab()].emojis; track em) {
+        <button type="button" class="wa-emoji-btn" (click)="appendEmoji(em)">{{ em }}</button>
+        }
+      </div>
+    </div>
+    }
+
+    <!-- Bottom Input Bar OR Blocked Notice -->
+    @if (isBlockedByMe()) {
+    <div class="wa-blocked-bar">
+      <span>You blocked {{ other.name }}.</span>
+      <button type="button" class="wa-unblock-btn" (click)="toggleBlock()">Unblock</button>
+    </div>
+    } @else if (isBlockedByOther()) {
+    <div class="wa-blocked-bar">
+      <span>You cannot send messages to this contact.</span>
+    </div>
+    } @else {
+    <footer class="wa-input-bar">
+      <div class="wa-input-pill">
+        <button type="button" class="wa-tool-btn" [class.active]="showEmojiPicker()" (click)="toggleEmojiPicker()"
+          aria-label="Emoji">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+        </button>
+
+        <input type="text" class="wa-msg-input" placeholder="Message" [ngModel]="messageText()"
+          (ngModelChange)="messageText.set($event)" (keydown)="onKeyDown($event)" />
+
+        <button type="button" class="wa-tool-btn" (click)="triggerFilePicker()" aria-label="Attach file">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+            </path>
+          </svg>
+        </button>
+
+        <input #fileInput type="file" class="wa-hidden-file" accept="image/*,.pdf,.doc,.docx,.txt"
+          (change)="onFileSelected($event)" />
+      </div>
+
+      <button type="button" class="wa-send-btn" [disabled]="!messageText().trim() || isSending()"
+        (click)="sendMessage()" aria-label="Send message">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </footer>
+    }
+    }
+  </section>
+</div>
+
+<!-- New Chat Contact Picker Modal -->
+@if (showNewChatModal()) {
+<div class="ac-modal-backdrop" (click)="closeNewChat()">
+  <div class="ac-modal-panel wa-contact-modal" (click)="$event.stopPropagation()">
+    <div class="wa-modal-head">
+      <h3 class="ac-heading">Start New Chat</h3>
+      <button type="button" class="wa-modal-close" (click)="closeNewChat()">✕</button>
+    </div>
+
+    @if (loadingContacts()) {
+    <p class="wa-modal-hint">Loading contacts…</p>
+    } @else if (contacts().length === 0) {
+    <p class="wa-modal-hint">No contacts available right now.</p>
+    } @else {
+    <div class="wa-contact-list">
+      @for (person of contacts(); track person.uid) {
+      <button type="button" class="wa-contact-item" (click)="startChatWithContact(person)">
+        <img [src]="getAvatarUrl(person.name, person.role, person.avatarUrl)" [alt]="person.name"
+          class="wa-avatar wa-avatar--sm" />
+        <div class="wa-contact-info">
+          <span class="wa-contact-name">{{ person.name }}</span>
+          <span class="wa-contact-sub">
+            {{ person.role === 'worker' ? (person.specialization || 'Physiotherapist') : (person.condition || 'Patient')
+            }}
+          </span>
+        </div>
+        <span class="wa-contact-go">Chat →</span>
+      </button>
+      }
+    </div>
+    }
+  </div>
+</div>
+}
+
+<!-- Image Lightbox -->
+@if (lightboxUrl()) {
+<div class="wa-lightbox" (click)="closeLightbox()">
+  <button type="button" class="wa-lightbox-close" (click)="closeLightbox()">✕</button>
+  <img [src]="lightboxUrl()!" alt="Full preview" (click)="$event.stopPropagation()" />
+</div>
+}

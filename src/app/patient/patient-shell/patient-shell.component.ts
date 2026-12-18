@@ -1,7 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, NavigationEnd, RouterModule, RouterLink, RouterLinkActive } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { AuthService } from '../../core/services/auth.service';
+import { ChatService } from '../../core/services/chat.service';
 
 @Component({
   selector: 'app-patient-shell',
@@ -53,6 +56,15 @@ import { AuthService } from '../../core/services/auth.service';
             </svg>
             <span>Care Plans</span>
           </a>
+          <a routerLink="chat" routerLinkActive="active" class="ac-nav-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Messages</span>
+            @if (unreadTotal() > 0) {
+              <span class="nav-unread-pill">{{ unreadTotal() }}</span>
+            }
+          </a>
         </nav>
 
         <div class="ac-sidebar-footer">
@@ -68,11 +80,12 @@ import { AuthService } from '../../core/services/auth.service';
       </aside>
 
       <!-- Main Content Viewport -->
-      <main class="ac-main-viewport">
+      <main class="ac-main-viewport" [class.is-chat-view]="isChatRoute()">
         <router-outlet></router-outlet>
       </main>
 
-      <!-- Mobile Floating Bottom Navigation -->
+      <!-- Mobile Floating Bottom Navigation (Hidden when Chat is open) -->
+      @if (!isChatRoute()) {
       <nav class="ac-bottom-nav" aria-label="Mobile Navigation">
         <a routerLink="home" routerLinkActive="active" class="ac-bottom-item" id="pt-nav-home">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -110,6 +123,7 @@ import { AuthService } from '../../core/services/auth.service';
           <span>Logout</span>
         </button>
       </nav>
+      }
 
       <!-- Logout Confirmation Modal -->
       @if (showLogoutConfirm()) {
@@ -216,11 +230,76 @@ import { AuthService } from '../../core/services/auth.service';
         transform: translateY(-1px);
       }
     }
+
+    .ac-main-viewport.is-chat-view {
+      padding-bottom: 0;
+    }
+
+    .nav-unread-pill {
+      margin-left: auto;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--ac-primary, #0284C7);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-chat-item {
+      position: relative;
+    }
+
+    .bottom-unread-dot {
+      position: absolute;
+      top: 3px;
+      right: 10px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ac-primary, #0284C7);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
   `]
 })
-export class PatientShellComponent {
+export class PatientShellComponent implements OnInit, OnDestroy {
   private auth = inject(AuthService);
+  private chatService = inject(ChatService);
+  private router = inject(Router);
   showLogoutConfirm = signal<boolean>(false);
+  unreadTotal = signal<number>(0);
+  isChatRoute = signal<boolean>(this.router.url.includes('/chat'));
+  private chatSub?: Subscription;
+  private navSub?: Subscription;
+
+  ngOnInit() {
+    this.navSub = this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe(e => this.isChatRoute.set(e.urlAfterRedirects.includes('/chat')));
+
+    const uid = this.auth.currentUser()?.uid;
+    if (uid) {
+      this.chatSub = this.chatService.watchMyChats(uid).subscribe(list => {
+        const total = list.reduce((sum, c) => sum + (c.unreadCount?.[uid] || 0), 0);
+        this.unreadTotal.set(total);
+      });
+    }
+  }
+
+  ngOnDestroy() {
+    this.chatSub?.unsubscribe();
+    this.navSub?.unsubscribe();
+  }
 
   openLogoutConfirm() {
     this.showLogoutConfirm.set(true);
