@@ -55,18 +55,16 @@
 .practice-hero-card {
   position: relative;
   overflow: hidden;
-  background: var(--ios-glass-bg);
-  backdrop-filter: var(--ios-glass-blur);
-  -webkit-backdrop-filter: var(--ios-glass-blur);
+  background: #FFFFFF;
   color: var(--ac-obsidian);
-  border: var(--ios-glass-border);
+  border: 1px solid rgba(15, 23, 42, 0.05);
   border-radius: 22px;
   padding: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: var(--ios-glass-shadow);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
 
   &::after {
     content: '';
@@ -75,21 +73,19 @@
     left: -75%;
     width: 55%;
     height: 200%;
-    background: linear-gradient(
-      115deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.03) 35%,
-      rgba(255, 255, 255, 0.14) 50%,
-      rgba(255, 255, 255, 0.03) 65%,
-      transparent 100%
-    );
+    background: linear-gradient(115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 35%,
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(255, 255, 255, 0.03) 65%,
+        transparent 100%);
     transform: skewX(-20deg);
     animation: heroShimmerSweep 4.2s ease-in-out infinite;
     pointer-events: none;
     z-index: 0;
   }
 
-  > * {
+  >* {
     position: relative;
     z-index: 1;
   }
@@ -666,7 +662,15 @@
 }
 
 @keyframes heroShimmerSweep {
-  0%   { left: -75%; }
-  55%  { left: 135%; }
-  100% { left: 135%; }
+  0% {
+    left: -75%;
+  }
+
+  55% {
+    left: 135%;
+  }
+
+  100% {
+    left: 135%;
+  }
 }

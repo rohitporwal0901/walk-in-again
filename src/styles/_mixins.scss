@@ -18,31 +18,21 @@
   justify-content: flex-start;
 }
 
-@mixin ios-glass($strong: false) {
-  @if $strong {
-    background: var(--ios-glass-bg-strong);
-  } @else {
-    background: var(--ios-glass-bg);
-  }
-  backdrop-filter: var(--ios-glass-blur);
-  -webkit-backdrop-filter: var(--ios-glass-blur);
-  border: var(--ios-glass-border);
-  box-shadow: var(--ios-glass-shadow);
-}
-
 @mixin card {
-  @include ios-glass;
+  background: var(--card);
   border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   padding: var(--space-lg);
 }
 
 @mixin card-hover {
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base), background var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+
   &:hover {
     transform: translateY(-2px);
-    background: var(--ios-glass-bg-hover);
-    box-shadow: var(--ios-glass-shadow-hover);
-    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(15, 118, 110, 0.22);
   }
 }
 
@@ -88,30 +78,62 @@
 }
 
 @mixin scrollbar-thin {
-  &::-webkit-scrollbar { width: 4px; height: 4px; }
-  &::-webkit-scrollbar-track { background: var(--bg); }
-  &::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
 }
 
 // Breakpoints
-@mixin mobile { @media (max-width: 480px) { @content; } }
-@mixin tablet { @media (max-width: 768px) { @content; } }
-@mixin desktop { @media (min-width: 1024px) { @content; } }
-@mixin wide { @media (min-width: 1280px) { @content; } }
+@mixin mobile {
+  @media (max-width: 480px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: 1280px) {
+    @content;
+  }
+}
 
 // Shimmer animation
 @mixin shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--border-light) 25%,
-    var(--border) 50%,
-    var(--border-light) 75%
-  );
+  background: linear-gradient(90deg,
+      var(--border-light) 25%,
+      var(--border) 50%,
+      var(--border-light) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }

@@ -42,7 +42,7 @@ import { RouterLink } from '@angular/router';
     .med-welcome-page {
       min-height: 100vh;
       min-height: 100dvh;
-      background: var(--ac-bg-gradient, #EBF4F6);
+      background: #FFFFFF;
       display: flex;
       justify-content: center;
       align-items: stretch;
@@ -50,7 +50,7 @@ import { RouterLink } from '@angular/router';
 
     @media (min-width: 640px) {
       .med-welcome-page {
-        background: var(--ac-bg-gradient, #EBF4F6);
+        background: var(--ac-bg, #F4F7F6);
         align-items: center;
         padding: 28px 16px;
       }
@@ -59,9 +59,7 @@ import { RouterLink } from '@angular/router';
     .med-welcome-shell {
       width: 100%;
       max-width: 430px;
-      background: var(--ios-glass-bg, rgba(255, 255, 255, 0.56));
-      backdrop-filter: var(--ios-glass-blur, blur(24px) saturate(180%));
-      -webkit-backdrop-filter: var(--ios-glass-blur, blur(24px) saturate(180%));
+      background: #FFFFFF;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -72,8 +70,8 @@ import { RouterLink } from '@angular/router';
     @media (min-width: 640px) {
       .med-welcome-shell {
         border-radius: 32px;
-        box-shadow: var(--ios-glass-shadow, 0 24px 60px rgba(15, 23, 42, 0.1));
-        border: var(--ios-glass-border, 1px solid rgba(255, 255, 255, 0.72));
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        border: 1px solid rgba(15, 23, 42, 0.06);
         min-height: 680px;
         padding: 28px 28px 34px;
       }
@@ -170,4 +168,4 @@ import { RouterLink } from '@angular/router';
     }
   `]
 })
-export class WelcomeComponent {}
+export class WelcomeComponent { }

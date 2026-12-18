@@ -9,7 +9,7 @@
   --ac-primary: #0F766E;
   --ac-primary-dark: #115E59;
   --ac-primary-deep: #134E4A;
-  --ac-primary-soft: #F0FDFA;
+  --ac-primary-soft: #E6F6F3;
   --ac-primary-ring: rgba(15, 118, 110, 0.16);
   --ac-mint: #14B8A6;
   --ac-mint-light: #2DD4BF;
@@ -17,13 +17,9 @@
   // Obsidian & Soft Pearl-Mist Canvas
   --ac-obsidian: #0F172A;
   --ac-obsidian-light: #1E293B;
-  --ac-bg: #DCEEF5;
-  --ac-bg-gradient: radial-gradient(ellipse 75% 55% at 8% 4%, rgba(20, 184, 166, 0.28) 0%, transparent 56%),
-    radial-gradient(ellipse 70% 50% at 92% 10%, rgba(14, 165, 233, 0.28) 0%, transparent 54%),
-    radial-gradient(ellipse 60% 50% at 85% 85%, rgba(139, 92, 246, 0.16) 0%, transparent 56%),
-    radial-gradient(ellipse 65% 45% at 15% 92%, rgba(249, 115, 22, 0.14) 0%, transparent 55%),
-    linear-gradient(160deg, #D9EEF7 0%, #E5F3F5 50%, #DDECF7 100%);
-  --ac-surface: rgba(255, 255, 255, 0.24);
+  --ac-bg: #F4F7F6;
+  --ac-bg-gradient: #F4F7F6;
+  --ac-surface: #FFFFFF;
   --ac-surface-solid: #FFFFFF;
   --ac-surface-muted: #F1F5F4;
   --ac-border: rgba(15, 23, 42, 0.06);
@@ -34,7 +30,7 @@
   --ac-amber: #D97706;
   --ac-amber-soft: #FEF3C7;
   --ac-coral: #EA580C;
-  --ac-coral-soft: #FFF7ED;
+  --ac-coral-soft: #FFF1E8;
   --ac-indigo: #4F46E5;
   --ac-indigo-soft: #EEF2FF;
   --ac-danger: #DC2626;
@@ -72,6 +68,9 @@
 .ac-app-shell {
   min-height: 100vh;
   min-height: 100dvh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
   background: var(--ac-bg-gradient);
   background-attachment: fixed;
   font-family: var(--ac-font-body);
@@ -92,10 +91,10 @@
     flex-direction: column;
     width: 248px;
     flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.30);
-    backdrop-filter: blur(28px) saturate(200%);
-    -webkit-backdrop-filter: blur(28px) saturate(200%);
-    border-right: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-right: 1px solid rgba(15, 23, 42, 0.06);
     padding: 24px 16px;
     position: sticky;
     top: 0;
@@ -265,10 +264,10 @@
   transform: translateX(-50%);
   width: calc(100% - 28px);
   max-width: 404px;
-  background: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(28px) saturate(200%);
-  -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
   border-radius: 22px;
   padding: 6px;
   display: flex;
@@ -343,16 +342,12 @@
 }
 
 .ac-card {
-  background: var(--ios-glass-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.34) 100%));
-  backdrop-filter: var(--ios-glass-blur, blur(24px) saturate(180%));
-  -webkit-backdrop-filter: var(--ios-glass-blur, blur(24px) saturate(180%));
-  border: var(--ios-glass-border, 1px solid rgba(255, 255, 255, 0.72));
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.05);
   border-radius: var(--ac-radius-lg);
-  box-shadow: var(--ios-glass-shadow,
-    0 8px 32px rgba(15, 23, 42, 0.08),
-    0 2px 8px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.28));
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.04),
+    0 1px 3px rgba(15, 23, 42, 0.02);
   animation: acCardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -377,12 +372,11 @@
 
   &:hover {
     transform: translateY(-2px);
-    background: var(--ios-glass-bg-hover, linear-gradient(145deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.46) 100%));
-    box-shadow: var(--ios-glass-shadow-hover,
-      0 14px 36px rgba(15, 23, 42, 0.11),
-      0 4px 12px rgba(15, 118, 110, 0.06),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95));
-    border-color: rgba(255, 255, 255, 0.9);
+    background: #FFFFFF;
+    box-shadow:
+      0 10px 24px -4px rgba(15, 23, 42, 0.08),
+      0 3px 8px -2px rgba(15, 118, 110, 0.05);
+    border-color: rgba(15, 118, 110, 0.18);
   }
 
   &:active {
@@ -499,13 +493,11 @@
   max-width: 100%;
   max-height: 90dvh;
   overflow-y: auto;
-  background: var(--ios-sheet-bg, linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.82) 100%));
-  backdrop-filter: var(--ios-sheet-blur, blur(36px) saturate(200%));
-  -webkit-backdrop-filter: var(--ios-sheet-blur, blur(36px) saturate(200%));
+  background: #FFFFFF;
   border-radius: 28px 28px 0 0;
   padding: 20px 20px max(24px, env(safe-area-inset-bottom, 24px));
-  box-shadow: var(--ios-sheet-shadow, 0 -12px 44px rgba(15, 23, 42, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.95));
-  border: var(--ios-sheet-border, 1px solid rgba(255, 255, 255, 0.85));
+  box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(15, 23, 42, 0.06);
   border-bottom: none;
   color: var(--ac-obsidian);
   animation: acSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
