@@ -18,20 +18,31 @@
   justify-content: flex-start;
 }
 
+@mixin ios-glass($strong: false) {
+  @if $strong {
+    background: var(--ios-glass-bg-strong);
+  } @else {
+    background: var(--ios-glass-bg);
+  }
+  backdrop-filter: var(--ios-glass-blur);
+  -webkit-backdrop-filter: var(--ios-glass-blur);
+  border: var(--ios-glass-border);
+  box-shadow: var(--ios-glass-shadow);
+}
+
 @mixin card {
-  background: var(--card);
+  @include ios-glass;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
   padding: var(--space-lg);
 }
 
 @mixin card-hover {
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base), background var(--transition-base);
   &:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: rgba(2, 132, 199, 0.25);
+    background: var(--ios-glass-bg-hover);
+    box-shadow: var(--ios-glass-shadow-hover);
+    border-color: rgba(255, 255, 255, 0.9);
   }
 }
 

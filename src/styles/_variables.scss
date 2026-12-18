@@ -33,6 +33,21 @@
   --border:         #E2E8F0;
   --border-light:   #F1F5F9;
 
+  // Pure iPhone-style Frosted Glass Tokens (iOS Control Center / Liquid Glass)
+  --ios-glass-bg:           linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 100%);
+  --ios-glass-bg-hover:     linear-gradient(135deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.20) 100%);
+  --ios-glass-bg-strong:    linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.26) 100%);
+  --ios-glass-blur:         blur(28px) saturate(200%);
+  --ios-glass-border:       1px solid rgba(255, 255, 255, 0.58);
+  --ios-glass-shadow:       0 8px 32px rgba(15, 23, 42, 0.10), inset 0 1.5px 1px rgba(255, 255, 255, 0.82), inset 0 -1px 1px rgba(255, 255, 255, 0.20);
+  --ios-glass-shadow-hover: 0 14px 38px rgba(15, 23, 42, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(255, 255, 255, 0.28);
+
+  // iPhone Action Sheet / Modal Frosted Glass (legible over dark backdrop)
+  --ios-sheet-bg:           linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.82) 100%);
+  --ios-sheet-blur:         blur(36px) saturate(200%);
+  --ios-sheet-border:       1px solid rgba(255, 255, 255, 0.85);
+  --ios-sheet-shadow:       0 -12px 44px rgba(15, 23, 42, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+
   // Text
   --text-primary:   #0F172A;
   --text-secondary: #64748B;

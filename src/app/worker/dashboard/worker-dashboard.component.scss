@@ -55,16 +55,18 @@
 .practice-hero-card {
   position: relative;
   overflow: hidden;
-  background: #FFFFFF;
+  background: var(--ios-glass-bg);
+  backdrop-filter: var(--ios-glass-blur);
+  -webkit-backdrop-filter: var(--ios-glass-blur);
   color: var(--ac-obsidian);
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  border: var(--ios-glass-border);
   border-radius: 22px;
   padding: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: var(--ac-shadow-md);
+  box-shadow: var(--ios-glass-shadow);
 
   &::after {
     content: '';

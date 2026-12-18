@@ -1,7 +1,7 @@
 import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -14,7 +14,15 @@ import { AuthService } from '../../core/services/auth.service';
 export class RegisterComponent {
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private authService = inject(AuthService);
+
+  constructor() {
+    const phone = this.route.snapshot.queryParamMap.get('phone');
+    if (phone && /^\d{10}$/.test(phone)) {
+      this.registerForm.patchValue({ mobileNumber: phone });
+    }
+  }
 
   isLoading = signal<boolean>(false);
   errorMessage = signal<string | null>(null);

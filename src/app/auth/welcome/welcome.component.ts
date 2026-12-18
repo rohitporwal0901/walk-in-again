@@ -42,7 +42,7 @@ import { RouterLink } from '@angular/router';
     .med-welcome-page {
       min-height: 100vh;
       min-height: 100dvh;
-      background: #FFFFFF;
+      background: var(--ac-bg-gradient, #EBF4F6);
       display: flex;
       justify-content: center;
       align-items: stretch;
@@ -50,7 +50,7 @@ import { RouterLink } from '@angular/router';
 
     @media (min-width: 640px) {
       .med-welcome-page {
-        background: var(--ac-bg, #FAF8F5);
+        background: var(--ac-bg-gradient, #EBF4F6);
         align-items: center;
         padding: 28px 16px;
       }
@@ -59,7 +59,9 @@ import { RouterLink } from '@angular/router';
     .med-welcome-shell {
       width: 100%;
       max-width: 430px;
-      background: #FFFFFF;
+      background: var(--ios-glass-bg, rgba(255, 255, 255, 0.56));
+      backdrop-filter: var(--ios-glass-blur, blur(24px) saturate(180%));
+      -webkit-backdrop-filter: var(--ios-glass-blur, blur(24px) saturate(180%));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -70,8 +72,8 @@ import { RouterLink } from '@angular/router';
     @media (min-width: 640px) {
       .med-welcome-shell {
         border-radius: 32px;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
-        border: 1px solid #E2ECE9;
+        box-shadow: var(--ios-glass-shadow, 0 24px 60px rgba(15, 23, 42, 0.1));
+        border: var(--ios-glass-border, 1px solid rgba(255, 255, 255, 0.72));
         min-height: 680px;
         padding: 28px 28px 34px;
       }
@@ -88,10 +90,12 @@ import { RouterLink } from '@angular/router';
 
     .med-welcome-img {
       width: 100%;
-      max-width: 380px;
-      max-height: 400px;
-      object-fit: contain;
-      mix-blend-mode: multiply;
+      max-width: 360px;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 32px;
+      mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 70%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 70%, transparent 100%);
       user-select: none;
       pointer-events: none;
     }

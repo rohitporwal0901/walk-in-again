@@ -2,6 +2,23 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+
+  .ac-subpage-header {
+    align-items: flex-start;
+
+    .ac-header-left {
+      align-items: flex-start;
+    }
+
+    .ac-page-title {
+      line-height: 1.2;
+    }
+
+    .ac-page-subtitle {
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+  }
 }
 
 .header-live-badge {
@@ -9,6 +26,7 @@
   align-items: center;
   gap: 7px;
   padding: 7px 12px;
+  margin-top: 3px;
   border-radius: 999px;
   background: var(--ac-primary-soft);
   color: var(--ac-primary-deep);

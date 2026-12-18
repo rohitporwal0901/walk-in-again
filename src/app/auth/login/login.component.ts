@@ -188,17 +188,9 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.openSheet('login-pin');
         setTimeout(() => this.focusId('login-0'), 200);
       } else {
-        // Account does NOT exist -> Open Patient Registration Action Sheet
+        // Account does NOT exist -> Navigate directly to Sign Up page
         this.existingUser.set(null);
-        this.registerForm.reset({
-          name: '',
-          age: '',
-          gender: 'Male',
-          condition: 'Knee Pain'
-        });
-        this.registerPinDigits.set(['', '', '', '']);
-        this.registerConfirmPinDigits.set(['', '', '', '']);
-        this.openSheet('register');
+        this.router.navigate(['/register'], { queryParams: { phone } });
       }
     } catch {
       this.isCheckingPhone.set(false);
